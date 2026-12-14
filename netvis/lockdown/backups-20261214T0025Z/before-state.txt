@@ -1,0 +1,6 @@
+Saved 2026-12-14T00:25Z, before the GuardDuty/CloudTrail/lockdown job.
+Trail threathunt-lab-trail: IsMultiRegionTrail=false, LogFileValidation=true, mgmt events All, no data events, no KMS, bucket threathunt-cloudtrail-ACCOUNT_ID.
+Both buckets: bucket BPA all true, SSE-S3 (AES256), versioning Off.
+Account-level S3 BPA: none set.  EBS encryption by default: false.  IMDSv2: required on all 7 instances (hop 1).
+GuardDuty us-east-2: no detector (other regions denied by SCP p-zh8h2znb).  Access Analyzer: none.  VPC endpoints: none.
+IAM: 0 users, AccountAccessKeysPresent 0, AccountMFAEnabled 0, AccountPasswordPresent 0 (root has no password).

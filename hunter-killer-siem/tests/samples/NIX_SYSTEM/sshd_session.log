@@ -1,0 +1,2 @@
+Dec  9 22:20:01 web1 sshd[4200]: pam_unix(sshd:session): session opened for user don(uid=1000) by (uid=0)
+Dec  9 23:10:00 web1 sshd[4200]: pam_unix(sshd:session): session closed for user don

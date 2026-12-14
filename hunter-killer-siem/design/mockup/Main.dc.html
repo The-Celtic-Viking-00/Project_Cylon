@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UDM Search</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1217}
+a{color:#7DB8FF}a:hover{color:#B3D4FF}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t th,.t td{border-bottom:1px solid #222B36;padding:10px 12px;text-align:left;vertical-align:top}
+.t thead th{font-size:12px;font-weight:500;color:#9AA7B4;background:#141A21;position:sticky;top:0}
+.t tbody tr:last-child td{border-bottom:none}
+.t tbody tr.sel td{background:#16263A}
+.cylon-word{position:relative;z-index:1;font-family:'Roboto Flex',Roboto,Arial,sans-serif;font-size:76px;font-weight:900;font-variation-settings:'wdth' 151;letter-spacing:0.16em;color:#B3121B;transform:scaleX(1.4) skewX(-24deg);line-height:1}
+.scan{position:absolute;left:0;right:0;top:50%;height:0;z-index:2;pointer-events:none}
+.orb-run{position:absolute;top:0;left:14px;width:0;height:0;animation:sweep 3.2s ease-in-out infinite alternate}
+.orb-flip{position:absolute;left:0;top:0;transform-origin:0 0;animation:flip 6.4s linear infinite}
+.trail{position:absolute;right:0;top:-5px;width:192px;height:10px;border-radius:5px;background:linear-gradient(to right,rgba(255,0,0,0),rgba(255,24,24,0.95));filter:blur(1.5px)}
+.orb{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#FFFFFF 0,#FF5A5A 30%,#FF0000 58%,rgba(255,0,0,0) 72%);box-shadow:0 0 20px 7px rgba(255,30,30,0.85),0 0 56px 18px rgba(255,0,0,0.35)}
+@keyframes sweep{from{left:14px}to{left:calc(100% - 14px)}}
+@keyframes flip{0%,49.999%{transform:scaleX(1)}50%,100%{transform:scaleX(-1)}}
+@media (prefers-reduced-motion: reduce){.orb-run,.orb-flip{animation:none}.orb-run{left:50%}}
+</style>
+</helmet>
+<div style="min-height:1080px;background:#0E1217;color:#E6EDF3;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.45;display:flex;flex-direction:column">
+
+<header aria-label="Cylon" style="position:relative;background:#000000;height:132px;overflow:hidden;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #2A0004">
+<span class="cylon-word">CYLON</span>
+<div class="scan" aria-hidden="true"><div class="orb-run"><div class="orb-flip"><span class="trail"></span><span class="orb"></span></div></div></div>
+</header>
+
+<section aria-label="Query" style="padding:20px 24px;border-bottom:1px solid #222B36;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<label for="q" style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#9AA7B4">UDM Search</label>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:4px"><a href="Main.dc.html" aria-current="page" style="color:#E6EDF3;background:#1C2632;border:1px solid #2E3A48;padding:7px 14px;border-radius:6px;text-decoration:none;font-weight:500;font-size:13px;display:flex;gap:8px;align-items:center">Search</a><a href="Alert.dc.html" style="color:#B8C4D0;border:1px solid transparent;padding:7px 14px;border-radius:6px;text-decoration:none;font-size:13px;display:flex;gap:8px;align-items:center">Alerts <span style="background:#F0883E;color:#1A0E04;border-radius:10px;padding:0 7px;font-size:12px;font-weight:700">2</span></a><a href="#" style="color:#B8C4D0;border:1px solid transparent;padding:7px 14px;border-radius:6px;text-decoration:none;font-size:13px;display:flex;gap:8px;align-items:center">Rules</a><a href="#" style="color:#B8C4D0;border:1px solid transparent;padding:7px 14px;border-radius:6px;text-decoration:none;font-size:13px;display:flex;gap:8px;align-items:center">Health</a></nav>
+<div style="margin-left:auto;display:flex;align-items:center;gap:16px;font-size:13px;color:#9AA7B4">
+<span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#3FB950"></span>Ingesting · 4 sources</span>
+<span class="mono">127.0.0.1:8000</span>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:stretch">
+<textarea id="q" class="mono" spellcheck="false" style="flex:999 1 520px;min-height:64px;box-sizing:border-box;background:#0A0D11;color:#E6EDF3;border:1px solid #2E3A48;border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.6;resize:vertical">metadata.event_type = "USER_LOGIN" AND target.hostname = "bastion-01"
+AND principal.ip_geo_artifact.location.country_or_region != "United States"</textarea>
+<div style="flex:1 1 280px;display:flex;flex-direction:column;gap:10px">
+<div role="group" aria-label="Time range" style="display:flex;flex-wrap:wrap;gap:6px">
+<button type="button" style="background:#0A0D11;color:#B8C4D0;border:1px solid #2E3A48;border-radius:6px;padding:8px 12px;font:inherit;font-size:13px;min-height:36px">1 h</button>
+<button type="button" aria-pressed="true" style="background:#1C3554;color:#E6EDF3;border:1px solid #4FA3FF;border-radius:6px;padding:8px 12px;font:inherit;font-size:13px;min-height:36px">24 h</button>
+<button type="button" style="background:#0A0D11;color:#B8C4D0;border:1px solid #2E3A48;border-radius:6px;padding:8px 12px;font:inherit;font-size:13px;min-height:36px">7 d</button>
+<button type="button" style="background:#0A0D11;color:#B8C4D0;border:1px solid #2E3A48;border-radius:6px;padding:8px 12px;font:inherit;font-size:13px;min-height:36px">Custom</button>
+</div>
+<button type="submit" style="background:#4FA3FF;color:#061321;border:none;border-radius:8px;padding:12px 18px;font:inherit;font-weight:600;min-height:44px">Search</button>
+</div>
+</div>
+<p style="margin:0;font-size:13px;color:#9AA7B4"><strong style="color:#E6EDF3">37 events</strong> · 2026-12-11 13:58 to 2026-12-12 13:58 UTC · 0.18 s</p>
+</section>
+
+<div style="display:flex;flex-wrap:wrap;flex:1;min-height:0">
+
+<aside aria-label="Narrow the results" style="flex:1 1 220px;max-width:260px;box-sizing:border-box;padding:20px 20px;border-right:1px solid #222B36;display:flex;flex-direction:column;gap:22px;font-size:13px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h2 style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#9AA7B4">security_result.action</h2>
+<div style="display:flex;justify-content:space-between"><span>BLOCK</span><span class="mono" style="color:#9AA7B4">33</span></div>
+<div style="height:4px;background:#222B36;border-radius:2px"><div style="width:89%;height:4px;background:#F0883E;border-radius:2px"></div></div>
+<div style="display:flex;justify-content:space-between"><span>ALLOW</span><span class="mono" style="color:#9AA7B4">4</span></div>
+<div style="height:4px;background:#222B36;border-radius:2px"><div style="width:11%;height:4px;background:#3FB950;border-radius:2px"></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<h2 style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#9AA7B4">Country (principal.ip)</h2>
+<div style="display:flex;justify-content:space-between"><span>Netherlands</span><span class="mono" style="color:#9AA7B4">34</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#9AA7B4">Private address</span><span class="mono" style="color:#9AA7B4">3</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<h2 style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#9AA7B4">target.user.userid</h2>
+<div style="display:flex;justify-content:space-between"><span class="mono">admin</span><span class="mono" style="color:#9AA7B4">15</span></div>
+<div style="display:flex;justify-content:space-between"><span class="mono">root</span><span class="mono" style="color:#9AA7B4">9</span></div>
+<div style="display:flex;justify-content:space-between"><span class="mono">ubuntu</span><span class="mono" style="color:#9AA7B4">5</span></div>
+<div style="display:flex;justify-content:space-between"><span class="mono">oracle</span><span class="mono" style="color:#9AA7B4">5</span></div>
+<div style="display:flex;justify-content:space-between"><span class="mono">ec2-user</span><span class="mono" style="color:#9AA7B4">3</span></div>
+</div>
+<p style="margin:0;color:#9AA7B4">Click a value to add it to the query.</p>
+</aside>
+
+<main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:20px 24px;display:flex;flex-direction:column;gap:12px">
+<div style="overflow-x:auto;border:1px solid #222B36;border-radius:10px">
+<table class="t">
+<thead><tr>
+<th scope="col" style="width:16%">Time (UTC)</th>
+<th scope="col" style="width:24%">principal.ip</th>
+<th scope="col" style="width:16%">target.user.userid</th>
+<th scope="col" style="width:16%">target.hostname</th>
+<th scope="col" style="width:14%">Action</th>
+<th scope="col" style="width:14%">Log type</th>
+</tr></thead>
+<tbody>
+<tr class="sel"><td class="mono">13:47:20</td><td><div class="mono">198.51.100.23</div><div style="font-size:12px;color:#9AA7B4">Netherlands · AS64496</div></td><td class="mono">admin</td><td class="mono">bastion-01</td><td><span style="color:#56D364;background:#12261A;border:1px solid #2A5A36;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600">ALLOW</span></td><td style="color:#B8C4D0">NIX_SYSTEM</td></tr>
+<tr><td class="mono">13:47:14</td><td><div class="mono">198.51.100.23</div><div style="font-size:12px;color:#9AA7B4">Netherlands · AS64496</div></td><td class="mono">admin</td><td class="mono">bastion-01</td><td><span style="color:#FFA657;background:#2B1A0C;border:1px solid #5C3818;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600">BLOCK</span></td><td style="color:#B8C4D0">NIX_SYSTEM</td></tr>
+<tr><td class="mono">13:47:09</td><td><div class="mono">198.51.100.23</div><div style="font-size:12px;color:#9AA7B4">Netherlands · AS64496</div></td><td class="mono">admin</td><td class="mono">bastion-01</td><td><span style="color:#FFA657;background:#2B1A0C;border:1px solid #5C3818;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600">BLOCK</span></td><td style="color:#B8C4D0">NIX_SYSTEM</td></tr>
+<tr><td class="mono">13:47:03</td><td><div class="mono">198.51.100.23</div><div style="font-size:12px;color:#9AA7B4">Netherlands · AS64496</div></td><td class="mono">root</td><td class="mono">bastion-01</td><td><span style="color:#FFA657;background:#2B1A0C;border:1px solid #5C3818;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600">BLOCK</span></td><td style="color:#B8C4D0">NIX_SYSTEM</td></tr>
+<tr><td class="mono">13:46:58</td><td><div class="mono">198.51.100.23</div><div style="font-size:12px;color:#9AA7B4">Netherlands · AS64496</div></td><td class="mono">admin</td><td class="mono">bastion-01</td><td><span style="color:#FFA657;background:#2B1A0C;border:1px solid #5C3818;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600">BLOCK</span></td><td style="color:#B8C4D0">NIX_SYSTEM</td></tr>
+<tr><td class="mono">13:46:51</td><td><div class="mono">198.51.100.23</div><div style="font-size:12px;color:#9AA7B4">Netherlands · AS64496</div></td><td class="mono">ubuntu</td><td class="mono">bastion-01</td><td><span style="color:#FFA657;background:#2B1A0C;border:1px solid #5C3818;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600">BLOCK</span></td><td style="color:#B8C4D0">NIX_SYSTEM</td></tr>
+<tr><td class="mono">13:46:44</td><td><div class="mono">198.51.100.23</div><div style="font-size:12px;color:#9AA7B4">Netherlands · AS64496</div></td><td class="mono">oracle</td><td class="mono">bastion-01</td><td><span style="color:#FFA657;background:#2B1A0C;border:1px solid #5C3818;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600">BLOCK</span></td><td style="color:#B8C4D0">NIX_SYSTEM</td></tr>
+<tr><td class="mono">13:12:30</td><td><div class="mono">10.0.1.15</div><div style="font-size:12px;color:#9AA7B4">Private · no lookup</div></td><td class="mono">ec2-user</td><td class="mono">bastion-01</td><td><span style="color:#56D364;background:#12261A;border:1px solid #2A5A36;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600">ALLOW</span></td><td style="color:#B8C4D0">NIX_SYSTEM</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin:0;font-size:13px;color:#9AA7B4">Showing 8 of 37 · <a href="#">Load more</a></p>
+</main>
+
+<aside aria-label="Event detail" style="flex:1 1 340px;max-width:420px;box-sizing:border-box;padding:20px 24px;border-left:1px solid #222B36;background:#11161C;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#9AA7B4">Event · USER_LOGIN</span>
+<h2 style="margin:0;font-size:18px;font-weight:600">admin logged in to bastion-01</h2>
+<span class="mono" style="font-size:12px;color:#9AA7B4">2026-12-12T13:47:20Z · sshd_accepted_password</span>
+</div>
+<a href="Alert.dc.html" style="display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:#E6EDF3;background:#2B1A0C;border:1px solid #5C3818;border-radius:8px;padding:12px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFA657" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3 2 21h20L12 3z"></path><path d="M12 10v5M12 18v.5"></path></svg>
+<span style="font-size:13px"><strong>Alert #3 · ssh_bruteforce_then_success</strong><br><span style="color:#E0C2A8">This login came after 14 failures from the same IP. Open alert</span></span>
+</a>
+<dl style="margin:0;display:flex;flex-direction:column;gap:2px;font-size:13px">
+<dt style="color:#9AA7B4;font-weight:600;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;margin-top:4px">principal</dt>
+<dd class="mono" style="margin:0;display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #222B36"><span style="color:#9AA7B4">ip</span><span>198.51.100.23</span></dd>
+<dd class="mono" style="margin:0;display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #222B36"><span style="color:#9AA7B4">…location.country_or_region</span><span>Netherlands</span></dd>
+<dd class="mono" style="margin:0;display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #222B36"><span style="color:#9AA7B4">…location.city</span><span>Amsterdam</span></dd>
+<dd class="mono" style="margin:0;display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #222B36"><span style="color:#9AA7B4">…network.asn</span><span>64496</span></dd>
+<dd class="mono" style="margin:0;display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #222B36"><span style="color:#9AA7B4">…network.organization_name</span><span>Example Transit</span></dd>
+<dt style="color:#9AA7B4;font-weight:600;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;margin-top:12px">target</dt>
+<dd class="mono" style="margin:0;display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #222B36"><span style="color:#9AA7B4">hostname</span><span>bastion-01</span></dd>
+<dd class="mono" style="margin:0;display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #222B36"><span style="color:#9AA7B4">user.userid</span><span>admin</span></dd>
+<dd class="mono" style="margin:0;display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #222B36"><span style="color:#9AA7B4">asset.labels.criticality</span><span style="color:#FFA657">high</span></dd>
+<dt style="color:#9AA7B4;font-weight:600;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;margin-top:12px">security_result</dt>
+<dd class="mono" style="margin:0;display:flex;justify-content:space-between;gap:12px;padding:5px 0"><span style="color:#9AA7B4">action</span><span style="color:#56D364">ALLOW</span></dd>
+</dl>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button type="button" style="background:#1C2632;color:#E6EDF3;border:1px solid #2E3A48;border-radius:6px;padding:10px 12px;font:inherit;font-size:13px;min-height:44px">Pivot on this IP</button>
+<button type="button" style="background:#1C2632;color:#E6EDF3;border:1px solid #2E3A48;border-radius:6px;padding:10px 12px;font:inherit;font-size:13px;min-height:44px">Pivot on admin</button>
+<button type="button" style="background:transparent;color:#7DB8FF;border:1px solid transparent;border-radius:6px;padding:10px 12px;font:inherit;font-size:13px;min-height:44px">All fields</button>
+</div>
+</aside>
+</div>
+
+<footer style="padding:12px 24px;border-top:1px solid #222B36;font-size:12px;color:#9AA7B4;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between">
+<span><a href="https://db-ip.com">IP Geolocation by DB-IP</a></span>
+<span>Sample data uses documentation addresses (RFC 5737) and ASNs (RFC 5398)</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

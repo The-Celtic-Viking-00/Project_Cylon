@@ -1,0 +1,19 @@
+rule windows_security_log_cleared {
+  meta:
+    author = "hunter-killer"
+    description = "The Windows Security event log was cleared (event 1102): attackers do this to hide their tracks"
+    severity = "HIGH"
+
+  events:
+    // A single-event rule: one event variable and no match section.
+    $e.metadata.event_type = "SYSTEM_AUDIT_LOG_WIPE"
+    $e.metadata.log_type = "WINEVTLOG"
+
+  outcome:
+    $risk_score = 70
+    $host = $e.principal.hostname
+    $who = $e.principal.user.userid
+
+  condition:
+    $e
+}

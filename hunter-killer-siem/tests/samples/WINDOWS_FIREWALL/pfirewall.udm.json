@@ -1,0 +1,43 @@
+[
+ {
+  "metadata": {"event_type": "NETWORK_CONNECTION", "event_timestamp": "2026-12-13T15:20:00Z", "log_type": "WINDOWS_FIREWALL", "vendor_name": "Microsoft", "product_name": "Windows Defender Firewall", "product_event_type": "DROP"},
+  "principal": {"ip": ["10.0.1.10"], "port": 51544},
+  "target": {"ip": ["10.0.2.20"], "port": 445, "process": {"pid": "4"}},
+  "observer": {"hostname": "EC2AMAZ-MHT49LP"},
+  "network": {"ip_protocol": "TCP", "direction": "INBOUND"},
+  "security_result": [{"action": ["BLOCK"]}],
+  "additional": {"size": "52", "tcpflags": "S", "tcpsyn": "2412345678", "tcpack": "0", "tcpwin": "64240"}
+ },
+ {
+  "metadata": {"event_type": "NETWORK_CONNECTION", "event_timestamp": "2026-12-13T15:20:05Z", "log_type": "WINDOWS_FIREWALL", "vendor_name": "Microsoft", "product_name": "Windows Defender Firewall", "product_event_type": "ALLOW"},
+  "principal": {"ip": ["10.0.2.20"], "port": 53012, "process": {"pid": "2584"}},
+  "target": {"ip": ["10.0.0.2"], "port": 53},
+  "observer": {"hostname": "EC2AMAZ-MHT49LP"},
+  "network": {"ip_protocol": "UDP", "direction": "OUTBOUND"},
+  "security_result": [{"action": ["ALLOW"]}],
+  "additional": {"size": "0"}
+ },
+ {
+  "metadata": {"event_type": "NETWORK_CONNECTION", "event_timestamp": "2026-12-13T15:20:09Z", "log_type": "WINDOWS_FIREWALL", "vendor_name": "Microsoft", "product_name": "Windows Defender Firewall", "product_event_type": "DROP"},
+  "principal": {"ip": ["10.0.1.10"]},
+  "target": {"ip": ["10.0.2.20"], "process": {"pid": "0"}},
+  "observer": {"hostname": "EC2AMAZ-MHT49LP"},
+  "network": {"ip_protocol": "ICMP", "direction": "INBOUND"},
+  "security_result": [{"action": ["BLOCK"]}],
+  "additional": {"size": "60", "icmptype": "8", "icmpcode": "0"}
+ },
+ {
+  "metadata": {"event_type": "GENERIC_EVENT", "event_timestamp": "2026-12-13T15:21:00Z", "log_type": "WINDOWS_FIREWALL", "vendor_name": "Microsoft", "product_name": "Windows Defender Firewall", "product_event_type": "INFO-EVENTS-LOST"},
+  "observer": {"hostname": "EC2AMAZ-MHT49LP"},
+  "additional": {"info": "12"}
+ },
+ {
+  "metadata": {"event_type": "NETWORK_CONNECTION", "event_timestamp": "2026-12-13T15:22:00Z", "log_type": "WINDOWS_FIREWALL", "vendor_name": "Microsoft", "product_name": "Windows Defender Firewall", "product_event_type": "ALLOW"},
+  "principal": {"ip": ["10.0.2.20"], "port": 49800, "process": {"pid": "3120"}},
+  "target": {"ip": ["10.0.2.60"], "port": 5515},
+  "observer": {"hostname": "EC2AMAZ-MHT49LP"},
+  "network": {"ip_protocol": "TCP", "direction": "OUTBOUND"},
+  "security_result": [{"action": ["ALLOW"]}],
+  "additional": {"size": "0"}
+ }
+]

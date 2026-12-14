@@ -1,0 +1,65 @@
+[
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-09T22:30:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sshd",
+      "product_event_type": "sshd_accepted",
+      "description": "2026-12-09T22:30:00.000000+00:00 web1 sshd[4400]: Accepted publickey for don from 2001:db8::5 port 40040 ssh2"
+    },
+    "principal": {
+      "ip": [
+        "2001:db8::5"
+      ],
+      "port": 40040
+    },
+    "target": {
+      "hostname": "web1",
+      "application": "sshd",
+      "process": {
+        "pid": "4400"
+      },
+      "user": {
+        "userid": "don"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "MECHANISM_OTHER"
+        ]
+      }
+    },
+    "additional": {
+      "auth_method": "publickey"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-09T22:31:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sshd",
+      "product_event_type": "generic",
+      "description": "Dec  9 22:31:00 web1 sshd[4410]: Connection closed by 2001:db8::5 port 40041 [preauth]"
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "sshd",
+      "process": {
+        "pid": "4410"
+      }
+    }
+  }
+]

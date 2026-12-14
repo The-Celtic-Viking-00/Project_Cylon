@@ -1,0 +1,20 @@
+<174>1 2026-12-14T08:46:28.042996+00:00 web01 nginx-access - - - 127.0.0.1 - - [14/Dec/2026:08:46:28 +0000] "GET / HTTP/1.1" 200 417 "-" "Mozilla/5.0 (lab check)"
+<174>1 2026-12-14T08:46:28.052503+00:00 web01 nginx-access - - - 127.0.0.1 - - [14/Dec/2026:08:46:28 +0000] "GET /policies.html HTTP/1.1" 200 230 "-" "Mozilla/5.0 (lab check)"
+<174>1 2026-12-14T08:46:28.061809+00:00 web01 nginx-access - - - 127.0.0.1 - - [14/Dec/2026:08:46:28 +0000] "GET /directory/ HTTP/1.1" 200 578 "-" "Mozilla/5.0 (lab check)"
+<174>1 2026-12-14T08:46:28.071171+00:00 web01 nginx-access - - - 127.0.0.1 - - [14/Dec/2026:08:46:28 +0000] "GET /directory/?q=clark HTTP/1.1" 200 174 "-" "Mozilla/5.0 (lab check)"
+<174>1 2026-12-14T08:46:28.080109+00:00 web01 nginx-access - - - 127.0.0.1 - - [14/Dec/2026:08:46:28 +0000] "GET /directory/api HTTP/1.1" 200 770 "-" "Mozilla/5.0 (lab check)"
+<171>1 2026-12-14T08:46:28.088412+00:00 web01 nginx-error - - - 2026/12/14 08:46:28 [error] 2292#2292: *12 open() "/var/www/intranet/nothere" failed (2: No such file or directory), client: 127.0.0.1, server: intranet.lab.local, request: "GET /nothere HTTP/1.1", host: "127.0.0.1"
+<174>1 2026-12-14T08:46:28.088448+00:00 web01 nginx-access - - - 127.0.0.1 - - [14/Dec/2026:08:46:28 +0000] "GET /nothere HTTP/1.1" 404 162 "-" "Mozilla/5.0 (lab check)"
+<171>1 2026-12-14T08:39:52.112030+00:00 web01 nginx-error - - - 2026/12/14 08:39:47 [notice] 2120#2120: using inherited sockets from "5;6;"
+<166>1 2026-12-14T08:46:27.560536+00:00 vuln01 docker-httpd-cve-2021-41773 2569 - -  172.17.0.1 - - [14/Dec/2026:08:46:27 +0000] "GET / HTTP/1.1" 200 45
+<163>1 2026-12-14T08:40:26.824987+00:00 vuln01 docker-httpd-cve-2021-41773 2569 - -  AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.17.0.2. Set the 'ServerName' directive globally to suppress this message
+<163>1 2026-12-14T08:40:26.827726+00:00 vuln01 docker-httpd-cve-2021-41773 2569 - -  AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.17.0.2. Set the 'ServerName' directive globally to suppress this message
+<166>1 2026-12-14T08:40:49.227036+00:00 vuln01 docker-solr-log4shell 2569 - -  Created new core 'demo'
+<166>1 2026-12-14T08:40:49.288687+00:00 vuln01 docker-solr-log4shell 2569 - -  Created demo
+<166>1 2026-12-14T08:40:49.288807+00:00 vuln01 docker-solr-log4shell 2569 - -  Loading example data
+<163>1 2026-12-14T08:40:45.927159+00:00 vuln01 docker-jenkins-old 2569 - -  2026-12-14 08:40:45.924+0000 [id=24]#011INFO#011hudson.lifecycle.Lifecycle#onReady: Jenkins is fully up and running
+<163>1 2026-12-14T08:41:08.544878+00:00 vuln01 docker-jenkins-old 2569 - -  2026-12-14 08:41:08.543+0000 [id=47]#011INFO#011h.m.DownloadService$Downloadable#load: Obtained the updated data file for hudson.tasks.Maven.MavenInstaller
+<163>1 2026-12-14T08:41:08.546434+00:00 vuln01 docker-jenkins-old 2569 - -  2026-12-14 08:41:08.545+0000 [id=47]#011INFO#011hudson.util.Retrier#start: Performed the action check updates server successfully at the attempt #1
+<163>1 2026-12-14T08:40:32.192550+00:00 vuln01 docker-tomcat-manager 2569 - -  14-Dec-2026 08:40:32.192 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true].
+<163>1 2026-12-14T08:40:32.189872+00:00 vuln01 docker-tomcat-manager 2569 - -  14-Dec-2026 08:40:32.184 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version:        Apache Tomcat/8.0.43
+<163>1 2026-12-14T08:40:32.190001+00:00 vuln01 docker-tomcat-manager 2569 - -  14-Dec-2026 08:40:32.186 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Mar 28 2017 14:42:59 UTC

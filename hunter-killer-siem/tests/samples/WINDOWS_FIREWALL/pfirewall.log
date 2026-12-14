@@ -1,0 +1,14 @@
+#Computer: EC2AMAZ-MHT49LP
+#Version: 1.5
+#Software: Microsoft Windows Firewall
+#Time Format: Local
+#Fields: date time action protocol src-ip dst-ip src-port dst-port size tcpflags tcpsyn tcpack tcpwin icmptype icmpcode info path pid
+
+2026-12-13 15:20:00 DROP TCP 10.0.1.10 10.0.2.20 51544 445 52 S 2412345678 0 64240 - - - RECEIVE 4
+2026-12-13 15:20:05 ALLOW UDP 10.0.2.20 10.0.0.2 53012 53 0 - - - - - - - SEND 2584
+2026-12-13 15:20:09 DROP ICMP 10.0.1.10 10.0.2.20 - - 60 - - - - 8 0 - RECEIVE 0
+2026-12-13 15:21:00 INFO-EVENTS-LOST - - - - - - - - - - - - 12 - -
+2026-12-13 15:21:30 DROP TCP 10.0.1.10 10.0.2.20 51545 99999 52 S 1 0 64240 - - - RECEIVE 4
+2026-12-13 15:21:31 DROP TCP 10.0.1.10 10.0.2.20 51546 445
+2026-12-13 15:22:00 ALLOW TCP ::ffff:10.0.2.20 10.0.2.60 49800 5515 0 - - - - - - - SEND 3120
+2026-02-30 15:22:01 DROP UDP 10.0.1.10 10.0.2.20 5353 5353 80 - - - - - - - RECEIVE 0

@@ -1,0 +1,68 @@
+total 13674 lines, 145 (host, program) pairs
+count | host | program
+3079 | ip-10-0-1-10 | sysmon
+2499 | ip-10-0-2-30 | sysmon
+1843 | kali | sysmon
+905 | ip-10-0-1-10 | kernel
+815 | ip-10-0-2-50 | kernel
+458 | ip-10-0-2-30 | kernel
+439 | kali | kernel
+411 | ip-10-0-2-30 | systemd
+348 | kali | systemd
+299 | ip-10-0-1-10 | systemd
+270 | ip-10-0-2-50 | systemd
+258 | ip-10-0-1-10 | velociraptor
+245 | ip-10-0-2-30 | velociraptor
+244 | kali | velociraptor
+212 | ip-10-0-2-50 | velociraptor
+137 | ip-10-0-1-10 | python3
+91 | ip-10-0-1-10 | containerd
+88 | ip-10-0-2-60 | CRON
+59 | kali | amazon-ssm-agent
+57 | ip-10-0-2-30 | amazon-ssm-agent.amazon-ssm-agen
+57 | ip-10-0-1-10 | amazon-ssm-agent.amazon-ssm-agen
+54 | ip-10-0-2-50 | amazon-ssm-agent.amazon-ssm-agen
+41 | ip-10-0-2-50 | opensearch-dashboards
+31 | ip-10-0-2-50 | cloud-init
+31 | ip-10-0-2-30 | cloud-init
+30 | kali | augenrules
+30 | kali | cloud-init
+29 | ip-10-0-1-10 | augenrules
+29 | ip-10-0-2-30 | augenrules
+24 | ip-10-0-1-10 | dockerd
+23 | ip-10-0-2-50 | env
+15 | ip-10-0-2-30 | rsyslogd
+15 | kali | systemd-logind
+15 | ip-10-0-2-50 | dhclient
+15 | ip-10-0-2-30 | dhclient
+14 | ip-10-0-1-10 | rsyslogd
+14 | ip-10-0-1-10 | snapd
+14 | ip-10-0-2-30 | snapd
+14 | kali | systemd-networkd
+11 | ip-10-0-2-50 | rsyslogd
+11 | kali | env
+11 | kali | (udev-worker)
+11 | kali | rsyslogd
+11 | ip-10-0-2-50 | systemd-networkd
+11 | ip-10-0-2-50 | snapd
+11 | ip-10-0-2-30 | systemd-networkd
+10 | kali | systemd-resolved
+10 | ip-10-0-2-50 | systemd-entrypoint
+9 | kali | login
+9 | kali | dhcpcd
+9 | kali | polkitd
+8 | ip-10-0-1-10 | systemd-logind
+8 | ip-10-0-2-50 | systemd-logind
+8 | ip-10-0-2-30 | systemd-logind
+8 | ip-10-0-1-10 | chronyd
+8 | ip-10-0-2-30 | chronyd
+8 | ip-10-0-2-30 | dbus-daemon
+7 | ip-10-0-2-50 | chronyd
+7 | ip-10-0-1-10 | dbus-daemon
+7 | ip-10-0-1-10 | env
+
+programs overall (55):
+sysmon 7421, kernel 2617, systemd 1328, velociraptor 959, amazon-ssm-agent.amazon-ssm-agen 170, python3 137, CRON 97, cloud-init 96, containerd 91, augenrules 88, amazon-ssm-agent 59, rsyslogd 51, env 48, opensearch-dashboards 41, systemd-logind 39, snapd 39, systemd-networkd 38, dhclient 35, dbus-daemon 26, dockerd 24, chronyd 23, systemd-resolved 21, lxd.activate 18, hibinit-agent 18, systemd-udevd 15, amazon-ssm-agent.amazon-ssm-agent 12, sshd 12, polkitd 12, (udev-worker) 11, systemd-fsck 11, systemd-entrypoint 10, login 9, dhcpcd 9, multipathd 9, apparmor.systemd 9, networkd-dispatcher 8, apport 6, sudo 6, systemd-timesyncd 6, auditd 6, acpid 6, cron 5, root 4, systemd-hostnamed 4, 50-motd-news 3, systemd-modules-load 3, multipath 3, systemd-tmpfiles 2, sh 2, snapd-apparmor 2, blkdeactivate 1, systemd-growfs 1, sm-notify 1, (systemd) 1, sshd-cylon-test 1
+
+payload kinds seen: sysmon-linux XML, velociraptor, auditd / augenrules / audisp, kernel audit, cron, systemd, systemd-logind, sshd, sudo, docker/containerd, opensearch
+payload kinds NOT seen: kernel UFW/iptables, useradd/groupadd/usermod/passwd/chpasswd/su, wazuh/ossec

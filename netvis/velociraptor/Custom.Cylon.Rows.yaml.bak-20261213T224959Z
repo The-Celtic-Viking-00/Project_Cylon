@@ -1,0 +1,84 @@
+name: Custom.Cylon.Rows
+author: Cylon lab kit (Phase 12, Block 12.9)
+description: |
+  Every Interval seconds, collects a process list and a socket list from
+  every Windows and Linux client seen in the last two intervals, and
+  appends every result row of such collections to OutFile, one JSON
+  object per line, for Cylon (log type VELOCIRAPTOR, see
+  docs/log-sources.md). Beside the row's own columns each line has
+  Artifact (Name or Name/Source), ClientId, Fqdn, FlowId and _ts (epoch
+  seconds when the collection completed: the System.Flow.Completion
+  event's own _ts; the flow object's create_time is not set there).
+
+  Rows from ANY completed collection of the four artifacts are written,
+  also one started by hand in the GUI.
+
+  rsyslog (43-cylon-velociraptor.conf) ships the file; logrotate
+  (copytruncate, 14 days) rotates it. Pre-create OutFile as
+  root:syslog 0640: write_jsonl keeps the mode of an existing file.
+
+type: SERVER_EVENT
+
+parameters:
+  - name: Interval
+    type: int
+    default: 900
+  - name: OutFile
+    default: /var/lib/velociraptor-cylon/rows.json
+  - name: WindowsArtifacts
+    type: json_array
+    default: '["Windows.System.Pslist", "Windows.Network.NetstatEnriched"]'
+  - name: LinuxArtifacts
+    type: json_array
+    default: '["Linux.Sys.Pslist", "Linux.Network.Netstat"]'
+
+sources:
+  - name: Schedule
+    query: |
+      -- Once at start, then every Interval seconds. Only clients seen in the
+      -- last two intervals, so a stopped VM does not pile up queued collections.
+      LET Ticks = SELECT * FROM chain(
+          a={ SELECT now() AS Tick FROM scope() },
+          b={ SELECT now() AS Tick FROM clock(period=Interval) })
+
+      SELECT * FROM foreach(row=Ticks, query={
+        SELECT Tick, client_id AS ClientId, os_info.fqdn AS Fqdn,
+               collect_client(client_id=client_id,
+                 artifacts=if(condition=os_info.system = "windows",
+                              then=WindowsArtifacts, else=LinuxArtifacts),
+                 timeout=600).flow_id AS FlowId
+        FROM clients()
+        WHERE os_info.system IN ("windows", "linux")
+          AND last_seen_at / 1000000 > now() - 2 * Interval
+      })
+
+  - name: Rows
+    query: |
+      LET Wanted <= WindowsArtifacts + LinuxArtifacts
+
+      -- One row per completed flow and per artifact/source with results.
+      -- The Cylon* names keep the row's own columns (a process row has its
+      -- own Name, for one) from shadowing these values.
+      LET Done = SELECT * FROM foreach(
+          row={ SELECT ClientId AS CylonClientId, FlowId AS CylonFlowId,
+                       int(int=_ts) AS CylonTs,
+                       Flow.artifacts_with_results AS CylonResults
+                FROM watch_monitoring(artifact="System.Flow.Completion") },
+          query={
+            SELECT CylonClientId, CylonFlowId, CylonTs, _value AS CylonArtifact,
+                   client_info(client_id=CylonClientId).os_info.fqdn AS CylonFqdn
+            FROM foreach(row=CylonResults)
+            WHERE split(string=_value, sep="/")[0] IN Wanted
+          })
+
+      LET Rows = SELECT * FROM foreach(row=Done, query={
+          SELECT *, CylonArtifact AS Artifact, CylonClientId AS ClientId,
+                 CylonFqdn AS Fqdn, CylonFlowId AS FlowId, CylonTs AS _ts
+          FROM source(client_id=CylonClientId, flow_id=CylonFlowId,
+                      artifact=CylonArtifact)
+        })
+
+      -- write_jsonl passes its rows through; WHERE FALSE keeps them out of
+      -- the server's own result store (they are already in the flows).
+      SELECT * FROM write_jsonl(filename=OutFile, append=TRUE, max_time=5, query=Rows)
+      WHERE FALSE

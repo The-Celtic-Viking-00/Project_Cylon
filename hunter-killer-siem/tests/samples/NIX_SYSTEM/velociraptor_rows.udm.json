@@ -1,0 +1,70 @@
+[
+  {
+    "metadata": {
+      "event_type": "NETWORK_CONNECTION",
+      "event_timestamp": "2026-12-13T17:40:01Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Velocidex",
+      "product_name": "Velociraptor",
+      "product_event_type": "Windows.Network.NetstatEnriched/Netstat",
+      "description": "<134>1 2026-12-13T17:40:01.500000+00:00 ip-10-0-2-50 velociraptor-rows - - - {\"Artifact\":\"Windows.Network.NetstatEnriched/Netstat\",\"ClientId\":\"C.9e8d7c6b5a493827\",\"Fqdn\":\"DC01\",\"_ts\":1797183601,\"Pid\":3120,\"Ppid\":612,\"Name\":\"powershell.exe\",\"Path\":\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\",\"CommandLine\":\"powershell.exe -nop -w hidden\",\"Username\":\"CORP\\\\Administrator\",\"Type\":\"TCP\",\"Status\":\"ESTAB\",\"Laddr\":\"10.0.2.20\",\"Lport\":49700,\"Raddr\":\"10.0.1.10\",\"Rport\":8080}"
+    },
+    "principal": {
+      "hostname": "DC01",
+      "process": {
+        "pid": "3120",
+        "parent_process": {
+          "pid": "612"
+        },
+        "command_line": "powershell.exe -nop -w hidden",
+        "file": {
+          "full_path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+        }
+      },
+      "user": {
+        "userid": "CORP\\Administrator"
+      },
+      "ip": [
+        "10.0.2.20"
+      ],
+      "port": 49700
+    },
+    "target": {
+      "ip": [
+        "10.0.1.10"
+      ],
+      "port": 8080
+    },
+    "network": {
+      "ip_protocol": "TCP"
+    },
+    "additional": {
+      "ClientId": "C.9e8d7c6b5a493827",
+      "Name": "powershell.exe",
+      "Status": "ESTAB",
+      "syslog_host": "ip-10-0-2-50",
+      "syslog_time": "2026-12-13T17:40:01.500000+00:00",
+      "syslog_facility": "local0",
+      "syslog_severity": "info"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-13T17:40:30Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "velociraptor-rows",
+      "product_event_type": "generic",
+      "description": "<134>1 2026-12-13T17:40:30.000000+00:00 ip-10-0-2-50 velociraptor-rows - - - rows file reopened"
+    },
+    "principal": {
+      "hostname": "ip-10-0-2-50",
+      "application": "velociraptor-rows"
+    },
+    "additional": {
+      "syslog_facility": "local0",
+      "syslog_severity": "info"
+    }
+  }
+]

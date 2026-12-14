@@ -1,0 +1,350 @@
+[
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-10T04:00:01Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Security-Auditing",
+      "product_event_type": "4625",
+      "product_log_id": "5001",
+      "description": "An account failed to log on."
+    },
+    "principal": {
+      "hostname": "ATTACKER-PC",
+      "ip": [
+        "203.0.113.50"
+      ],
+      "port": 50411
+    },
+    "target": {
+      "hostname": "WS1.lab.example",
+      "user": {
+        "userid": "alice"
+      },
+      "administrative_domain": "LAB"
+    },
+    "security_result": [
+      {
+        "action": [
+          "BLOCK"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "NETWORK"
+        ]
+      }
+    },
+    "additional": {
+      "Keywords": "-9218868437227405312",
+      "EventType": "AUDIT_FAILURE",
+      "Channel": "Security",
+      "SubjectUserSid": "S-1-0-0",
+      "Status": "0xc000006d",
+      "SubStatus": "0xc000006a",
+      "LogonType": "3"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-10T04:00:03Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Security-Auditing",
+      "product_event_type": "4625",
+      "product_log_id": "5002",
+      "description": "An account failed to log on."
+    },
+    "principal": {
+      "hostname": "ATTACKER-PC",
+      "ip": [
+        "203.0.113.50"
+      ],
+      "port": 50413
+    },
+    "target": {
+      "hostname": "WS1.lab.example",
+      "user": {
+        "userid": "alice"
+      },
+      "administrative_domain": "LAB"
+    },
+    "security_result": [
+      {
+        "action": [
+          "BLOCK"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "NETWORK"
+        ]
+      }
+    },
+    "additional": {
+      "Keywords": "-9218868437227405312",
+      "EventType": "AUDIT_FAILURE",
+      "Channel": "Security",
+      "SubjectUserSid": "S-1-0-0",
+      "Status": "0xc000006d",
+      "SubStatus": "0xc000006a",
+      "LogonType": "3"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-10T04:00:05Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Security-Auditing",
+      "product_event_type": "4625",
+      "product_log_id": "5003",
+      "description": "An account failed to log on."
+    },
+    "principal": {
+      "hostname": "ATTACKER-PC",
+      "ip": [
+        "203.0.113.50"
+      ],
+      "port": 50415
+    },
+    "target": {
+      "hostname": "WS1.lab.example",
+      "user": {
+        "userid": "alice"
+      },
+      "administrative_domain": "LAB"
+    },
+    "security_result": [
+      {
+        "action": [
+          "BLOCK"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "NETWORK"
+        ]
+      }
+    },
+    "additional": {
+      "Keywords": "-9218868437227405312",
+      "EventType": "AUDIT_FAILURE",
+      "Channel": "Security",
+      "SubjectUserSid": "S-1-0-0",
+      "Status": "0xc000006d",
+      "SubStatus": "0xc000006a",
+      "LogonType": "3"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-10T04:00:09Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Security-Auditing",
+      "product_event_type": "4624",
+      "product_log_id": "5004",
+      "description": "An account was successfully logged on."
+    },
+    "principal": {
+      "hostname": "ATTACKER-PC",
+      "ip": [
+        "203.0.113.50"
+      ],
+      "port": 50420
+    },
+    "target": {
+      "hostname": "WS1.lab.example",
+      "user": {
+        "userid": "alice"
+      },
+      "administrative_domain": "LAB"
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "REMOTE_INTERACTIVE"
+        ]
+      }
+    },
+    "additional": {
+      "Keywords": "-9214364837600034816",
+      "EventType": "AUDIT_SUCCESS",
+      "Channel": "Security",
+      "SubjectUserName": "WS1$",
+      "SubjectDomainName": "LAB",
+      "TargetLogonId": "0x3e7a21",
+      "LogonType": "10",
+      "AuthenticationPackageName": "Negotiate"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-10T04:02:00Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Security-Auditing",
+      "product_event_type": "4624",
+      "product_log_id": "5005",
+      "description": "An account was successfully logged on."
+    },
+    "principal": {
+      "ip": [
+        "198.51.100.7"
+      ]
+    },
+    "target": {
+      "hostname": "WS1.lab.example",
+      "user": {
+        "userid": "bob"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "NETWORK"
+        ]
+      }
+    },
+    "additional": {
+      "Channel": "Security",
+      "LogonType": "3"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGOUT",
+      "event_timestamp": "2026-12-10T04:20:00Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Security-Auditing",
+      "product_event_type": "4634",
+      "product_log_id": "5006",
+      "description": "An account was logged off."
+    },
+    "target": {
+      "hostname": "WS1.lab.example",
+      "user": {
+        "userid": "alice"
+      }
+    },
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "REMOTE_INTERACTIVE"
+        ]
+      }
+    },
+    "additional": {
+      "Channel": "Security",
+      "TargetLogonId": "0x3e7a21",
+      "LogonType": "10"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGOUT",
+      "event_timestamp": "2026-12-10T04:19:58Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Security-Auditing",
+      "product_event_type": "4647",
+      "product_log_id": "5007",
+      "description": "User initiated logoff."
+    },
+    "target": {
+      "hostname": "WS1.lab.example",
+      "user": {
+        "userid": "alice"
+      },
+      "administrative_domain": "LAB"
+    },
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "MECHANISM_UNSPECIFIED"
+        ]
+      }
+    },
+    "additional": {
+      "Channel": "Security"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-10T04:05:00Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Security-Auditing",
+      "product_event_type": "4648",
+      "product_log_id": "5008",
+      "description": "A logon was attempted using explicit credentials."
+    },
+    "principal": {
+      "user": {
+        "userid": "alice"
+      },
+      "administrative_domain": "LAB"
+    },
+    "target": {
+      "hostname": "DC1.lab.example",
+      "user": {
+        "userid": "administrator"
+      },
+      "administrative_domain": "LAB"
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "MECHANISM_UNSPECIFIED"
+        ]
+      }
+    },
+    "additional": {
+      "Channel": "Security",
+      "ProcessName": "C:\\Windows\\System32\\runas.exe"
+    }
+  }
+]

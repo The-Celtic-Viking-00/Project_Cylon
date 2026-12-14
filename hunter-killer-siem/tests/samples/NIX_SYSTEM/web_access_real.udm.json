@@ -1,0 +1,536 @@
+[
+  {
+    "metadata": {
+      "event_type": "NETWORK_HTTP",
+      "event_timestamp": "2026-12-14T08:46:28.042996Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "nginx-access",
+      "product_event_type": "http_access",
+      "description": "<174>1 2026-12-14T08:46:28.042996+00:00 web01 nginx-access - - - 127.0.0.1 - - [14/Dec/2026:08:46:28 +0000] \"GET / HTTP/1.1\" 200 417 \"-\" \"Mozilla/5.0 (lab check)\""
+    },
+    "principal": {
+      "ip": [
+        "127.0.0.1"
+      ]
+    },
+    "target": {
+      "hostname": "web01",
+      "application": "nginx-access",
+      "url": "/"
+    },
+    "network": {
+      "application_protocol": "HTTP",
+      "http": {
+        "method": "GET",
+        "response_code": 200,
+        "user_agent": "Mozilla/5.0 (lab check)"
+      },
+      "received_bytes": 417
+    },
+    "additional": {
+      "log_time": "14/Dec/2026:08:46:28 +0000",
+      "http_version": "HTTP/1.1",
+      "syslog_facility": "local5",
+      "syslog_severity": "info"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_HTTP",
+      "event_timestamp": "2026-12-14T08:46:28.052503Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "nginx-access",
+      "product_event_type": "http_access",
+      "description": "<174>1 2026-12-14T08:46:28.052503+00:00 web01 nginx-access - - - 127.0.0.1 - - [14/Dec/2026:08:46:28 +0000] \"GET /policies.html HTTP/1.1\" 200 230 \"-\" \"Mozilla/5.0 (lab check)\""
+    },
+    "principal": {
+      "ip": [
+        "127.0.0.1"
+      ]
+    },
+    "target": {
+      "hostname": "web01",
+      "application": "nginx-access",
+      "url": "/policies.html"
+    },
+    "network": {
+      "application_protocol": "HTTP",
+      "http": {
+        "method": "GET",
+        "response_code": 200,
+        "user_agent": "Mozilla/5.0 (lab check)"
+      },
+      "received_bytes": 230
+    },
+    "additional": {
+      "log_time": "14/Dec/2026:08:46:28 +0000",
+      "http_version": "HTTP/1.1",
+      "syslog_facility": "local5",
+      "syslog_severity": "info"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_HTTP",
+      "event_timestamp": "2026-12-14T08:46:28.061809Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "nginx-access",
+      "product_event_type": "http_access",
+      "description": "<174>1 2026-12-14T08:46:28.061809+00:00 web01 nginx-access - - - 127.0.0.1 - - [14/Dec/2026:08:46:28 +0000] \"GET /directory/ HTTP/1.1\" 200 578 \"-\" \"Mozilla/5.0 (lab check)\""
+    },
+    "principal": {
+      "ip": [
+        "127.0.0.1"
+      ]
+    },
+    "target": {
+      "hostname": "web01",
+      "application": "nginx-access",
+      "url": "/directory/"
+    },
+    "network": {
+      "application_protocol": "HTTP",
+      "http": {
+        "method": "GET",
+        "response_code": 200,
+        "user_agent": "Mozilla/5.0 (lab check)"
+      },
+      "received_bytes": 578
+    },
+    "additional": {
+      "log_time": "14/Dec/2026:08:46:28 +0000",
+      "http_version": "HTTP/1.1",
+      "syslog_facility": "local5",
+      "syslog_severity": "info"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_HTTP",
+      "event_timestamp": "2026-12-14T08:46:28.071171Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "nginx-access",
+      "product_event_type": "http_access",
+      "description": "<174>1 2026-12-14T08:46:28.071171+00:00 web01 nginx-access - - - 127.0.0.1 - - [14/Dec/2026:08:46:28 +0000] \"GET /directory/?q=clark HTTP/1.1\" 200 174 \"-\" \"Mozilla/5.0 (lab check)\""
+    },
+    "principal": {
+      "ip": [
+        "127.0.0.1"
+      ]
+    },
+    "target": {
+      "hostname": "web01",
+      "application": "nginx-access",
+      "url": "/directory/?q=clark"
+    },
+    "network": {
+      "application_protocol": "HTTP",
+      "http": {
+        "method": "GET",
+        "response_code": 200,
+        "user_agent": "Mozilla/5.0 (lab check)"
+      },
+      "received_bytes": 174
+    },
+    "additional": {
+      "log_time": "14/Dec/2026:08:46:28 +0000",
+      "http_version": "HTTP/1.1",
+      "syslog_facility": "local5",
+      "syslog_severity": "info"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_HTTP",
+      "event_timestamp": "2026-12-14T08:46:28.080109Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "nginx-access",
+      "product_event_type": "http_access",
+      "description": "<174>1 2026-12-14T08:46:28.080109+00:00 web01 nginx-access - - - 127.0.0.1 - - [14/Dec/2026:08:46:28 +0000] \"GET /directory/api HTTP/1.1\" 200 770 \"-\" \"Mozilla/5.0 (lab check)\""
+    },
+    "principal": {
+      "ip": [
+        "127.0.0.1"
+      ]
+    },
+    "target": {
+      "hostname": "web01",
+      "application": "nginx-access",
+      "url": "/directory/api"
+    },
+    "network": {
+      "application_protocol": "HTTP",
+      "http": {
+        "method": "GET",
+        "response_code": 200,
+        "user_agent": "Mozilla/5.0 (lab check)"
+      },
+      "received_bytes": 770
+    },
+    "additional": {
+      "log_time": "14/Dec/2026:08:46:28 +0000",
+      "http_version": "HTTP/1.1",
+      "syslog_facility": "local5",
+      "syslog_severity": "info"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-14T08:46:28.088412Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "nginx-error",
+      "product_event_type": "generic",
+      "description": "<171>1 2026-12-14T08:46:28.088412+00:00 web01 nginx-error - - - 2026/12/14 08:46:28 [error] 2292#2292: *12 open() \"/var/www/intranet/nothere\" failed (2: No such file or directory), client: 127.0.0.1, server: intranet.lab.local, request: \"GET /nothere HTTP/1.1\", host: \"127.0.0.1\""
+    },
+    "principal": {
+      "hostname": "web01",
+      "application": "nginx-error"
+    },
+    "additional": {
+      "syslog_facility": "local5",
+      "syslog_severity": "err"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_HTTP",
+      "event_timestamp": "2026-12-14T08:46:28.088448Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "nginx-access",
+      "product_event_type": "http_access",
+      "description": "<174>1 2026-12-14T08:46:28.088448+00:00 web01 nginx-access - - - 127.0.0.1 - - [14/Dec/2026:08:46:28 +0000] \"GET /nothere HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.0 (lab check)\""
+    },
+    "principal": {
+      "ip": [
+        "127.0.0.1"
+      ]
+    },
+    "target": {
+      "hostname": "web01",
+      "application": "nginx-access",
+      "url": "/nothere"
+    },
+    "network": {
+      "application_protocol": "HTTP",
+      "http": {
+        "method": "GET",
+        "response_code": 404,
+        "user_agent": "Mozilla/5.0 (lab check)"
+      },
+      "received_bytes": 162
+    },
+    "additional": {
+      "log_time": "14/Dec/2026:08:46:28 +0000",
+      "http_version": "HTTP/1.1",
+      "syslog_facility": "local5",
+      "syslog_severity": "info"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-14T08:39:52.112030Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "nginx-error",
+      "product_event_type": "generic",
+      "description": "<171>1 2026-12-14T08:39:52.112030+00:00 web01 nginx-error - - - 2026/12/14 08:39:47 [notice] 2120#2120: using inherited sockets from \"5;6;\""
+    },
+    "principal": {
+      "hostname": "web01",
+      "application": "nginx-error"
+    },
+    "additional": {
+      "syslog_facility": "local5",
+      "syslog_severity": "err"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_HTTP",
+      "event_timestamp": "2026-12-14T08:46:27.560536Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "docker-httpd-cve-2021-41773",
+      "product_event_type": "http_access",
+      "description": "<166>1 2026-12-14T08:46:27.560536+00:00 vuln01 docker-httpd-cve-2021-41773 2569 - -  172.17.0.1 - - [14/Dec/2026:08:46:27 +0000] \"GET / HTTP/1.1\" 200 45"
+    },
+    "principal": {
+      "ip": [
+        "172.17.0.1"
+      ]
+    },
+    "target": {
+      "hostname": "vuln01",
+      "application": "docker-httpd-cve-2021-41773",
+      "process": {
+        "pid": "2569"
+      },
+      "url": "/"
+    },
+    "network": {
+      "application_protocol": "HTTP",
+      "http": {
+        "method": "GET",
+        "response_code": 200
+      },
+      "received_bytes": 45
+    },
+    "additional": {
+      "log_time": "14/Dec/2026:08:46:27 +0000",
+      "http_version": "HTTP/1.1",
+      "syslog_facility": "local4",
+      "syslog_severity": "info"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-14T08:40:26.824987Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "docker-httpd-cve-2021-41773",
+      "product_event_type": "generic",
+      "description": "<163>1 2026-12-14T08:40:26.824987+00:00 vuln01 docker-httpd-cve-2021-41773 2569 - -  AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.17.0.2. Set the 'ServerName' directive globally to suppress this message"
+    },
+    "principal": {
+      "hostname": "vuln01",
+      "application": "docker-httpd-cve-2021-41773",
+      "process": {
+        "pid": "2569"
+      }
+    },
+    "additional": {
+      "syslog_facility": "local4",
+      "syslog_severity": "err"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-14T08:40:26.827726Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "docker-httpd-cve-2021-41773",
+      "product_event_type": "generic",
+      "description": "<163>1 2026-12-14T08:40:26.827726+00:00 vuln01 docker-httpd-cve-2021-41773 2569 - -  AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.17.0.2. Set the 'ServerName' directive globally to suppress this message"
+    },
+    "principal": {
+      "hostname": "vuln01",
+      "application": "docker-httpd-cve-2021-41773",
+      "process": {
+        "pid": "2569"
+      }
+    },
+    "additional": {
+      "syslog_facility": "local4",
+      "syslog_severity": "err"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-14T08:40:49.227036Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "docker-solr-log4shell",
+      "product_event_type": "generic",
+      "description": "<166>1 2026-12-14T08:40:49.227036+00:00 vuln01 docker-solr-log4shell 2569 - -  Created new core 'demo'"
+    },
+    "principal": {
+      "hostname": "vuln01",
+      "application": "docker-solr-log4shell",
+      "process": {
+        "pid": "2569"
+      }
+    },
+    "additional": {
+      "syslog_facility": "local4",
+      "syslog_severity": "info"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-14T08:40:49.288687Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "docker-solr-log4shell",
+      "product_event_type": "generic",
+      "description": "<166>1 2026-12-14T08:40:49.288687+00:00 vuln01 docker-solr-log4shell 2569 - -  Created demo"
+    },
+    "principal": {
+      "hostname": "vuln01",
+      "application": "docker-solr-log4shell",
+      "process": {
+        "pid": "2569"
+      }
+    },
+    "additional": {
+      "syslog_facility": "local4",
+      "syslog_severity": "info"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-14T08:40:49.288807Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "docker-solr-log4shell",
+      "product_event_type": "generic",
+      "description": "<166>1 2026-12-14T08:40:49.288807+00:00 vuln01 docker-solr-log4shell 2569 - -  Loading example data"
+    },
+    "principal": {
+      "hostname": "vuln01",
+      "application": "docker-solr-log4shell",
+      "process": {
+        "pid": "2569"
+      }
+    },
+    "additional": {
+      "syslog_facility": "local4",
+      "syslog_severity": "info"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-14T08:40:45.927159Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "docker-jenkins-old",
+      "product_event_type": "generic",
+      "description": "<163>1 2026-12-14T08:40:45.927159+00:00 vuln01 docker-jenkins-old 2569 - -  2026-12-14 08:40:45.924+0000 [id=24]#011INFO#011hudson.lifecycle.Lifecycle#onReady: Jenkins is fully up and running"
+    },
+    "principal": {
+      "hostname": "vuln01",
+      "application": "docker-jenkins-old",
+      "process": {
+        "pid": "2569"
+      }
+    },
+    "additional": {
+      "syslog_facility": "local4",
+      "syslog_severity": "err"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-14T08:41:08.544878Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "docker-jenkins-old",
+      "product_event_type": "generic",
+      "description": "<163>1 2026-12-14T08:41:08.544878+00:00 vuln01 docker-jenkins-old 2569 - -  2026-12-14 08:41:08.543+0000 [id=47]#011INFO#011h.m.DownloadService$Downloadable#load: Obtained the updated data file for hudson.tasks.Maven.MavenInstaller"
+    },
+    "principal": {
+      "hostname": "vuln01",
+      "application": "docker-jenkins-old",
+      "process": {
+        "pid": "2569"
+      }
+    },
+    "additional": {
+      "syslog_facility": "local4",
+      "syslog_severity": "err"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-14T08:41:08.546434Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "docker-jenkins-old",
+      "product_event_type": "generic",
+      "description": "<163>1 2026-12-14T08:41:08.546434+00:00 vuln01 docker-jenkins-old 2569 - -  2026-12-14 08:41:08.545+0000 [id=47]#011INFO#011hudson.util.Retrier#start: Performed the action check updates server successfully at the attempt #1"
+    },
+    "principal": {
+      "hostname": "vuln01",
+      "application": "docker-jenkins-old",
+      "process": {
+        "pid": "2569"
+      }
+    },
+    "additional": {
+      "syslog_facility": "local4",
+      "syslog_severity": "err"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-14T08:40:32.192550Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "docker-tomcat-manager",
+      "product_event_type": "generic",
+      "description": "<163>1 2026-12-14T08:40:32.192550+00:00 vuln01 docker-tomcat-manager 2569 - -  14-Dec-2026 08:40:32.192 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true]."
+    },
+    "principal": {
+      "hostname": "vuln01",
+      "application": "docker-tomcat-manager",
+      "process": {
+        "pid": "2569"
+      }
+    },
+    "additional": {
+      "syslog_facility": "local4",
+      "syslog_severity": "err"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-14T08:40:32.189872Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "docker-tomcat-manager",
+      "product_event_type": "generic",
+      "description": "<163>1 2026-12-14T08:40:32.189872+00:00 vuln01 docker-tomcat-manager 2569 - -  14-Dec-2026 08:40:32.184 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version:        Apache Tomcat/8.0.43"
+    },
+    "principal": {
+      "hostname": "vuln01",
+      "application": "docker-tomcat-manager",
+      "process": {
+        "pid": "2569"
+      }
+    },
+    "additional": {
+      "syslog_facility": "local4",
+      "syslog_severity": "err"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-14T08:40:32.190001Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "docker-tomcat-manager",
+      "product_event_type": "generic",
+      "description": "<163>1 2026-12-14T08:40:32.190001+00:00 vuln01 docker-tomcat-manager 2569 - -  14-Dec-2026 08:40:32.186 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Mar 28 2017 14:42:59 UTC"
+    },
+    "principal": {
+      "hostname": "vuln01",
+      "application": "docker-tomcat-manager",
+      "process": {
+        "pid": "2569"
+      }
+    },
+    "additional": {
+      "syslog_facility": "local4",
+      "syslog_severity": "err"
+    }
+  }
+]

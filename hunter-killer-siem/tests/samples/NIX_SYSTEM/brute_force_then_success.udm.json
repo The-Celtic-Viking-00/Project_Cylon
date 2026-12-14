@@ -1,0 +1,317 @@
+[
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-09T23:00:05Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sshd",
+      "product_event_type": "sshd_failed_password",
+      "description": "Dec  9 23:00:05 web1 sshd[5001]: Failed password for don from 203.0.113.50 port 50001 ssh2"
+    },
+    "principal": {
+      "ip": [
+        "203.0.113.50"
+      ],
+      "port": 50001
+    },
+    "target": {
+      "hostname": "web1",
+      "application": "sshd",
+      "process": {
+        "pid": "5001"
+      },
+      "user": {
+        "userid": "don"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "BLOCK"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "USERNAME_PASSWORD"
+        ]
+      }
+    },
+    "additional": {
+      "auth_method": "password"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-09T23:00:10Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sshd",
+      "product_event_type": "sshd_failed_password",
+      "description": "Dec  9 23:00:10 web1 sshd[5002]: Failed password for don from 203.0.113.50 port 50002 ssh2"
+    },
+    "principal": {
+      "ip": [
+        "203.0.113.50"
+      ],
+      "port": 50002
+    },
+    "target": {
+      "hostname": "web1",
+      "application": "sshd",
+      "process": {
+        "pid": "5002"
+      },
+      "user": {
+        "userid": "don"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "BLOCK"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "USERNAME_PASSWORD"
+        ]
+      }
+    },
+    "additional": {
+      "auth_method": "password"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-09T23:00:15Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sshd",
+      "product_event_type": "sshd_failed_password",
+      "description": "Dec  9 23:00:15 web1 sshd[5003]: Failed password for don from 203.0.113.50 port 50003 ssh2"
+    },
+    "principal": {
+      "ip": [
+        "203.0.113.50"
+      ],
+      "port": 50003
+    },
+    "target": {
+      "hostname": "web1",
+      "application": "sshd",
+      "process": {
+        "pid": "5003"
+      },
+      "user": {
+        "userid": "don"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "BLOCK"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "USERNAME_PASSWORD"
+        ]
+      }
+    },
+    "additional": {
+      "auth_method": "password"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-09T23:00:20Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sshd",
+      "product_event_type": "sshd_failed_password",
+      "description": "Dec  9 23:00:20 web1 sshd[5004]: Failed password for don from 203.0.113.50 port 50004 ssh2"
+    },
+    "principal": {
+      "ip": [
+        "203.0.113.50"
+      ],
+      "port": 50004
+    },
+    "target": {
+      "hostname": "web1",
+      "application": "sshd",
+      "process": {
+        "pid": "5004"
+      },
+      "user": {
+        "userid": "don"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "BLOCK"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "USERNAME_PASSWORD"
+        ]
+      }
+    },
+    "additional": {
+      "auth_method": "password"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-09T23:00:25Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sshd",
+      "product_event_type": "sshd_failed_password",
+      "description": "Dec  9 23:00:25 web1 sshd[5005]: Failed password for don from 203.0.113.50 port 50005 ssh2"
+    },
+    "principal": {
+      "ip": [
+        "203.0.113.50"
+      ],
+      "port": 50005
+    },
+    "target": {
+      "hostname": "web1",
+      "application": "sshd",
+      "process": {
+        "pid": "5005"
+      },
+      "user": {
+        "userid": "don"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "BLOCK"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "USERNAME_PASSWORD"
+        ]
+      }
+    },
+    "additional": {
+      "auth_method": "password"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-09T23:00:30Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sshd",
+      "product_event_type": "sshd_failed_password",
+      "description": "Dec  9 23:00:30 web1 sshd[5006]: Failed password for don from 203.0.113.50 port 50006 ssh2"
+    },
+    "principal": {
+      "ip": [
+        "203.0.113.50"
+      ],
+      "port": 50006
+    },
+    "target": {
+      "hostname": "web1",
+      "application": "sshd",
+      "process": {
+        "pid": "5006"
+      },
+      "user": {
+        "userid": "don"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "BLOCK"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "USERNAME_PASSWORD"
+        ]
+      }
+    },
+    "additional": {
+      "auth_method": "password"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-09T23:01:30Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sshd",
+      "product_event_type": "sshd_accepted",
+      "description": "Dec  9 23:01:30 web1 sshd[5007]: Accepted password for don from 203.0.113.50 port 50007 ssh2"
+    },
+    "principal": {
+      "ip": [
+        "203.0.113.50"
+      ],
+      "port": 50007
+    },
+    "target": {
+      "hostname": "web1",
+      "application": "sshd",
+      "process": {
+        "pid": "5007"
+      },
+      "user": {
+        "userid": "don"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "USERNAME_PASSWORD"
+        ]
+      }
+    },
+    "additional": {
+      "auth_method": "password"
+    }
+  }
+]

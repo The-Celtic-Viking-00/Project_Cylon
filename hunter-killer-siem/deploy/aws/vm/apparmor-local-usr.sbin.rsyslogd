@@ -1,0 +1,3 @@
+# /etc/apparmor.d/local/usr.sbin.rsyslogd: lets rsyslog write the Windows staging folder.
+/var/lib/cylon/staging/ r,
+/var/lib/cylon/staging/** rwk,

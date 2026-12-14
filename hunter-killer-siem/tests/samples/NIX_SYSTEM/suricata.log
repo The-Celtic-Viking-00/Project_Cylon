@@ -1,0 +1,4 @@
+<166>1 2026-12-13T17:41:02.120001+00:00 ip-10-0-2-30 suricata-eve - - - {"timestamp":"2026-12-13T17:41:02.118204+0000","flow_id":1123581321345589,"event_type":"alert","src_ip":"10.0.1.10","src_port":51544,"dest_ip":"10.0.2.30","dest_port":22,"proto":"TCP","alert":{"action":"allowed","gid":1,"signature_id":2001219,"rev":20,"signature":"ET SCAN Potential SSH Scan","category":"Attempted Information Leak","severity":2}}
+<166>1 2026-12-13T17:42:05.004000+00:00 ip-10-0-2-30 suricata-eve - - - {"timestamp":"2026-12-13T17:42:05.002311+0000","event_type":"flow","host":"lnx01-sensor","src_ip":"10.0.1.10","dest_ip":"10.0.2.30","proto":"TCP","flow":{"pkts_toserver":14,"bytes_toserver":2958}}
+<166>1 2026-12-13T17:50:00.000000+00:00 ip-10-0-2-30 suricata-eve - - - eve output file reopened
+<166>1 2026-12-13T17:51:00.000000+00:00 ip-10-0-1-10 suricata-eve - - - {"timestamp":"2026-12-13T17:51:00.000000+0000","event_type":"stats","syslog_host":"ip-10-0-2-50"}

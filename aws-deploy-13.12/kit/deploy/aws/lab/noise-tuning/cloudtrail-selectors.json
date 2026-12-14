@@ -1,0 +1,22 @@
+[
+  {
+    "Name": "Management events, read and write",
+    "FieldSelectors": [
+      { "Field": "eventCategory", "Equals": ["Management"] }
+    ]
+  },
+  {
+    "Name": "S3 object reads and writes on the flow-log and GuardDuty buckets, except Cylon's own log copying",
+    "FieldSelectors": [
+      { "Field": "eventCategory", "Equals": ["Data"] },
+      { "Field": "resources.type", "Equals": ["AWS::S3::Object"] },
+      { "Field": "resources.ARN", "StartsWith": [
+          "arn:aws:s3:::threathunt-vpcflow-ACCOUNT_ID/",
+          "arn:aws:s3:::cylon-guardduty-findings-ACCOUNT_ID/"
+      ] },
+      { "Field": "userIdentity.arn", "NotStartsWith": [
+          "arn:aws:sts::ACCOUNT_ID:assumed-role/CYLON01-Role/"
+      ] }
+    ]
+  }
+]

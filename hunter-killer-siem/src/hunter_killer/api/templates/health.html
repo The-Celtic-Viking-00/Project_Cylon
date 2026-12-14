@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Ingestion health</h1>
+<p class="meta">As of {{ report.generated_at|utc }}. Counts cover the last 24 hours. No alerts: each row says what it sees.</p>
+<table class="health">
+<thead><tr><th>Log type</th><th>Status</th><th>Last ingested</th><th>Events</th><th>Parse errors</th><th>GENERIC_EVENT</th><th>Newest event</th><th>Lag</th><th>In the future</th><th>Waiting files</th></tr></thead>
+<tbody>
+{% for row in report.log_types %}
+<tr class="status-{{ row.status|replace(" ", "-") }}">
+<td>{{ row.log_type|visible }}</td>
+<td><span class="chip {{ row.status|status_chip }}">{{ row.status }}</span></td>
+<td>{% if row.last_ingested %}{{ row.last_ingested|utc }} ({{ row.age_seconds|span }} ago){% endif %}</td>
+<td>{{ row.events_24h }}</td>
+<td>{{ row.parse_errors_24h }}</td>
+<td>{% if row.generic_share_24h is not none %}{{ (row.generic_share_24h * 100)|round|int }}%{% endif %}</td>
+<td>{{ row.newest_event|utc }}</td>
+<td>{{ row.lag_seconds|span }}</td>
+<td>{{ row.future_events }}</td>
+<td>{{ row.waiting_files }}{% if row.waiting_files >= waiting_cap %} or more{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+<h2>Last {{ report.recent_runs|length }} files read</h2>
+<table class="runs">
+<thead><tr><th>Finished (UTC)</th><th>Log type</th><th>File</th><th>Status</th><th>Read</th><th>Stored</th><th>Duplicates</th><th>Failed</th><th>Skipped</th><th>Reason</th></tr></thead>
+<tbody>
+{% for run in report.recent_runs %}
+<tr>
+<td>{{ run.finished_at|utc }}</td>
+<td>{{ run.log_type|visible }}</td>
+<td>{{ run.original_name|visible }}</td>
+<td><span class="chip {{ run.status|status_chip }}">{{ run.status }}</span></td>
+<td>{{ run.records_read }}</td>
+<td>{{ run.stored }}</td>
+<td>{{ run.duplicates }}</td>
+<td>{{ run.failed }}</td>
+<td>{{ run.skipped }}</td>
+<td>{{ (run.reason or "")|visible }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

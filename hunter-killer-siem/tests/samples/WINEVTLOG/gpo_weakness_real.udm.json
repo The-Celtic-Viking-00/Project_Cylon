@@ -1,0 +1,258 @@
+[
+  {
+    "metadata": {
+      "event_type": "USER_CHANGE_PERMISSIONS",
+      "event_timestamp": "2026-12-14T10:27:13.681642Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Security-Auditing",
+      "product_event_type": "4738",
+      "product_log_id": "736026"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local",
+      "administrative_domain": "LAB",
+      "user": {
+        "userid": "EC2AMAZ-VAFPAEE$",
+        "windows_sid": "S-1-5-18"
+      }
+    },
+    "target": {
+      "administrative_domain": "LAB",
+      "user": {
+        "userid": "svc_web",
+        "windows_sid": "S-1-5-21-391006851-2022789845-3521147971-1208"
+      }
+    },
+    "additional": {
+      "Channel": "Security",
+      "Keywords": "0x8020000000000000",
+      "Level": "0",
+      "Opcode": "0",
+      "ProcessID": "660",
+      "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+      "ThreadID": "1124",
+      "Task": "13824",
+      "Version": "0",
+      "SubjectLogonId": "0xc9009",
+      "PasswordLastSet": "12/14/2026 10:27:13 AM"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_CHANGE_PERMISSIONS",
+      "event_timestamp": "2026-12-14T10:27:13.855287Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Security-Auditing",
+      "product_event_type": "4738",
+      "product_log_id": "736038"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local",
+      "administrative_domain": "LAB",
+      "user": {
+        "userid": "EC2AMAZ-VAFPAEE$",
+        "windows_sid": "S-1-5-18"
+      }
+    },
+    "target": {
+      "administrative_domain": "LAB",
+      "user": {
+        "userid": "joseph.hill",
+        "windows_sid": "S-1-5-21-391006851-2022789845-3521147971-1142"
+      }
+    },
+    "additional": {
+      "Channel": "Security",
+      "Keywords": "0x8020000000000000",
+      "Level": "0",
+      "Opcode": "0",
+      "ProcessID": "660",
+      "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+      "ThreadID": "1124",
+      "Task": "13824",
+      "Version": "0",
+      "SubjectLogonId": "0xc9009",
+      "PasswordLastSet": "12/14/2026 10:27:13 AM"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_CREATION",
+      "event_timestamp": "2026-12-14T10:27:14.055216Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Security-Auditing",
+      "product_event_type": "4720",
+      "product_log_id": "736052"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local",
+      "administrative_domain": "LAB",
+      "user": {
+        "userid": "EC2AMAZ-VAFPAEE$",
+        "windows_sid": "S-1-5-18"
+      }
+    },
+    "target": {
+      "administrative_domain": "LAB",
+      "user": {
+        "userid": "tmp.helpdesk",
+        "windows_sid": "S-1-5-21-391006851-2022789845-3521147971-1217"
+      }
+    },
+    "additional": {
+      "Channel": "Security",
+      "Keywords": "0x8020000000000000",
+      "Level": "0",
+      "Opcode": "0",
+      "ProcessID": "660",
+      "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+      "ThreadID": "1124",
+      "Task": "13824",
+      "Version": "0",
+      "SubjectLogonId": "0x83cb0",
+      "SamAccountName": "tmp.helpdesk",
+      "DisplayName": "Temp Helpdesk",
+      "UserPrincipalName": "tmp.helpdesk@lab.local",
+      "PasswordLastSet": "%%1794",
+      "AccountExpires": "%%1794",
+      "PrimaryGroupId": "513",
+      "OldUacValue": "0x0",
+      "NewUacValue": "0x11",
+      "UserAccountControl": "\n#011#011%%2080\n#011#011%%2084",
+      "LogonHours": "%%1793"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_CHANGE_PERMISSIONS",
+      "event_timestamp": "2026-12-14T10:27:14.186791Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Security-Auditing",
+      "product_event_type": "4742",
+      "product_log_id": "736065"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local",
+      "administrative_domain": "LAB",
+      "user": {
+        "userid": "EC2AMAZ-VAFPAEE$",
+        "windows_sid": "S-1-5-18"
+      }
+    },
+    "target": {
+      "administrative_domain": "LAB",
+      "user": {
+        "userid": "FS01$",
+        "windows_sid": "S-1-5-21-391006851-2022789845-3521147971-1216"
+      }
+    },
+    "additional": {
+      "Channel": "Security",
+      "Keywords": "0x8020000000000000",
+      "Level": "0",
+      "Opcode": "0",
+      "ProcessID": "660",
+      "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+      "ThreadID": "1124",
+      "Task": "13825",
+      "Version": "0",
+      "SubjectLogonId": "0x83cb0",
+      "OldUacValue": "0x80",
+      "NewUacValue": "0x2080",
+      "UserAccountControl": "\n#011#011%%2093"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SETTING_MODIFICATION",
+      "event_timestamp": "2026-12-14T10:27:24.659048Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Security-Auditing",
+      "product_event_type": "5136",
+      "product_log_id": "736113"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local",
+      "administrative_domain": "NT AUTHORITY",
+      "user": {
+        "userid": "SYSTEM",
+        "windows_sid": "S-1-5-18"
+      }
+    },
+    "target": {
+      "resource": {
+        "name": "CN=Domain Admins,CN=Users,DC=lab,DC=local"
+      }
+    },
+    "additional": {
+      "Channel": "Security",
+      "Keywords": "0x8020000000000000",
+      "Level": "0",
+      "Opcode": "0",
+      "ProcessID": "660",
+      "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+      "ThreadID": "772",
+      "Task": "14081",
+      "Version": "0",
+      "OpCorrelationID": "{364cf8e2-67e8-4879-8eda-bbcca2498bc0}",
+      "SubjectLogonId": "0x83cb0",
+      "DSName": "lab.local",
+      "DSType": "%%14676",
+      "ObjectGUID": "{14368d44-8265-42bf-911b-afcf5249c8bf}",
+      "ObjectClass": "group",
+      "AttributeLDAPDisplayName": "member",
+      "AttributeSyntaxOID": "2.5.5.1",
+      "AttributeValue": "CN=adm-rkeller,OU=Admins,OU=Fabrikam,DC=lab,DC=local",
+      "OperationType": "%%14674"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_RESOURCE_ACCESS",
+      "event_timestamp": "2026-12-14T10:34:55.461068Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Security-Auditing",
+      "product_event_type": "5140",
+      "product_log_id": "393376"
+    },
+    "principal": {
+      "hostname": "FS01.lab.local",
+      "administrative_domain": "LAB",
+      "user": {
+        "userid": "WS02$",
+        "windows_sid": "S-1-5-21-391006851-2022789845-3521147971-1215"
+      },
+      "ip": [
+        "10.0.3.20"
+      ],
+      "port": 49763
+    },
+    "target": {
+      "resource": {
+        "name": "\\\\*\\Scripts"
+      }
+    },
+    "additional": {
+      "Channel": "Security",
+      "Keywords": "0x8020000000000000",
+      "Level": "0",
+      "Opcode": "0",
+      "ProcessID": "4",
+      "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+      "ThreadID": "292",
+      "Task": "12808",
+      "Version": "1",
+      "SubjectLogonId": "0x50b80",
+      "ObjectType": "File",
+      "ShareLocalPath": "\\??\\C:\\Shares\\Scripts",
+      "AccessMask": "0x1",
+      "AccessList": "%%4416\n#011#011#011#011"
+    }
+  }
+]

@@ -1,0 +1,36 @@
+[
+ {
+  "metadata": {"event_type": "SETTING_CREATION", "event_timestamp": "2026-12-13T15:10:01.123456Z", "log_type": "WINEVTLOG", "vendor_name": "Microsoft", "product_name": "Microsoft-Windows-Windows Firewall With Advanced Security", "product_event_type": "2004", "product_log_id": "501"},
+  "principal": {"hostname": "EC2AMAZ-MHT49LP", "user": {"windows_sid": "S-1-5-21-3471133136-2963561160-3931775028-1001"}, "process": {"file": {"full_path": "C:\\Windows\\System32\\netsh.exe"}}},
+  "target": {"resource": {"name": "Open SSH Port 22", "resource_type": "FIREWALL_RULE"}},
+  "additional": {"Channel": "Microsoft-Windows-Windows Firewall With Advanced Security/Firewall", "Keywords": "0x8000020000000000", "Level": "4", "Opcode": "0", "ProcessID": "2204", "ProviderGuid": "{d1bc9aff-2abf-4d71-9146-ecb2a986eb85}", "Task": "0", "ThreadID": "3100", "UserID": "S-1-5-19", "Version": "0", "RuleId": "{8736B31E-8792-452E-8D2D-C45621F236AF}", "Origin": "1", "Direction": "1", "Protocol": "6", "LocalPorts": "22", "RemotePorts": "*", "Action": "3", "Profiles": "2147483647"}
+ },
+ {
+  "metadata": {"event_type": "SETTING_DELETION", "event_timestamp": "2026-12-13T15:12:30.500000Z", "log_type": "WINEVTLOG", "vendor_name": "Microsoft", "product_name": "Microsoft-Windows-Windows Firewall With Advanced Security", "product_event_type": "2052", "product_log_id": "502"},
+  "principal": {"hostname": "EC2AMAZ-VAFPAEE.lab.local", "user": {"windows_sid": "S-1-5-18"}, "process": {"file": {"full_path": "C:\\Windows\\System32\\svchost.exe"}}},
+  "target": {"resource": {"name": "Remote Desktop - User Mode (TCP-In)", "resource_type": "FIREWALL_RULE"}},
+  "additional": {"Channel": "Microsoft-Windows-Windows Firewall With Advanced Security/Firewall", "Keywords": "0x8000020000000000", "Level": "4", "Opcode": "0", "ProcessID": "2204", "ProviderGuid": "{d1bc9aff-2abf-4d71-9146-ecb2a986eb85}", "Task": "0", "ThreadID": "3100", "UserID": "S-1-5-19", "Version": "0", "RuleId": "RemoteDesktop-UserMode-In-TCP", "ErrorCode": "0"}
+ },
+ {
+  "metadata": {"event_type": "NETWORK_CONNECTION", "event_timestamp": "2026-12-13T15:20:00Z", "log_type": "WINEVTLOG", "vendor_name": "Microsoft", "product_name": "Microsoft-Windows-Security-Auditing", "product_event_type": "5152", "product_log_id": "90001"},
+  "principal": {"hostname": "EC2AMAZ-MHT49LP", "ip": ["10.0.1.10"], "port": 51544, "process": {"pid": "0"}},
+  "target": {"ip": ["10.0.2.20"], "port": 445},
+  "network": {"ip_protocol": "TCP", "direction": "INBOUND"},
+  "security_result": [{"action": ["BLOCK"]}],
+  "additional": {"Channel": "Security", "Keywords": "0x8010000000000000", "Level": "0", "Opcode": "0", "ProcessID": "4", "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}", "Task": "12809", "ThreadID": "88", "Version": "0", "FilterRTID": "91431", "LayerName": "%%14597", "LayerRTID": "13"}
+ },
+ {
+  "metadata": {"event_type": "NETWORK_UNCATEGORIZED", "event_timestamp": "2026-12-13T15:21:00Z", "log_type": "WINEVTLOG", "vendor_name": "Microsoft", "product_name": "Microsoft-Windows-Security-Auditing", "product_event_type": "5154", "product_log_id": "90002"},
+  "principal": {"hostname": "EC2AMAZ-MHT49LP", "ip": ["0.0.0.0"], "port": 4444, "process": {"pid": "4152", "file": {"full_path": "\\device\\harddiskvolume2\\users\\public\\listener.exe"}}},
+  "network": {"ip_protocol": "TCP"},
+  "security_result": [{"action": ["ALLOW"]}],
+  "additional": {"Channel": "Security", "Keywords": "0x8020000000000000", "Level": "0", "Opcode": "0", "ProcessID": "4", "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}", "Task": "12810", "ThreadID": "88", "Version": "0", "FilterRTID": "0", "LayerName": "%%14609", "LayerRTID": "40"}
+ },
+ {
+  "metadata": {"event_type": "NETWORK_UNCATEGORIZED", "event_timestamp": "2026-12-13T15:22:00Z", "log_type": "WINEVTLOG", "vendor_name": "Microsoft", "product_name": "Microsoft-Windows-Security-Auditing", "product_event_type": "5159", "product_log_id": "90003"},
+  "principal": {"hostname": "EC2AMAZ-MHT49LP", "ip": ["::"], "port": 4445, "process": {"pid": "4152", "file": {"full_path": "\\device\\harddiskvolume2\\users\\public\\listener.exe"}}},
+  "network": {"ip_protocol": "UDP"},
+  "security_result": [{"action": ["BLOCK"]}],
+  "additional": {"Channel": "Security", "Keywords": "0x8010000000000000", "Level": "0", "Opcode": "0", "ProcessID": "4", "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}", "Task": "12810", "ThreadID": "88", "Version": "0", "FilterRTID": "0", "LayerName": "%%14608", "LayerRTID": "38"}
+ }
+]

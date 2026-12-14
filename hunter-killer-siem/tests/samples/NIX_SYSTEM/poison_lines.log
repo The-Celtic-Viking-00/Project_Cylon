@@ -1,0 +1,5 @@
+2026-12-10T03:10:00+00:00 web1 systemd[1]: Started Daily apt download activities.
+0001-01-01T00:00:00+05:00 web1 systemd[1]: Started a poison timer.
+2026-12-10T03:11:00+00:00 web1 sshd[4400]: Accepted publickey for don from fe80::1%eth0 port 40040 ssh2
+9999-12-31T23:30:00-05:00 web1 kernel: eth0: link down
+2026-12-10T03:14:00Z web1 kernel: eth0: link up

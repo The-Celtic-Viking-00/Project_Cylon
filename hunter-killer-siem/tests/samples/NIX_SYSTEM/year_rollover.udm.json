@@ -1,0 +1,80 @@
+[
+  {
+    "metadata": {
+      "event_type": "PROCESS_LAUNCH",
+      "event_timestamp": "2026-12-11T04:00:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "CRON",
+      "product_event_type": "cron_command",
+      "description": "Dec 11 04:00:00 web1 CRON[10]: (root) CMD (exactly one day ahead)"
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "CRON",
+      "process": {
+        "pid": "10"
+      }
+    },
+    "target": {
+      "user": {
+        "userid": "root"
+      },
+      "process": {
+        "command_line": "exactly one day ahead"
+      }
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "PROCESS_LAUNCH",
+      "event_timestamp": "2025-12-11T05:00:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "CRON",
+      "product_event_type": "cron_command",
+      "description": "Dec 11 05:00:00 web1 CRON[11]: (root) CMD (25 hours ahead)"
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "CRON",
+      "process": {
+        "pid": "11"
+      }
+    },
+    "target": {
+      "user": {
+        "userid": "root"
+      },
+      "process": {
+        "command_line": "25 hours ahead"
+      }
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "PROCESS_LAUNCH",
+      "event_timestamp": "2025-12-31T23:59:59Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "CRON",
+      "product_event_type": "cron_command",
+      "description": "Dec 31 23:59:59 web1 CRON[12]: (root) CMD (new year's eve)"
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "CRON",
+      "process": {
+        "pid": "12"
+      }
+    },
+    "target": {
+      "user": {
+        "userid": "root"
+      },
+      "process": {
+        "command_line": "new year's eve"
+      }
+    }
+  }
+]

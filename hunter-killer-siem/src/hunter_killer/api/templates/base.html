@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{# HTMX settings: no script from replies, this server only, no inline styles, no page copies kept in the browser. #}
+<meta name="htmx-config" content='{"allowEval":false,"allowScriptTags":false,"selfRequestsOnly":true,"includeIndicatorStyles":false,"historyCacheSize":0,"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"[45]..","swap":true,"error":true}]}'>
+<title>{{ title }} · Cylon</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/htmx.min.js"></script>
+</head>
+<body>
+{# Phase 9: the black banner. The orb and its trail are drawn by style.css alone (no script). #}
+<header class="banner">
+<img class="centurion" src="/static/centurion.png" alt="" width="105" height="124">
+<span class="cylon-word">CYLON</span>
+<img class="centurion mirror" src="/static/centurion.png" alt="" width="105" height="124">
+<div class="rail top" aria-hidden="true"><span class="glint"></span></div>
+<div class="rail bottom" aria-hidden="true"><span class="glint"></span></div>
+<div class="scan" aria-hidden="true"><div class="orb-run"><div class="orb-flip"><span class="trail"></span><span class="orb"></span></div></div></div>
+</header>
+<div class="bar">
+{% block bar_label %}<span class="bar-label">{{ bar_label }}</span>{% endblock %}
+<nav aria-label="Main">
+<a href="/"{% if section == "search" %} aria-current="page"{% endif %}>Search</a>
+<a href="/alerts?status=open"{% if section == "alerts" %} aria-current="page"{% endif %}>Alerts <span hx-get="/alerts/badge" hx-trigger="load" hx-swap="outerHTML"></span></a>
+<a href="/rules"{% if section == "rules" %} aria-current="page"{% endif %}>Rules</a>
+<a href="/health"{% if section == "health" %} aria-current="page"{% endif %}>Health</a>
+</nav>
+<span class="server">{{ server_address }}</span>
+</div>
+<main class="{{ layout }}">
+{% block main %}{% endblock %}
+</main>
+{# Phase 8: the credit line a GeoIP database licence asks for (DB-IP Lite: CC BY 4.0). #}
+{% if credits %}<footer class="credit">{% for credit in credits %}<p>{% if credit.before %}{{ credit.before }} {% endif %}<a href="{{ credit.url }}" rel="noreferrer">{{ credit.link_text }}</a></p>{% endfor %}</footer>{% endif %}
+</body>
+</html>

@@ -1,0 +1,5 @@
+[
+  [11, "dst-port is not a port number"],
+  [12, "the row has 8 values; #Fields names 18 columns"],
+  [14, "date or time is not a real time"]
+]

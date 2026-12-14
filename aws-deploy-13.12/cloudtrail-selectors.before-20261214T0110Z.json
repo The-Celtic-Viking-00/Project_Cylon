@@ -1,0 +1,7 @@
+[
+  {"Name": "Management events, read and write", "FieldSelectors": [{"Field": "eventCategory", "Equals": ["Management"]}]},
+  {"Name": "S3 data events on the log buckets (not the trail bucket)", "FieldSelectors": [
+    {"Field": "eventCategory", "Equals": ["Data"]},
+    {"Field": "resources.ARN", "StartsWith": ["arn:aws:s3:::threathunt-vpcflow-ACCOUNT_ID/", "arn:aws:s3:::cylon-guardduty-findings-ACCOUNT_ID/"]},
+    {"Field": "resources.type", "Equals": ["AWS::S3::Object"]}]}
+]

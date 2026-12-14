@@ -1,0 +1,6 @@
+<38>Dec  9 23:10:01 web1 sshd[2001]: Failed password for root from 203.0.113.77 port 52144 ssh2
+<86>2026-12-09T23:11:02.123+00:00 web1 sudo:      don : TTY=pts/0 ; PWD=/home/don ; USER=root ; COMMAND=/usr/bin/id
+<13>Dec  9 23:12:00 web1 don: backup finished
+<0>Dec  9 23:13:00 web1 kernel: Out of memory: Killed process 4242 (java)
+<192>Dec  9 23:14:00 web1 app: too big
+<191>Dec  9 23:15:00 web1 app[7]: last facility

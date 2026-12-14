@@ -1,0 +1,191 @@
+total 9466 events, 189 (channel, provider, event id) kinds
+count | channel | provider | event id | hosts
+1965 | Windows PowerShell | PowerShell | 800 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+1951 | Microsoft-Windows-PowerShell/Operational | Microsoft-Windows-PowerShell | 4103 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+931 | Security | Microsoft-Windows-Security-Auditing | 4688 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+602 | Microsoft-Windows-Sysmon/Operational | Microsoft-Windows-Sysmon | 1 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+510 | Microsoft-Windows-PowerShell/Operational | Microsoft-Windows-PowerShell | 4104 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+471 | Microsoft-Windows-Sysmon/Operational | Microsoft-Windows-Sysmon | 11 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+378 | Windows PowerShell | PowerShell | 600 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+273 | System | Service Control Manager | 7036 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+227 | Microsoft-Windows-PowerShell/Operational | Microsoft-Windows-PowerShell | 4100 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+206 | Security | Microsoft-Windows-Security-Auditing | 4624 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+198 | Security | Microsoft-Windows-Security-Auditing | 4672 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+190 | Microsoft-Windows-Sysmon/Operational | Microsoft-Windows-Sysmon | 13 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+116 | Security | Microsoft-Windows-Security-Auditing | 5379 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+97 | Microsoft-Windows-Sysmon/Operational | Microsoft-Windows-Sysmon | 22 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+91 | Security | Microsoft-Windows-Security-Auditing | 4634 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+76 | Microsoft-Windows-TaskScheduler/Operational | Microsoft-Windows-TaskScheduler | 100 | EC2AMAZ-VAFPAEE.lab.local
+76 | Microsoft-Windows-TaskScheduler/Operational | Microsoft-Windows-TaskScheduler | 200 | EC2AMAZ-VAFPAEE.lab.local
+73 | Microsoft-Windows-TaskScheduler/Operational | Microsoft-Windows-TaskScheduler | 201 | EC2AMAZ-VAFPAEE.lab.local
+73 | Microsoft-Windows-TaskScheduler/Operational | Microsoft-Windows-TaskScheduler | 102 | EC2AMAZ-VAFPAEE.lab.local
+67 | Microsoft-Windows-TaskScheduler/Operational | Microsoft-Windows-TaskScheduler | 129 | EC2AMAZ-VAFPAEE.lab.local
+63 | Windows PowerShell | PowerShell | 400 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+63 | Microsoft-Windows-PowerShell/Operational | Microsoft-Windows-PowerShell | 40961 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+63 | Microsoft-Windows-PowerShell/Operational | Microsoft-Windows-PowerShell | 53504 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+63 | Microsoft-Windows-PowerShell/Operational | Microsoft-Windows-PowerShell | 40962 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+61 | Windows PowerShell | PowerShell | 403 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+38 | Microsoft-Windows-Windows Defender/Operational | Microsoft-Windows-Windows Defender | 5007 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+31 | Microsoft-Windows-TaskScheduler/Operational | Microsoft-Windows-TaskScheduler | 140 | EC2AMAZ-VAFPAEE.lab.local
+30 | Microsoft-Windows-Sysmon/Operational | Microsoft-Windows-Sysmon | 3 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+26 | System | Microsoft-Windows-FilterManager | 6 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+23 | Microsoft-Windows-TaskScheduler/Operational | Microsoft-Windows-TaskScheduler | 107 | EC2AMAZ-VAFPAEE.lab.local
+22 | System | Microsoft-Windows-Kernel-General | 16 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+20 | Microsoft-Windows-Sysmon/Operational | Microsoft-Windows-Sysmon | 12 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+12 | Microsoft-Windows-TaskScheduler/Operational | Microsoft-Windows-TaskScheduler | 114 | EC2AMAZ-VAFPAEE.lab.local
+12 | Security | Microsoft-Windows-Security-Auditing | 4799 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+11 | Security | Microsoft-Windows-Security-Auditing | 4769 | EC2AMAZ-VAFPAEE.lab.local
+9 | Microsoft-Windows-Windows Defender/Operational | Microsoft-Windows-Windows Defender | 2010 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+8 | Security | Microsoft-Windows-Security-Auditing | 4648 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+8 | Application | Microsoft-Windows-Security-SPP | 16394 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+8 | Application | Microsoft-Windows-Security-SPP | 16384 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+7 | System | Microsoft-Windows-DistributedCOM | 10016 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+7 | Microsoft-Windows-TaskScheduler/Operational | Microsoft-Windows-TaskScheduler | 118 | EC2AMAZ-VAFPAEE.lab.local
+6 | Application | edgeupdate | 0 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+6 | Application | Microsoft-Windows-Security-SPP | 1003 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+6 | Application | Microsoft-Windows-Security-SPP | 1034 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+6 | Microsoft-Windows-Sysmon/Operational | Microsoft-Windows-Sysmon | 6 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+6 | Security | Microsoft-Windows-Security-Auditing | 4798 | EC2AMAZ-MHT49LP
+5 | System | Microsoft-Windows-Time-Service | 37 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+5 | Security | Microsoft-Windows-Security-Auditing | 4768 | EC2AMAZ-VAFPAEE.lab.local
+5 | System | Microsoft-Windows-DNS-Client | 1014 | EC2AMAZ-VAFPAEE.lab.local
+5 | Microsoft-Windows-TaskScheduler/Operational | Microsoft-Windows-TaskScheduler | 325 | EC2AMAZ-VAFPAEE.lab.local
+4 | System | Microsoft-Windows-Kernel-Processor-Power | 55 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+4 | System | Microsoft-Windows-Dhcp-Client | 50036 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+4 | Application | .NET Runtime | 1000 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+4 | Application | Microsoft-Windows-Security-SPP | 900 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+4 | Application | Microsoft-Windows-Security-SPP | 16388 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+4 | Application | Microsoft-Windows-Security-SPP | 8230 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+4 | Application | Microsoft-Windows-Security-SPP | 8197 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+4 | Microsoft-Windows-Windows Defender/Operational | Microsoft-Windows-Windows Defender | 2000 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+4 | Application | ESENT | 301 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+3 | System | Microsoft-Windows-Time-Service | 35 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+3 | Microsoft-Windows-TaskScheduler/Operational | Microsoft-Windows-TaskScheduler | 322 | EC2AMAZ-VAFPAEE.lab.local
+3 | Security | Microsoft-Windows-Security-Auditing | 4662 | EC2AMAZ-VAFPAEE.lab.local
+3 | System | Microsoft-Windows-Directory-Services-SAM | 16977 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+3 | Application | ESENT | 102 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+3 | Application | ESENT | 105 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+3 | Application | ESENT | 326 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+3 | Application | Microsoft-Windows-Security-SPP | 1033 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Security | Microsoft-Windows-Security-Auditing | 4696 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Security | Microsoft-Windows-Security-Auditing | 4826 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Security | Microsoft-Windows-Security-Auditing | 6417 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Security | Microsoft-Windows-Security-Auditing | 4608 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Security | Microsoft-Windows-Security-Auditing | 4902 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Security | Microsoft-Windows-Security-Auditing | 5033 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Security | Microsoft-Windows-Security-Auditing | 5024 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Security | Microsoft-Windows-Security-Auditing | 5058 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Security | Microsoft-Windows-Security-Auditing | 5061 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Security | Microsoft-Windows-Security-Auditing | 5059 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | EventLog | 6009 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | EventLog | 6005 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | EventLog | 6013 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-Kernel-General | 12 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-Kernel-Boot | 153 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-Kernel-Boot | 20 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-Kernel-Boot | 25 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-Kernel-Boot | 27 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-Kernel-Boot | 18 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-Kernel-Boot | 32 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-Kernel-General | 20 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-HAL | 16 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-Ntfs | 98 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-Kernel-Power | 172 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | ena | 51000 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | ena | 5200 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | ena | 51010 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | ena | 51001 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | ena | 54000 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | ena | 5203 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | ena | 54010 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-Kernel-General | 24 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-Wininit | 14 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-Wininit | 15 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-Directory-Services-SAM | 16962 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-Directory-Services-SAM | 16983 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-Dhcp-Client | 50103 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-DHCPv6-Client | 51046 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-FilterManager | 1 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-WinRM | 10148 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Service Control Manager | 7026 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-UserModePowerService | 12 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-TPM-WMI | 1281 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-WindowsUpdateClient | 44 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-WindowsUpdateClient | 43 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-WindowsUpdateClient | 19 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Application | Microsoft-Windows-EventSystem | 4625 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE
+2 | Application | Microsoft-Windows-User Profiles Service | 1531 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Application | Microsoft-Windows-WMI | 5615 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Application | Velociraptor | 1 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Application | Microsoft-Windows-WMI | 5617 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Application | Desktop Window Manager | 9027 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Application | Microsoft-Windows-Security-SPP | 1066 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Application | Microsoft-Windows-Security-SPP | 902 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Application | Microsoft-Windows-Security-SPP | 12288 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Application | Microsoft-Windows-Security-SPP | 12289 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Application | Microsoft-Windows-Security-SPP | 903 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Application | Microsoft-Windows-MSDTC 2 | 4202 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Application | Microsoft-Windows-LoadPerf | 1001 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Application | Microsoft-Windows-LoadPerf | 1000 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Microsoft-Windows-Sysmon/Operational | Microsoft-Windows-Sysmon | 4 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Microsoft-Windows-Sysmon/Operational | Microsoft-Windows-Sysmon | 2 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Directory Service | Microsoft-Windows-ActiveDirectory_DomainService | 2406 | EC2AMAZ-VAFPAEE.lab.local
+2 | Directory Service | Microsoft-Windows-ActiveDirectory_DomainService | 2405 | EC2AMAZ-VAFPAEE.lab.local
+2 | DNS Server | Microsoft-Windows-DNS-Server-Service | 769 | EC2AMAZ-VAFPAEE.lab.local
+2 | Microsoft-Windows-Windows Defender/Operational | Microsoft-Windows-Windows Defender | 5017 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Microsoft-Windows-Windows Defender/Operational | Microsoft-Windows-Windows Defender | 1152 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Microsoft-Windows-Windows Defender/Operational | Microsoft-Windows-Windows Defender | 2002 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Microsoft-Windows-TaskScheduler/Operational | Microsoft-Windows-TaskScheduler | 142 | EC2AMAZ-VAFPAEE.lab.local
+2 | Microsoft-Windows-TaskScheduler/Operational | Microsoft-Windows-TaskScheduler | 106 | EC2AMAZ-VAFPAEE.lab.local
+2 | Microsoft-Windows-TerminalServices-LocalSessionManager/Operational | Microsoft-Windows-TerminalServices-LocalSessionManager | 32 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Directory Service | NTDS ISAM | 330 | EC2AMAZ-VAFPAEE.lab.local
+2 | Application | ESENT | 300 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Application | ESENT | 302 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Microsoft-Windows-Windows Defender/Operational | Microsoft-Windows-Windows Defender | 1000 | EC2AMAZ-MHT49LP, EC2AMAZ-VAFPAEE.lab.local
+2 | Microsoft-Windows-TaskScheduler/Operational | Microsoft-Windows-TaskScheduler | 202 | EC2AMAZ-VAFPAEE.lab.local
+2 | Microsoft-Windows-TaskScheduler/Operational | Microsoft-Windows-TaskScheduler | 103 | EC2AMAZ-VAFPAEE.lab.local
+2 | System | Microsoft-Windows-Kernel-General | 15 | EC2AMAZ-MHT49LP
+1 | Microsoft-Windows-TaskScheduler/Operational | Microsoft-Windows-TaskScheduler | 108 | EC2AMAZ-VAFPAEE.lab.local
+1 | System | Microsoft-Windows-Directory-Services-SAM | 16993 | EC2AMAZ-VAFPAEE.lab.local
+1 | System | Microsoft-Windows-DfsSvc | 14533 | EC2AMAZ-VAFPAEE.lab.local
+1 | System | Microsoft-Windows-DfsSvc | 14531 | EC2AMAZ-VAFPAEE.lab.local
+1 | System | Virtual Disk Service | 3 | EC2AMAZ-VAFPAEE.lab.local
+1 | System | Microsoft-Windows-WinRM | 10154 | EC2AMAZ-VAFPAEE.lab.local
+1 | System | NETLOGON | 5836 | EC2AMAZ-VAFPAEE.lab.local
+1 | System | Microsoft-Windows-Time-Service | 139 | EC2AMAZ-VAFPAEE.lab.local
+1 | System | Microsoft-Windows-Time-Service | 143 | EC2AMAZ-VAFPAEE.lab.local
+1 | System | Microsoft-Windows-Time-Service | 12 | EC2AMAZ-VAFPAEE.lab.local
+1 | System | Microsoft-Windows-Time-Service | 144 | EC2AMAZ-VAFPAEE.lab.local
+1 | Application | SceCli | 1704 | EC2AMAZ-VAFPAEE.lab.local
+1 | Directory Service | Microsoft-Windows-ActiveDirectory_DomainService | 3051 | EC2AMAZ-VAFPAEE.lab.local
+1 | Directory Service | Microsoft-Windows-ActiveDirectory_DomainService | 3054 | EC2AMAZ-VAFPAEE.lab.local
+1 | Directory Service | Microsoft-Windows-ActiveDirectory_DomainService | 2121 | EC2AMAZ-VAFPAEE.lab.local
+1 | Directory Service | Microsoft-Windows-ActiveDirectory_DomainService | 2168 | EC2AMAZ-VAFPAEE.lab.local
+1 | Directory Service | Microsoft-Windows-ActiveDirectory_DomainService | 2172 | EC2AMAZ-VAFPAEE.lab.local
+1 | Directory Service | Microsoft-Windows-ActiveDirectory_DomainService | 2120 | EC2AMAZ-VAFPAEE.lab.local
+1 | Directory Service | Microsoft-Windows-ActiveDirectory_DomainService | 2886 | EC2AMAZ-VAFPAEE.lab.local
+1 | Directory Service | Microsoft-Windows-ActiveDirectory_DomainService | 3041 | EC2AMAZ-VAFPAEE.lab.local
+1 | Directory Service | Microsoft-Windows-ActiveDirectory_DomainService | 1000 | EC2AMAZ-VAFPAEE.lab.local
+1 | Directory Service | Microsoft-Windows-ActiveDirectory_DomainService | 3093 | EC2AMAZ-VAFPAEE.lab.local
+1 | Directory Service | Microsoft-Windows-ActiveDirectory_DomainService | 3094 | EC2AMAZ-VAFPAEE.lab.local
+1 | Directory Service | Microsoft-Windows-ActiveDirectory_DomainService | 1394 | EC2AMAZ-VAFPAEE.lab.local
+1 | DNS Server | Microsoft-Windows-DNS-Server-Service | 7693 | EC2AMAZ-VAFPAEE.lab.local
+1 | DNS Server | Microsoft-Windows-DNS-Server-Service | 4013 | EC2AMAZ-VAFPAEE.lab.local
+1 | DNS Server | Microsoft-Windows-DNS-Server-Service | 2 | EC2AMAZ-VAFPAEE.lab.local
+1 | DNS Server | Microsoft-Windows-DNS-Server-Service | 4 | EC2AMAZ-VAFPAEE.lab.local
+1 | Microsoft-Windows-TaskScheduler/Operational | Microsoft-Windows-TaskScheduler | 700 | EC2AMAZ-VAFPAEE.lab.local
+1 | Microsoft-Windows-TaskScheduler/Operational | Microsoft-Windows-TaskScheduler | 400 | EC2AMAZ-VAFPAEE.lab.local
+1 | Microsoft-Windows-TaskScheduler/Operational | Microsoft-Windows-TaskScheduler | 101 | EC2AMAZ-VAFPAEE.lab.local
+1 | Microsoft-Windows-TaskScheduler/Operational | Microsoft-Windows-TaskScheduler | 110 | EC2AMAZ-VAFPAEE.lab.local
+1 | System | LsaSrv | 6148 | EC2AMAZ-VAFPAEE.lab.local
+1 | Directory Service | NTDS ISAM | 102 | EC2AMAZ-VAFPAEE.lab.local
+1 | Directory Service | NTDS ISAM | 105 | EC2AMAZ-VAFPAEE.lab.local
+1 | Directory Service | NTDS ISAM | 326 | EC2AMAZ-VAFPAEE.lab.local
+1 | Directory Service | NTDS ISAM | 700 | EC2AMAZ-VAFPAEE.lab.local
+1 | Directory Service | NTDS ISAM | 701 | EC2AMAZ-VAFPAEE.lab.local
+1 | Directory Service | Microsoft-Windows-ActiveDirectory_DomainService | 1869 | EC2AMAZ-VAFPAEE.lab.local
+1 | Directory Service | Microsoft-Windows-ActiveDirectory_DomainService | 3033 | EC2AMAZ-VAFPAEE.lab.local
+1 | Directory Service | Microsoft-Windows-ActiveDirectory_DomainService | 3027 | EC2AMAZ-VAFPAEE.lab.local
+1 | Microsoft-Windows-Windows Defender/Operational | Microsoft-Windows-Windows Defender | 1001 | EC2AMAZ-VAFPAEE.lab.local
+1 | Microsoft-Windows-TaskScheduler/Operational | Microsoft-Windows-TaskScheduler | 141 | EC2AMAZ-VAFPAEE.lab.local
+1 | Microsoft-Windows-Windows Defender/Operational | Microsoft-Windows-Windows Defender | 1002 | EC2AMAZ-MHT49LP

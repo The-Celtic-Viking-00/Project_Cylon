@@ -1,0 +1,77 @@
+[
+  {
+    "metadata": {
+      "event_type": "PROCESS_LAUNCH",
+      "event_timestamp": "2026-12-10T04:06:00Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Security-Auditing",
+      "product_event_type": "4688",
+      "product_log_id": "5101",
+      "description": "A new process has been created."
+    },
+    "principal": {
+      "hostname": "WS1.lab.example",
+      "user": {
+        "userid": "alice"
+      },
+      "process": {
+        "pid": "420",
+        "file": {
+          "full_path": "C:\\Windows\\System32\\cmd.exe"
+        }
+      },
+      "administrative_domain": "LAB"
+    },
+    "target": {
+      "process": {
+        "pid": "8000",
+        "command_line": "powershell.exe -NoProfile -EncodedCommand VwByAGkAdABlAC0ASABvAHMAdAAgAGgAaQA=",
+        "file": {
+          "full_path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+        }
+      }
+    },
+    "additional": {
+      "Channel": "Security",
+      "TokenElevationType": "%%1936",
+      "MandatoryLabel": "S-1-16-8192"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "PROCESS_LAUNCH",
+      "event_timestamp": "2026-12-10T04:06:30Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Security-Auditing",
+      "product_event_type": "4688",
+      "product_log_id": "5102",
+      "description": "A new process has been created."
+    },
+    "principal": {
+      "hostname": "WS1.lab.example",
+      "user": {
+        "userid": "alice"
+      },
+      "process": {
+        "pid": "420",
+        "file": {
+          "full_path": "C:\\Windows\\System32\\cmd.exe"
+        }
+      }
+    },
+    "target": {
+      "process": {
+        "pid": "11020",
+        "command_line": "whoami /all",
+        "file": {
+          "full_path": "C:\\Windows\\System32\\whoami.exe"
+        }
+      }
+    },
+    "additional": {
+      "Channel": "Security"
+    }
+  }
+]

@@ -1,0 +1,5 @@
+-a always,exit -F arch=b64 -S execve -k exec_cmd
+-a always,exit -F arch=b32 -S execve -k exec_cmd
+-w /etc/passwd -p wa -k identity
+-w /etc/shadow -p wa -k identity
+-w /etc/sudoers -p wa -k priv_esc

@@ -1,0 +1,6 @@
+[
+  [6, "not a Velociraptor row (no Artifact)"],
+  [7, "_ts is not a time"],
+  [8, "Velociraptor row is not JSON"],
+  [9, "Velociraptor row is not a JSON object"]
+]

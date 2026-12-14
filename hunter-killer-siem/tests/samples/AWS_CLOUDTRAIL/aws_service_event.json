@@ -1,0 +1,28 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "awsRegion": "us-east-1",
+      "userAgent": "ec2.amazonaws.com",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::111122223333:role/WebServerRole",
+        "roleSessionName": "i-REDACTED"
+      },
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "111122223333",
+      "eventCategory": "Management",
+      "eventID": "aaaaaaaa-bbbb-cccc-dddd-000000000018",
+      "eventTime": "2026-12-10T03:45:00Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "ec2.amazonaws.com"
+      },
+      "sourceIPAddress": "ec2.amazonaws.com"
+    }
+  ]
+}

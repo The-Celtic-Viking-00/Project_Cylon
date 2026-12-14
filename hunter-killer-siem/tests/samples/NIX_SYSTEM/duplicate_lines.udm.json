@@ -1,0 +1,38 @@
+[
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-09T09:00:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "systemd",
+      "product_event_type": "generic",
+      "description": "Dec  9 09:00:00 web1 systemd[1]: Starting Clean php session files..."
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "systemd",
+      "process": {
+        "pid": "1"
+      }
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-09T09:00:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "systemd",
+      "product_event_type": "generic",
+      "description": "Dec  9 09:00:00 web1 systemd[1]: Starting Clean php session files..."
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "systemd",
+      "process": {
+        "pid": "1"
+      }
+    }
+  }
+]

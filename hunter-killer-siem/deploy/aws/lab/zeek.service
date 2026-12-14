@@ -1,0 +1,14 @@
+# /etc/systemd/system/zeek.service on LNX01 (enabled): starts Zeek at boot, since the lab VMs are stopped and started.
+[Unit]
+Description=Zeek network sensor (zeekctl standalone, for Cylon)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/zeek/bin/zeekctl deploy
+ExecStop=/opt/zeek/bin/zeekctl stop
+
+[Install]
+WantedBy=multi-user.target

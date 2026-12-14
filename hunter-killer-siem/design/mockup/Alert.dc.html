@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alert detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1217}
+a{color:#7DB8FF}a:hover{color:#B3D4FF}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t th,.t td{border-bottom:1px solid #222B36;padding:10px 12px;text-align:left;vertical-align:top}
+.t thead th{font-size:12px;font-weight:500;color:#9AA7B4;background:#141A21;position:sticky;top:0}
+.t tbody tr:last-child td{border-bottom:none}
+.rule{margin:0;white-space:pre;overflow-x:auto;background:#0A0D11;border:1px solid #222B36;border-radius:8px;padding:14px 16px;font-size:12.5px;line-height:1.6;color:#C9D4DF}
+.cylon-word{position:relative;z-index:1;font-family:'Roboto Flex',Roboto,Arial,sans-serif;font-size:76px;font-weight:900;font-variation-settings:'wdth' 151;letter-spacing:0.16em;color:#B3121B;transform:scaleX(1.4) skewX(-24deg);line-height:1}
+.scan{position:absolute;left:0;right:0;top:50%;height:0;z-index:2;pointer-events:none}
+.orb-run{position:absolute;top:0;left:14px;width:0;height:0;animation:sweep 3.2s ease-in-out infinite alternate}
+.orb-flip{position:absolute;left:0;top:0;transform-origin:0 0;animation:flip 6.4s linear infinite}
+.trail{position:absolute;right:0;top:-5px;width:192px;height:10px;border-radius:5px;background:linear-gradient(to right,rgba(255,0,0,0),rgba(255,24,24,0.95));filter:blur(1.5px)}
+.orb{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#FFFFFF 0,#FF5A5A 30%,#FF0000 58%,rgba(255,0,0,0) 72%);box-shadow:0 0 20px 7px rgba(255,30,30,0.85),0 0 56px 18px rgba(255,0,0,0.35)}
+@keyframes sweep{from{left:14px}to{left:calc(100% - 14px)}}
+@keyframes flip{0%,49.999%{transform:scaleX(1)}50%,100%{transform:scaleX(-1)}}
+@media (prefers-reduced-motion: reduce){.orb-run,.orb-flip{animation:none}.orb-run{left:50%}}
+</style>
+</helmet>
+<div style="min-height:1000px;background:#0E1217;color:#E6EDF3;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.45;display:flex;flex-direction:column">
+<header aria-label="Cylon" style="position:relative;background:#000000;height:132px;overflow:hidden;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #2A0004">
+<span class="cylon-word">CYLON</span>
+<div class="scan" aria-hidden="true"><div class="orb-run"><div class="orb-flip"><span class="trail"></span><span class="orb"></span></div></div></div>
+</header>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:14px 24px;border-bottom:1px solid #222B36">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#9AA7B4">Alerts</span>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:4px"><a href="Main.dc.html" style="color:#B8C4D0;border:1px solid transparent;padding:7px 14px;border-radius:6px;text-decoration:none;font-size:13px;display:flex;gap:8px;align-items:center">Search</a><a href="Alert.dc.html" aria-current="page" style="color:#E6EDF3;background:#1C2632;border:1px solid #2E3A48;padding:7px 14px;border-radius:6px;text-decoration:none;font-weight:500;font-size:13px;display:flex;gap:8px;align-items:center">Alerts <span style="background:#F0883E;color:#1A0E04;border-radius:10px;padding:0 7px;font-size:12px;font-weight:700">2</span></a><a href="#" style="color:#B8C4D0;border:1px solid transparent;padding:7px 14px;border-radius:6px;text-decoration:none;font-size:13px;display:flex;gap:8px;align-items:center">Rules</a><a href="#" style="color:#B8C4D0;border:1px solid transparent;padding:7px 14px;border-radius:6px;text-decoration:none;font-size:13px;display:flex;gap:8px;align-items:center">Health</a></nav>
+<div style="margin-left:auto;display:flex;align-items:center;gap:16px;font-size:13px;color:#9AA7B4">
+<span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#3FB950"></span>Ingesting · 4 sources</span>
+<span class="mono">127.0.0.1:8000</span>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;flex:1;min-height:0">
+
+<aside aria-label="Alerts" style="flex:1 1 260px;max-width:300px;box-sizing:border-box;padding:20px;border-right:1px solid #222B36;display:flex;flex-direction:column;gap:10px">
+<div role="group" aria-label="Status" style="display:flex;gap:6px;margin-bottom:6px">
+<button type="button" aria-pressed="true" style="background:#1C3554;color:#E6EDF3;border:1px solid #4FA3FF;border-radius:6px;padding:8px 12px;font:inherit;font-size:13px;min-height:36px">Open 2</button>
+<button type="button" style="background:#0A0D11;color:#B8C4D0;border:1px solid #2E3A48;border-radius:6px;padding:8px 12px;font:inherit;font-size:13px;min-height:36px">Closed 1</button>
+<button type="button" style="background:#0A0D11;color:#B8C4D0;border:1px solid #2E3A48;border-radius:6px;padding:8px 12px;font:inherit;font-size:13px;min-height:36px">All</button>
+</div>
+<a href="#" style="display:flex;flex-direction:column;gap:4px;text-decoration:none;color:#E6EDF3;background:#16263A;border:1px solid #2F4A6B;border-radius:8px;padding:12px">
+<span style="display:flex;justify-content:space-between;gap:8px;font-size:12px"><span style="color:#FFA657;background:#2B1A0C;border-radius:4px;padding:1px 7px;font-weight:700">HIGH</span><span style="color:#9AA7B4">#3 · Open</span></span>
+<span class="mono" style="font-size:13px">ssh_bruteforce_then_success</span>
+<span style="font-size:12px;color:#9AA7B4">admin from 198.51.100.23 · 13:47 UTC</span>
+</a>
+<a href="#" style="display:flex;flex-direction:column;gap:4px;text-decoration:none;color:#E6EDF3;background:transparent;border:1px solid #222B36;border-radius:8px;padding:12px">
+<span style="display:flex;justify-content:space-between;gap:8px;font-size:12px"><span style="color:#FFA657;background:#2B1A0C;border-radius:4px;padding:1px 7px;font-weight:700">HIGH</span><span style="color:#9AA7B4">#2 · Open</span></span>
+<span class="mono" style="font-size:13px">windows_security_log_cleared</span>
+<span style="font-size:12px;color:#9AA7B4">dc-01 · 09:12 UTC</span>
+</a>
+<a href="#" style="display:flex;flex-direction:column;gap:4px;text-decoration:none;color:#E6EDF3;background:transparent;border:1px solid #222B36;border-radius:8px;padding:12px;opacity:0.75">
+<span style="display:flex;justify-content:space-between;gap:8px;font-size:12px"><span style="color:#9AA7B4;background:#1C2632;border-radius:4px;padding:1px 7px;font-weight:700">HIGH</span><span style="color:#9AA7B4">#1 · Closed</span></span>
+<span class="mono" style="font-size:13px">ssh_bruteforce_then_success</span>
+<span style="font-size:12px;color:#9AA7B4">root from 203.0.113.7 · yesterday</span>
+</a>
+</aside>
+
+<main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:24px 32px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;gap:8px;align-items:center;font-size:12px"><span style="color:#FFA657;background:#2B1A0C;border-radius:4px;padding:1px 7px;font-weight:700">HIGH</span><span style="color:#9AA7B4">Alert #3 · Open · raised 2026-12-12 13:48:02 UTC</span></div>
+<h1 style="margin:0;font-size:26px;font-weight:600">SSH brute force, then a successful login</h1>
+<p style="margin:0;color:#B8C4D0;max-width:70ch">5 or more failed SSH logins followed by a success for the same user from the same IP within 15 minutes.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button type="button" style="background:#1C2632;color:#E6EDF3;border:1px solid #2E3A48;border-radius:8px;padding:10px 14px;font:inherit;font-size:13px;min-height:44px">Search these 15 events</button>
+<button type="button" style="background:#1C2632;color:#E6EDF3;border:1px solid #2E3A48;border-radius:8px;padding:10px 14px;font:inherit;font-size:13px;min-height:44px">Retrohunt rule</button>
+<button type="button" style="background:#4FA3FF;color:#061321;border:none;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;font-size:13px;min-height:44px">Close alert</button>
+</div>
+</div>
+
+<section aria-label="Outcome" style="display:flex;flex-wrap:wrap;gap:10px">
+<div style="display:flex;flex-direction:column;gap:2px;background:#141A21;border:1px solid #222B36;border-radius:8px;padding:12px 14px;flex:1 1 150px"><span class="mono" style="font-size:12px;color:#9AA7B4">$user</span><span class="mono" style="font-size:16px;color:#E6EDF3">admin</span></div>
+<div style="display:flex;flex-direction:column;gap:2px;background:#141A21;border:1px solid #222B36;border-radius:8px;padding:12px 14px;flex:1 1 150px"><span class="mono" style="font-size:12px;color:#9AA7B4">$ip</span><span class="mono" style="font-size:16px;color:#E6EDF3">198.51.100.23</span></div>
+<div style="display:flex;flex-direction:column;gap:2px;background:#141A21;border:1px solid #222B36;border-radius:8px;padding:12px 14px;flex:1 1 150px"><span class="mono" style="font-size:12px;color:#9AA7B4">$failed_attempts</span><span class="mono" style="font-size:16px;color:#FFA657">14</span></div>
+<div style="display:flex;flex-direction:column;gap:2px;background:#141A21;border:1px solid #222B36;border-radius:8px;padding:12px 14px;flex:1 1 150px"><span class="mono" style="font-size:12px;color:#9AA7B4">$hosts</span><span class="mono" style="font-size:16px;color:#E6EDF3">bastion-01</span></div>
+<div style="display:flex;flex-direction:column;gap:2px;background:#141A21;border:1px solid #222B36;border-radius:8px;padding:12px 14px;flex:1 1 150px"><span class="mono" style="font-size:12px;color:#9AA7B4">$risk_score</span><span class="mono" style="font-size:16px;color:#FFA657">80</span></div>
+</section>
+
+<section aria-label="Timeline" style="background:#141A21;border:1px solid #222B36;border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#9AA7B4">Match window · 15 m</h2>
+<div aria-hidden="true" style="display:flex;align-items:center;gap:0;position:relative;height:20px">
+<div style="position:absolute;left:0;right:0;top:9px;height:2px;background:#2E3A48"></div>
+<div style="position:relative;display:flex;align-items:center;justify-content:space-between;width:100%"><span style="width:10px;height:10px;border-radius:50%;background:#F0883E;flex:none"></span><span style="width:10px;height:10px;border-radius:50%;background:#F0883E;flex:none"></span><span style="width:10px;height:10px;border-radius:50%;background:#F0883E;flex:none"></span><span style="width:10px;height:10px;border-radius:50%;background:#F0883E;flex:none"></span><span style="width:10px;height:10px;border-radius:50%;background:#F0883E;flex:none"></span><span style="width:10px;height:10px;border-radius:50%;background:#F0883E;flex:none"></span><span style="width:10px;height:10px;border-radius:50%;background:#F0883E;flex:none"></span><span style="width:10px;height:10px;border-radius:50%;background:#F0883E;flex:none"></span><span style="width:10px;height:10px;border-radius:50%;background:#F0883E;flex:none"></span><span style="width:10px;height:10px;border-radius:50%;background:#F0883E;flex:none"></span><span style="width:10px;height:10px;border-radius:50%;background:#F0883E;flex:none"></span><span style="width:10px;height:10px;border-radius:50%;background:#F0883E;flex:none"></span><span style="width:10px;height:10px;border-radius:50%;background:#F0883E;flex:none"></span><span style="width:10px;height:10px;border-radius:50%;background:#F0883E;flex:none"></span><span style="width:14px;height:14px;border-radius:50%;background:#3FB950;flex:none;box-shadow:0 0 0 3px #12261A"></span></div>
+</div>
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#9AA7B4"><span class="mono">13:43:05</span><span>14 failures ($fail), then 1 success ($ok)</span><span class="mono">13:47:20</span></div>
+</section>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<section aria-label="Events" style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#9AA7B4">Events in this alert</h2>
+<div style="overflow-x:auto;border:1px solid #222B36;border-radius:10px">
+<table class="t">
+<thead><tr>
+<th scope="col" style="width:20%">Time (UTC)</th>
+<th scope="col" style="width:20%">target.user.userid</th>
+<th scope="col" style="width:20%">Action</th>
+<th scope="col" style="width:40%">product_event_type</th>
+</tr></thead>
+<tbody>
+<tr><td class="mono">13:47:20</td><td class="mono">admin</td><td><span style="color:#56D364;background:#12261A;border:1px solid #2A5A36;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600">ALLOW</span></td><td class="mono" style="color:#B8C4D0">sshd_accepted_password</td></tr>
+<tr><td class="mono">13:47:14</td><td class="mono">admin</td><td><span style="color:#FFA657;background:#2B1A0C;border:1px solid #5C3818;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600">BLOCK</span></td><td class="mono" style="color:#B8C4D0">sshd_failed_password</td></tr>
+<tr><td class="mono">13:47:09</td><td class="mono">admin</td><td><span style="color:#FFA657;background:#2B1A0C;border:1px solid #5C3818;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600">BLOCK</span></td><td class="mono" style="color:#B8C4D0">sshd_failed_password</td></tr>
+<tr><td class="mono">13:46:58</td><td class="mono">admin</td><td><span style="color:#FFA657;background:#2B1A0C;border:1px solid #5C3818;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600">BLOCK</span></td><td class="mono" style="color:#B8C4D0">sshd_failed_password</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin:0;font-size:13px;color:#9AA7B4">Showing 4 of 15 · <a href="Main.dc.html">Open in search</a></p>
+</section>
+<section aria-label="Rule" style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#9AA7B4">Rule (YARA-L 2.0, shortened)</h2>
+<pre class="rule mono">rule ssh_bruteforce_then_success {
+  events:
+    $fail.metadata.event_type = "USER_LOGIN"
+    $fail.security_result.action = "BLOCK"
+    $fail.target.user.userid = $user
+    $fail.principal.ip = $ip
+    $ok.metadata.event_type = "USER_LOGIN"
+    $ok.security_result.action = "ALLOW"
+    $ok.target.user.userid = $user
+    $ok.principal.ip = $ip
+    $fail.metadata.event_timestamp.seconds &lt; $ok.metadata.event_timestamp.seconds
+  match:
+    $user, $ip over 15m
+  condition:
+    #fail &gt;= 5 and $ok
+}</pre>
+</section>
+</div>
+</main>
+</div>
+<footer style="padding:12px 24px;border-top:1px solid #222B36;font-size:12px;color:#9AA7B4;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between">
+<span><a href="https://db-ip.com">IP Geolocation by DB-IP</a></span>
+<span>Sample data uses documentation addresses (RFC 5737) and ASNs (RFC 5398)</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

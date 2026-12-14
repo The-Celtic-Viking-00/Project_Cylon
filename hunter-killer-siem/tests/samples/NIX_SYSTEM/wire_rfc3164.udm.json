@@ -1,0 +1,149 @@
+[
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-09T23:10:01Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sshd",
+      "product_event_type": "sshd_failed_password",
+      "description": "<38>Dec  9 23:10:01 web1 sshd[2001]: Failed password for root from 203.0.113.77 port 52144 ssh2"
+    },
+    "principal": {
+      "ip": [
+        "203.0.113.77"
+      ],
+      "port": 52144
+    },
+    "target": {
+      "hostname": "web1",
+      "application": "sshd",
+      "process": {
+        "pid": "2001"
+      },
+      "user": {
+        "userid": "root"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "BLOCK"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "USERNAME_PASSWORD"
+        ]
+      }
+    },
+    "additional": {
+      "auth_method": "password",
+      "syslog_facility": "auth",
+      "syslog_severity": "info"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "PROCESS_LAUNCH",
+      "event_timestamp": "2026-12-09T23:11:02.123000Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sudo",
+      "product_event_type": "sudo_command",
+      "description": "<86>2026-12-09T23:11:02.123+00:00 web1 sudo:      don : TTY=pts/0 ; PWD=/home/don ; USER=root ; COMMAND=/usr/bin/id"
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "sudo",
+      "user": {
+        "userid": "don"
+      }
+    },
+    "target": {
+      "user": {
+        "userid": "root"
+      },
+      "process": {
+        "command_line": "/usr/bin/id",
+        "file": {
+          "full_path": "/usr/bin/id"
+        }
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "additional": {
+      "syslog_facility": "authpriv",
+      "syslog_severity": "info"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-09T23:12:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "don",
+      "product_event_type": "generic",
+      "description": "<13>Dec  9 23:12:00 web1 don: backup finished"
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "don"
+    },
+    "additional": {
+      "syslog_facility": "user",
+      "syslog_severity": "notice"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-09T23:13:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "kernel",
+      "product_event_type": "generic",
+      "description": "<0>Dec  9 23:13:00 web1 kernel: Out of memory: Killed process 4242 (java)"
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "kernel"
+    },
+    "additional": {
+      "syslog_facility": "kern",
+      "syslog_severity": "emerg"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-09T23:15:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "app",
+      "product_event_type": "generic",
+      "description": "<191>Dec  9 23:15:00 web1 app[7]: last facility"
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "app",
+      "process": {
+        "pid": "7"
+      }
+    },
+    "additional": {
+      "syslog_facility": "local7",
+      "syslog_severity": "debug"
+    }
+  }
+]

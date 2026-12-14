@@ -1,0 +1,124 @@
+// YARA-L 2.0 subset grammar (Phase 5, Block 5.1). Rules: docs/udm-subset.md, "YARA-L rules this
+// SIEM runs". Read by detect/rules.py with lark's LALR parser.
+//
+// How to read it: `name: a b` means "a name is an a followed by a b"; `|` means "or"; `?` after a
+// part means "optional"; `*` means "none or more"; `+` means "one or more". A rule starting with
+// `?` is dropped from the tree when it has only one child.
+//
+// Some parts below are real YARA-L that this engine does not run (options, sliding windows, `not`
+// in the condition, functions, reference lists). They are in the grammar on purpose: reading them
+// lets the loader say "X is not supported in this engine" at the right line, instead of a puzzling
+// "unexpected token".
+
+start: "rule" NAME "{" meta_section? events_section match_section? outcome_section? condition_section options_section? "}"
+
+// --- meta ---------------------------------------------------------------------------------------
+meta_section: "meta" ":" meta_item*
+meta_item: NAME "=" meta_value
+?meta_value: STRING        -> meta_text
+           | NUMBER        -> meta_number
+           | TRUE          -> meta_bool
+           | FALSE         -> meta_bool
+
+// --- events -------------------------------------------------------------------------------------
+// Each statement is one line's worth: a filter, a binding or a comparison of two variables. Lines
+// are not marked in YARA-L, so a statement simply ends where the next one starts.
+events_section: "events" ":" statement+
+?statement: expr
+
+// AND and OR each get their own rule, and neither can contain the other without brackets, as in
+// UDM Search (Phase 4): `a and b or c` is refused, never guessed.
+?expr: unary
+     | and_expr
+     | or_expr
+and_expr: unary (AND unary)+
+or_expr: unary (OR unary)+
+?unary: NOT unary -> not_
+      | atom
+?atom: comparison
+     | "(" expr ")"
+     | call                          // a function: refused with a clear message
+     | in_list                       // a reference list: refused
+
+comparison: side OP side
+?side: event_field
+     | VAR                           -> placeholder
+     | STRING NOCASE?                -> text
+     | NUMBER                        -> number
+     | REGEX NOCASE?                 -> regex
+     | call
+event_field: EVENT_PATH key?
+key: "[" STRING "]"
+
+call: FUNC "(" [arg ("," arg)*] ")"
+?arg: event_field | VAR -> placeholder | STRING -> text | NUMBER -> number | REGEX -> regex
+in_list: event_field NOT? "in" ("cidr" | "regex")? REFLIST
+
+// --- match --------------------------------------------------------------------------------------
+match_section: "match" ":" VAR ("," VAR)* "over" DURATION window_anchor?
+window_anchor: (BEFORE | AFTER) VAR
+
+// --- outcome ------------------------------------------------------------------------------------
+outcome_section: "outcome" ":" outcome_item+
+outcome_item: VAR "=" outcome_value
+?outcome_value: NUMBER                                -> out_number
+              | "-" NUMBER                            -> out_negative
+              | STRING                                -> out_text
+              | event_field                           -> out_field
+              | FUNC_OR_NAME "(" [out_arg ("," out_arg)*] ")" -> out_call
+              | FUNC "(" [out_arg ("," out_arg)*] ")"         -> out_call
+?out_arg: event_field | NUMBER -> out_number | STRING -> out_text | VAR -> placeholder
+        | FUNC_OR_NAME "(" [out_arg ("," out_arg)*] ")" -> out_call
+        | FUNC "(" [out_arg ("," out_arg)*] ")" -> out_call
+
+// --- condition ----------------------------------------------------------------------------------
+condition_section: "condition" ":" cond
+?cond: cond_unary
+     | cond_and
+     | cond_or
+cond_and: cond_unary (AND cond_unary)+
+cond_or: cond_unary (OR cond_unary)+
+?cond_unary: NOT cond_unary            -> cond_not
+           | "!" cond_unary            -> cond_not
+           | "(" cond ")"
+           | VAR                       -> cond_exists
+           | COUNT OP NUMBER           -> cond_count
+           | VAR OP NUMBER             -> cond_outcome
+
+// --- options (refused) --------------------------------------------------------------------------
+options_section: "options" ":" (NAME "=" (TRUE | FALSE | NUMBER | STRING))*
+
+// --- terminals (the "words" the text is cut into) -----------------------------------------------
+AND.2: /(?i:and)(?![A-Za-z0-9_.])/
+OR.2: /(?i:or)(?![A-Za-z0-9_.])/
+NOT.2: /(?i:not)(?![A-Za-z0-9_.])/
+NOCASE.2: /(?i:nocase)(?![A-Za-z0-9_.])/
+TRUE.2: /true(?![A-Za-z0-9_])/
+FALSE.2: /false(?![A-Za-z0-9_])/
+BEFORE.2: /before(?![A-Za-z0-9_])/
+AFTER.2: /after(?![A-Za-z0-9_])/
+
+// `$fail.metadata.event_type`: an event variable and a UDM path, written without spaces.
+EVENT_PATH.3: /\$[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)+/
+// `$user`: a placeholder, an outcome variable or (in match and condition) an event variable. Which
+// one it is depends on where it stands, so the loader decides, not the grammar.
+VAR: /\$[A-Za-z_][A-Za-z0-9_]*/
+COUNT: /#[A-Za-z_][A-Za-z0-9_]*/
+REFLIST: /%[A-Za-z_][A-Za-z0-9_]*/
+// A dotted function name, such as re.regex or strings.lower.
+FUNC.2: /[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)+(?=\s*\()/
+// A plain function name, such as count or max (only in outcome).
+FUNC_OR_NAME.1: /[A-Za-z_][A-Za-z0-9_]*(?=\s*\()/
+NAME: /[A-Za-z_][A-Za-z0-9_]*/
+DURATION: /[0-9]+[A-Za-z]+/
+
+OP: "!=" | "<=" | ">=" | "=" | "<" | ">"
+// Double quotes only, with the escapes \" and \\, as in UDM Search.
+STRING: /"([^"\\\n]|\\["\\])*"/
+NUMBER: /[0-9]+/
+REGEX: /\/([^\/\\\n]|\\[^\n])+\//
+
+// `//` to the end of the line is a comment. A regex can't start with `//` (it can't be empty).
+COMMENT: /\/\/[^\n]*/
+%ignore COMMENT
+%ignore /[ \t\r\n]+/

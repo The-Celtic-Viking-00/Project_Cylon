@@ -1,0 +1,33 @@
+[
+  {
+    "metadata": {
+      "event_type": "SERVICE_CREATION",
+      "event_timestamp": "2026-12-10T04:40:00Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Service Control Manager",
+      "product_event_type": "7045",
+      "product_log_id": "3301",
+      "description": "A service was installed in the system."
+    },
+    "principal": {
+      "hostname": "WS1.lab.example"
+    },
+    "target": {
+      "application": "WinUpdHelper",
+      "process": {
+        "file": {
+          "full_path": "C:\\Users\\Public\\Temp\\wuh.exe"
+        }
+      }
+    },
+    "additional": {
+      "Keywords": "-9187343239835811840",
+      "EventType": "INFO",
+      "Channel": "System",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem"
+    }
+  }
+]

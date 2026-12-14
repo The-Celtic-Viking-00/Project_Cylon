@@ -1,0 +1,956 @@
+[
+  {
+    "metadata": {
+      "event_type": "PROCESS_LAUNCH",
+      "event_timestamp": "2026-12-13T02:14:43.756253Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Sysmon",
+      "product_event_type": "1",
+      "product_log_id": "1582"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "NT AUTHORITY",
+      "user": {
+        "userid": "SYSTEM"
+      },
+      "process": {
+        "pid": "1384",
+        "file": {
+          "full_path": "C:\\Windows\\System32\\svchost.exe"
+        },
+        "product_specific_process_id": "SYSMON:{181e0e61-fd9d-6b1d-2000-00000000a602}",
+        "command_line": "C:\\Windows\\system32\\svchost.exe -k netsvcs -p -s Schedule"
+      }
+    },
+    "target": {
+      "process": {
+        "pid": "4388",
+        "file": {
+          "full_path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "md5": "dd6f4b7818a253887b8ea86515f6fb7d",
+          "sha256": "38f4384643b3fa0de714d2367b712c2e0fa1c89e2cfd131ae6b831ad962b1033"
+        },
+        "product_specific_process_id": "SYSMON:{181e0e61-ff93-6b1d-3301-00000000a602}",
+        "command_line": "\"powershell.exe\" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\\ProgramData\\Cylon\\forward.ps1"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "2632",
+      "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "Task": "1",
+      "ThreadID": "4088",
+      "UserID": "S-1-5-18",
+      "UtcTime": "2026-12-13 02:14:43.744",
+      "Version": "5",
+      "Company": "Microsoft Corporation",
+      "CurrentDirectory": "C:\\Windows\\system32\\",
+      "Description": "Windows PowerShell",
+      "FileVersion": "10.0.20348.2849 (WinBuild.160101.0800)",
+      "IMPHASH": "AFACF6DC9041114B198160AAB4D0AE77",
+      "IntegrityLevel": "System",
+      "LogonGuid": "{181e0e61-fd9c-6b1d-e703-000000000000}",
+      "LogonId": "0x3e7",
+      "OriginalFileName": "PowerShell.EXE",
+      "ParentUser": "NT AUTHORITY\\SYSTEM",
+      "Product": "Microsoft® Windows® Operating System",
+      "TerminalSessionId": "0"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "FILE_MODIFICATION",
+      "event_timestamp": "2026-12-13T02:07:04.399268Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Sysmon",
+      "product_event_type": "2",
+      "product_log_id": "3001"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local",
+      "administrative_domain": "NT AUTHORITY",
+      "user": {
+        "userid": "SYSTEM"
+      },
+      "process": {
+        "pid": "2808",
+        "file": {
+          "full_path": "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.26100.4-0\\MsMpEng.exe"
+        },
+        "product_specific_process_id": "SYSMON:{11476ce6-fda7-6b1d-4f00-00000000a802}"
+      }
+    },
+    "target": {
+      "file": {
+        "full_path": "C:\\Windows\\Temp\\95B8F986-F8E4-489D-A549-43C14407E06E\\DismHost.exe"
+      }
+    },
+    "security_result": [
+      {
+        "rule_name": "T1099"
+      }
+    ],
+    "additional": {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "2728",
+      "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "Task": "2",
+      "ThreadID": "3992",
+      "UserID": "S-1-5-18",
+      "UtcTime": "2026-12-13 02:07:04.385",
+      "Version": "5",
+      "CreationUtcTime": "2026-12-13 02:07:02.519",
+      "PreviousCreationUtcTime": "2026-12-13 02:07:02.519"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_CONNECTION",
+      "event_timestamp": "2026-12-13T02:14:46.299911Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Sysmon",
+      "product_event_type": "3",
+      "product_log_id": "1584"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "ip": [
+        "10.0.2.20"
+      ],
+      "port": 49795,
+      "administrative_domain": "NT AUTHORITY",
+      "user": {
+        "userid": "SYSTEM"
+      },
+      "process": {
+        "pid": "4388",
+        "file": {
+          "full_path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+        },
+        "product_specific_process_id": "SYSMON:{181e0e61-ff93-6b1d-3301-00000000a602}"
+      }
+    },
+    "target": {
+      "hostname": "ip-10-0-2-60.us-east-2.compute.internal",
+      "ip": [
+        "10.0.2.60"
+      ],
+      "port": 5515
+    },
+    "network": {
+      "ip_protocol": "TCP",
+      "direction": "OUTBOUND"
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "2632",
+      "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "Task": "3",
+      "ThreadID": "3836",
+      "UserID": "S-1-5-18",
+      "UtcTime": "2026-12-13 02:14:44.461",
+      "Version": "5",
+      "DestinationIsIpv6": "false",
+      "SourceHostname": "EC2AMAZ-MHT49LP.us-east-2.compute.internal",
+      "SourceIsIpv6": "false"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "STATUS_UPDATE",
+      "event_timestamp": "2026-12-13T02:06:33.308044Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Sysmon",
+      "product_event_type": "4",
+      "product_log_id": "2723"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local"
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "2728",
+      "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "Task": "4",
+      "ThreadID": "3992",
+      "UserID": "S-1-5-18",
+      "UtcTime": "2026-12-13 02:06:33.302",
+      "Version": "3",
+      "EventData.Version": "15.22",
+      "SchemaVersion": "4.91",
+      "State": "Started"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "PROCESS_MODULE_LOAD",
+      "event_timestamp": "2026-12-13T02:07:02.241559Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Sysmon",
+      "product_event_type": "6",
+      "product_log_id": "2944"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local"
+    },
+    "target": {
+      "file": {
+        "full_path": "C:\\Windows\\System32\\drivers\\AWSNVMe.sys",
+        "md5": "57ebb87f881cca1862cb05311dd149ae",
+        "sha256": "a08af85fb3b71907efd463229c0f821c748f4279e61d12947cc2d3fbecd3050a"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "2728",
+      "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "Task": "6",
+      "ThreadID": "4024",
+      "UserID": "S-1-5-18",
+      "UtcTime": "2026-12-13 02:06:19.034",
+      "Version": "4",
+      "IMPHASH": "5B91BE48119C9CF0AE700412F0CAA857",
+      "Signature": "Amazon Web Services, Inc.",
+      "SignatureStatus": "Valid",
+      "Signed": "true"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "FILE_CREATION",
+      "event_timestamp": "2026-12-13T02:14:43.840383Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Sysmon",
+      "product_event_type": "11",
+      "product_log_id": "1583"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "NT AUTHORITY",
+      "user": {
+        "userid": "SYSTEM"
+      },
+      "process": {
+        "pid": "4388",
+        "file": {
+          "full_path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+        },
+        "product_specific_process_id": "SYSMON:{181e0e61-ff93-6b1d-3301-00000000a602}"
+      }
+    },
+    "target": {
+      "file": {
+        "full_path": "C:\\Windows\\SystemTemp\\__PSScriptPolicyTest_0op31o52.rxj.ps1"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "2632",
+      "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "Task": "11",
+      "ThreadID": "4088",
+      "UserID": "S-1-5-18",
+      "UtcTime": "2026-12-13 02:14:43.835",
+      "Version": "2",
+      "CreationUtcTime": "2026-12-13 02:14:43.835"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "REGISTRY_DELETION",
+      "event_timestamp": "2026-12-13T02:14:13.733067Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Sysmon",
+      "product_event_type": "12",
+      "product_log_id": "3139"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local",
+      "administrative_domain": "NT AUTHORITY",
+      "user": {
+        "userid": "SYSTEM"
+      },
+      "process": {
+        "pid": "6092",
+        "file": {
+          "full_path": "\\\\?\\C:\\Windows\\system32\\wbem\\WMIADAP.EXE"
+        },
+        "product_specific_process_id": "SYSMON:{11476ce6-fe98-6b1d-2c01-00000000a802}"
+      }
+    },
+    "target": {
+      "registry": {
+        "registry_key": "HKLM\\SOFTWARE\\Microsoft\\Wbem\\WDM\\DREDGE"
+      }
+    },
+    "security_result": [
+      {
+        "rule_name": "Suspicious,ImageBeginWithBackslash"
+      }
+    ],
+    "additional": {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "2728",
+      "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "Task": "12",
+      "ThreadID": "3992",
+      "UserID": "S-1-5-18",
+      "UtcTime": "2026-12-13 02:14:13.732",
+      "Version": "2",
+      "EventType": "DeleteKey"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "REGISTRY_MODIFICATION",
+      "event_timestamp": "2026-12-13T02:14:56.397570Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Sysmon",
+      "product_event_type": "13",
+      "product_log_id": "1705"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "NT AUTHORITY",
+      "user": {
+        "userid": "SYSTEM"
+      },
+      "process": {
+        "pid": "732",
+        "file": {
+          "full_path": "C:\\Program Files (x86)\\Microsoft\\Temp\\EUEB19.tmp\\MicrosoftEdgeUpdate.exe"
+        },
+        "product_specific_process_id": "SYSMON:{181e0e61-ffa0-6b1d-4801-00000000a602}"
+      }
+    },
+    "target": {
+      "registry": {
+        "registry_key": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\MicrosoftEdgeUpdate.exe",
+        "registry_value_name": "DisableExceptionChainValidation",
+        "registry_value_data": "DWORD (0x00000000)"
+      }
+    },
+    "security_result": [
+      {
+        "rule_name": "T1183,IFEO"
+      }
+    ],
+    "additional": {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "2632",
+      "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "Task": "13",
+      "ThreadID": "4088",
+      "UserID": "S-1-5-18",
+      "UtcTime": "2026-12-13 02:14:56.385",
+      "Version": "2",
+      "EventType": "SetValue"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_DNS",
+      "event_timestamp": "2026-12-13T02:15:31.786884Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Sysmon",
+      "product_event_type": "22",
+      "product_log_id": "1730"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "NT AUTHORITY",
+      "user": {
+        "userid": "SYSTEM"
+      },
+      "process": {
+        "pid": "4460",
+        "file": {
+          "full_path": "C:\\Program Files\\Amazon\\SSM\\ssm-agent-worker.exe"
+        },
+        "product_specific_process_id": "SYSMON:{181e0e61-fda1-6b1d-7200-00000000a602}"
+      }
+    },
+    "network": {
+      "application_protocol": "DNS",
+      "dns": {
+        "questions": [
+          {
+            "name": "ssm.us-east-2.amazonaws.com"
+          }
+        ],
+        "answers": [
+          {
+            "data": "3.146.9.169"
+          }
+        ],
+        "response_code": 0
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "2632",
+      "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "Task": "22",
+      "ThreadID": "2960",
+      "UserID": "S-1-5-18",
+      "UtcTime": "2026-12-13 02:15:29.480",
+      "Version": "5"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "PROCESS_TERMINATION",
+      "event_timestamp": "2026-12-13T03:00:05.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Sysmon",
+      "product_event_type": "5",
+      "product_log_id": "9005"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "NT AUTHORITY",
+      "user": {
+        "userid": "SYSTEM"
+      }
+    },
+    "target": {
+      "process": {
+        "pid": "4388",
+        "file": {
+          "full_path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+        },
+        "product_specific_process_id": "SYSMON:{181e0e61-ff93-6b1d-3301-00000000a602}"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "2632",
+      "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "Task": "5",
+      "ThreadID": "4088",
+      "UserID": "S-1-5-18",
+      "UtcTime": "2026-12-13 03:00:05.100",
+      "Version": "3"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "PROCESS_MODULE_LOAD",
+      "event_timestamp": "2026-12-13T03:00:07.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Sysmon",
+      "product_event_type": "7",
+      "product_log_id": "9007"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "EC2AMAZ-MHT49LP",
+      "user": {
+        "userid": "labuser"
+      },
+      "process": {
+        "pid": "5120",
+        "file": {
+          "full_path": "C:\\Windows\\System32\\rundll32.exe"
+        },
+        "product_specific_process_id": "SYSMON:{181e0e61-0001-6b1e-1101-00000000a602}"
+      }
+    },
+    "target": {
+      "file": {
+        "full_path": "C:\\Users\\Public\\update.dll",
+        "md5": "5f4dcc3b5aa765d61d8327deb882cf99",
+        "sha1": "5baa61e4c9b93f3f0682250b6cf8331b7ee68fd8",
+        "sha256": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8"
+      }
+    },
+    "security_result": [
+      {
+        "rule_name": "technique_id=T1218.011,technique_name=Rundll32"
+      }
+    ],
+    "additional": {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "2632",
+      "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "Task": "7",
+      "ThreadID": "4088",
+      "UserID": "S-1-5-18",
+      "UtcTime": "2026-12-13 03:00:07.100",
+      "Version": "3",
+      "IMPHASH": "00000000000000000000000000000000",
+      "SignatureStatus": "Unavailable",
+      "Signed": "false"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "PROCESS_INJECTION",
+      "event_timestamp": "2026-12-13T03:00:08.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Sysmon",
+      "product_event_type": "8",
+      "product_log_id": "9008"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "EC2AMAZ-MHT49LP",
+      "user": {
+        "userid": "labuser"
+      },
+      "process": {
+        "pid": "5120",
+        "file": {
+          "full_path": "C:\\Windows\\System32\\rundll32.exe"
+        },
+        "product_specific_process_id": "SYSMON:{181e0e61-0001-6b1e-1101-00000000a602}"
+      }
+    },
+    "target": {
+      "administrative_domain": "EC2AMAZ-MHT49LP",
+      "user": {
+        "userid": "labuser"
+      },
+      "process": {
+        "pid": "812",
+        "file": {
+          "full_path": "C:\\Windows\\explorer.exe"
+        },
+        "product_specific_process_id": "SYSMON:{181e0e61-fd9d-6b1d-0b00-00000000a602}"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "2632",
+      "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "Task": "8",
+      "ThreadID": "4088",
+      "UserID": "S-1-5-18",
+      "UtcTime": "2026-12-13 03:00:08.100",
+      "Version": "2",
+      "NewThreadId": "6612",
+      "StartAddress": "0x00007FF6A1B21000"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "PROCESS_OPEN",
+      "event_timestamp": "2026-12-13T03:00:10.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Sysmon",
+      "product_event_type": "10",
+      "product_log_id": "9010"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "EC2AMAZ-MHT49LP",
+      "user": {
+        "userid": "labuser"
+      },
+      "process": {
+        "pid": "5440",
+        "file": {
+          "full_path": "C:\\Users\\Public\\procdump64.exe"
+        },
+        "product_specific_process_id": "SYSMON:{181e0e61-0002-6b1e-1201-00000000a602}"
+      }
+    },
+    "target": {
+      "administrative_domain": "NT AUTHORITY",
+      "user": {
+        "userid": "SYSTEM"
+      },
+      "process": {
+        "pid": "652",
+        "file": {
+          "full_path": "C:\\Windows\\system32\\lsass.exe"
+        },
+        "product_specific_process_id": "SYSMON:{181e0e61-fd9c-6b1d-0c00-00000000a602}"
+      }
+    },
+    "security_result": [
+      {
+        "rule_name": "technique_id=T1003,technique_name=Credential Dumping"
+      }
+    ],
+    "additional": {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "2632",
+      "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "Task": "10",
+      "ThreadID": "4088",
+      "UserID": "S-1-5-18",
+      "UtcTime": "2026-12-13 03:00:10.100",
+      "Version": "3",
+      "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9d4c4",
+      "GrantedAccess": "0x1fffff",
+      "SourceThreadId": "5444"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "FILE_CREATION",
+      "event_timestamp": "2026-12-13T03:00:15.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Sysmon",
+      "product_event_type": "15",
+      "product_log_id": "9015"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "EC2AMAZ-MHT49LP",
+      "user": {
+        "userid": "labuser"
+      },
+      "process": {
+        "pid": "6100",
+        "file": {
+          "full_path": "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe"
+        },
+        "product_specific_process_id": "SYSMON:{181e0e61-0003-6b1e-1301-00000000a602}"
+      }
+    },
+    "target": {
+      "file": {
+        "full_path": "C:\\Users\\labuser\\Downloads\\tool.zip:Zone.Identifier",
+        "sha256": "0f343b0931126a20f133d67c2b018a3b6e8ae3d2b9f6c1a8b8f0d9a3c1e2b4f5"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "2632",
+      "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "Task": "15",
+      "ThreadID": "4088",
+      "UserID": "S-1-5-18",
+      "UtcTime": "2026-12-13 03:00:15.100",
+      "Version": "2",
+      "Contents": "[ZoneTransfer]  ZoneId=3",
+      "CreationUtcTime": "2026-12-13 03:00:14.900"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "PROCESS_UNCATEGORIZED",
+      "event_timestamp": "2026-12-13T03:00:17.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Sysmon",
+      "product_event_type": "17",
+      "product_log_id": "9017"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "EC2AMAZ-MHT49LP",
+      "user": {
+        "userid": "labuser"
+      },
+      "process": {
+        "pid": "6200",
+        "file": {
+          "full_path": "C:\\Users\\Public\\beacon.exe"
+        },
+        "product_specific_process_id": "SYSMON:{181e0e61-0004-6b1e-1401-00000000a602}"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "2632",
+      "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "Task": "17",
+      "ThreadID": "4088",
+      "UserID": "S-1-5-18",
+      "UtcTime": "2026-12-13 03:00:17.100",
+      "Version": "1",
+      "EventType": "CreatePipe",
+      "PipeName": "\\MSSE-1234-server"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "FILE_DELETION",
+      "event_timestamp": "2026-12-13T03:00:23.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Sysmon",
+      "product_event_type": "23",
+      "product_log_id": "9023"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "EC2AMAZ-MHT49LP",
+      "user": {
+        "userid": "labuser"
+      },
+      "process": {
+        "pid": "6300",
+        "file": {
+          "full_path": "C:\\Windows\\System32\\cmd.exe"
+        },
+        "product_specific_process_id": "SYSMON:{181e0e61-0005-6b1e-1501-00000000a602}"
+      }
+    },
+    "target": {
+      "file": {
+        "full_path": "C:\\Users\\Public\\procdump64.exe",
+        "md5": "a92a8c3b0f1c1e2d3c4b5a6978869504",
+        "sha256": "9c1b2a3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f9"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "2632",
+      "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "Task": "23",
+      "ThreadID": "4088",
+      "UserID": "S-1-5-18",
+      "UtcTime": "2026-12-13 03:00:23.100",
+      "Version": "5",
+      "Archived": "true",
+      "IMPHASH": "1A2B3C4D5E6F708192A3B4C5D6E7F809",
+      "IsExecutable": "true"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "FILE_DELETION",
+      "event_timestamp": "2026-12-13T03:00:26.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Sysmon",
+      "product_event_type": "26",
+      "product_log_id": "9026"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "EC2AMAZ-MHT49LP",
+      "user": {
+        "userid": "labuser"
+      },
+      "process": {
+        "pid": "6300",
+        "file": {
+          "full_path": "C:\\Windows\\System32\\cmd.exe"
+        },
+        "product_specific_process_id": "SYSMON:{181e0e61-0005-6b1e-1501-00000000a602}"
+      }
+    },
+    "target": {
+      "file": {
+        "full_path": "C:\\Users\\Public\\out.txt",
+        "sha256": "aaaabbbbccccddddeeeeffff0000111122223333444455556666777788889999"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "2632",
+      "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "Task": "26",
+      "ThreadID": "4088",
+      "UserID": "S-1-5-18",
+      "UtcTime": "2026-12-13 03:00:26.100",
+      "Version": "1",
+      "IsExecutable": "false"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "FILE_CREATION",
+      "event_timestamp": "2026-12-13T03:00:27.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Sysmon",
+      "product_event_type": "27",
+      "product_log_id": "9027"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "EC2AMAZ-MHT49LP",
+      "user": {
+        "userid": "labuser"
+      },
+      "process": {
+        "pid": "6400",
+        "file": {
+          "full_path": "C:\\Windows\\System32\\certutil.exe"
+        },
+        "product_specific_process_id": "SYSMON:{181e0e61-0006-6b1e-1601-00000000a602}"
+      }
+    },
+    "target": {
+      "file": {
+        "full_path": "C:\\Users\\Public\\payload.exe",
+        "sha256": "1111222233334444555566667777888899990000aaaabbbbccccddddeeeeffff"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "BLOCK"
+        ]
+      }
+    ],
+    "additional": {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "2632",
+      "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "Task": "27",
+      "ThreadID": "4088",
+      "UserID": "S-1-5-18",
+      "UtcTime": "2026-12-13 03:00:27.100",
+      "Version": "1"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-13T03:00:55.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Sysmon",
+      "product_event_type": "255",
+      "product_log_id": "9255"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "user": {
+        "windows_sid": "S-1-5-18"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "2632",
+      "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "Task": "255",
+      "ThreadID": "4088",
+      "UserID": "S-1-5-18",
+      "UtcTime": "2026-12-13 03:00:55.100",
+      "Version": "3",
+      "Description": "Failed to retrieve the file hash",
+      "ID": "ImageLoad"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "REGISTRY_MODIFICATION",
+      "event_timestamp": "2026-12-13T03:05:10.500000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Sysmon",
+      "product_event_type": "13",
+      "product_log_id": "1790"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "LAB",
+      "user": {
+        "userid": "labuser"
+      },
+      "process": {
+        "pid": "5120",
+        "file": {
+          "full_path": "C:\\Windows\\System32\\reg.exe"
+        },
+        "product_specific_process_id": "SYSMON:{181e0e61-0a01-6b1e-6001-00000000a602}"
+      }
+    },
+    "target": {
+      "registry": {
+        "registry_key": "HKU\\S-1-5-21-1004336348-1177238915-682003330-1001\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "registry_value_name": "Updater",
+        "registry_value_data": "C:\\Users\\Public\\updater.exe"
+      }
+    },
+    "security_result": [
+      {
+        "rule_name": "T1060,RunKey"
+      }
+    ],
+    "additional": {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "2632",
+      "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "Task": "13",
+      "ThreadID": "4088",
+      "UserID": "S-1-5-18",
+      "UtcTime": "2026-12-13 03:05:10.498",
+      "Version": "2",
+      "EventType": "SetValue"
+    }
+  }
+]

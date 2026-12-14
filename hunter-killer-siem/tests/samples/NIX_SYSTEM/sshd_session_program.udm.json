@@ -1,0 +1,73 @@
+[
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-09T22:55:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sshd-session",
+      "product_event_type": "sshd_accepted",
+      "description": "Dec  9 22:55:00 web1 sshd-session[4600]: Accepted publickey for don from 198.51.100.7 port 40060 ssh2: ED25519 SHA256:CCCCexampleKeyFingerprint000000000000000000"
+    },
+    "principal": {
+      "ip": [
+        "198.51.100.7"
+      ],
+      "port": 40060
+    },
+    "target": {
+      "hostname": "web1",
+      "application": "sshd-session",
+      "process": {
+        "pid": "4600"
+      },
+      "user": {
+        "userid": "don"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "MECHANISM_OTHER"
+        ]
+      }
+    },
+    "additional": {
+      "auth_method": "publickey"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-09T22:55:01Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sshd-session",
+      "product_event_type": "pam_session_opened",
+      "description": "Dec  9 22:55:01 web1 sshd-session[4600]: pam_unix(sshd:session): session opened for user don(uid=1000) by don(uid=0)"
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "sshd-session",
+      "process": {
+        "pid": "4600"
+      }
+    },
+    "target": {
+      "user": {
+        "userid": "don"
+      }
+    },
+    "additional": {
+      "uid": "1000"
+    }
+  }
+]

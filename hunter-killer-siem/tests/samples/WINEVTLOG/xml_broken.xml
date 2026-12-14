@@ -1,0 +1,41 @@
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System>
+  <Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-a5ba-3e3b0328c30d}"/>
+  <EventID>4634</EventID>
+  <Version>0</Version>
+  <Level>0</Level>
+  <Task>12545</Task>
+  <Opcode>0</Opcode>
+  <Keywords>0x8020000000000000</Keywords>
+  <TimeCreated SystemTime="2026-12-10T06:30:00Z"/>
+  <EventRecordID>9020</EventRecordID>
+  <Correlation/>
+  <Execution ProcessID="636" ThreadID="712"/>
+  <Channel>Security</Channel>
+  <Computer>WS2.lab.example</Computer>
+  <Security/>
+  </System>
+  <EventData>
+  <Data Name="TargetUserName">bob</Data>
+  <Data Name="TargetDomainName">LAB</Data>
+  <Data Name="LogonType">3</Data>
+  </EventData>
+  </Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System>
+  <Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-a5ba-3e3b0328c30d}"/>
+  <EventID>4634</EventID>
+  <Version>0</Version>
+  <Level>0</Level>
+  <Task>12545</Task>
+  <Opcode>0</Opcode>
+  <Keywords>0x8020000000000000</Keywords>
+  <TimeCreated SystemTime="2026-12-10T06:31:00Z"/>
+  <EventRecordID>9021</EventRecordID>
+  <Correlation/>
+  <Execution ProcessID="636" ThreadID="712"/>
+  <Channel>Security</Channel>
+  <Computer>WS2.lab.example</Computer>
+  <Security/>
+  </System>
+  <Even

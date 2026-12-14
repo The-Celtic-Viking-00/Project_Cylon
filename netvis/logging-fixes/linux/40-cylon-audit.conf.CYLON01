@@ -1,0 +1,10 @@
+# /etc/rsyslog.d/40-cylon-audit.conf on CYLON01 (2026-12-13).
+# auditd's syslog plugin (/etc/audit/plugins.d/syslog.conf: active = yes, args = LOG_INFO LOG_LOCAL6)
+# writes every audit record to facility local6. On CYLON01 they go straight to Cylon's own listener
+# (127.0.0.1:5514, RFC 5424, as 10-cylon.conf's cylon_syslog ruleset does), with their own disk-backed
+# queue, and stop, so they are not also copied into /var/log/syslog. No audit rule watches /var/lib/cylon
+# or rsyslog's files, so nothing loops: the rules are only execve and /etc/passwd, /etc/shadow, /etc/sudoers.
+local6.* action(type="omfwd" target="127.0.0.1" port="5514" protocol="tcp" template="RSYSLOG_SyslogProtocol23Format"
+     queue.type="LinkedList" queue.filename="cylon_audit" queue.maxDiskSpace="500m" queue.saveOnShutdown="on"
+     action.resumeRetryCount="-1" action.resumeInterval="10")
+& stop

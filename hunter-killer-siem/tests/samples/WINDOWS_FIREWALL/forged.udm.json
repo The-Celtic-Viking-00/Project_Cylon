@@ -1,0 +1,34 @@
+[
+  {
+    "metadata": {
+      "event_type": "NETWORK_CONNECTION",
+      "event_timestamp": "2026-12-13T09:20:01Z",
+      "log_type": "WINDOWS_FIREWALL",
+      "vendor_name": "Microsoft",
+      "product_name": "Windows Defender Firewall",
+      "product_event_type": "ALLOW"
+    },
+    "principal": {"ip": ["10.0.2.20"], "port": 49711, "process": {"pid": "4120"}},
+    "target": {"ip": ["198.51.100.66"], "port": 443},
+    "observer": {"hostname": "DC01", "ip": ["10.0.1.10"]},
+    "network": {"ip_protocol": "TCP", "direction": "OUTBOUND"},
+    "security_result": [{"action": ["ALLOW"]}],
+    "additional": {"size": "0"}
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_CONNECTION",
+      "event_timestamp": "2026-12-13T09:20:02Z",
+      "log_type": "WINDOWS_FIREWALL",
+      "vendor_name": "Microsoft",
+      "product_name": "Windows Defender Firewall",
+      "product_event_type": "DROP"
+    },
+    "principal": {"ip": ["10.0.1.10"], "port": 50110},
+    "target": {"ip": ["10.0.2.20"], "port": 3389, "process": {"pid": "0"}},
+    "observer": {"hostname": "DC01", "ip": ["10.0.1.10"]},
+    "network": {"ip_protocol": "TCP", "direction": "INBOUND"},
+    "security_result": [{"action": ["BLOCK"]}],
+    "additional": {"size": "52", "tcpflags": "S", "tcpsyn": "77", "tcpack": "0", "tcpwin": "64240"}
+  }
+]

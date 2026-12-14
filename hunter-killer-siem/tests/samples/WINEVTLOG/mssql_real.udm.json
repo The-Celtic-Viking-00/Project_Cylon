@@ -1,0 +1,406 @@
+[
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-14T08:55:08.350712Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "MSSQL$SQLEXPRESS",
+      "product_event_type": "17069",
+      "product_log_id": "19214"
+    },
+    "principal": {
+      "hostname": "SQL01.lab.local"
+    },
+    "additional": {
+      "Binary": "AD4200000A00000011000000530051004C00300031005C00530051004C004500580050005200450053005300000000000000",
+      "Channel": "Application",
+      "Data": "[\"Microsoft SQL Server 2025 (RTM) - 17.0.1000.7 (X64) \\n#011Oct 21 2025 12:05:57 \\n#011Copyright (C) 2025 Microsoft Corporation\\n#011Express Edition (64-bit) on Windows Server 2022 Datacenter 10.0 <X64> (Build 20348: ) (Hypervisor)\\n\"]",
+      "Keywords": "0x80000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "0",
+      "Task": "2",
+      "ThreadID": "0",
+      "Version": "0"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-14T08:55:10.961521Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "MSSQL$SQLEXPRESS",
+      "product_event_type": "17126",
+      "product_log_id": "19275"
+    },
+    "principal": {
+      "hostname": "SQL01.lab.local"
+    },
+    "additional": {
+      "Binary": "E64200000A00000011000000530051004C00300031005C00530051004C004500580050005200450053005300000000000000",
+      "Channel": "Application",
+      "Keywords": "0x80000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "0",
+      "Task": "2",
+      "ThreadID": "0",
+      "Version": "0"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-14T08:55:17.462992Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "MSSQL$SQLEXPRESS",
+      "product_event_type": "17069",
+      "product_log_id": "19328"
+    },
+    "principal": {
+      "hostname": "SQL01.lab.local"
+    },
+    "additional": {
+      "Binary": "AD4200000A00000011000000530051004C00300031005C00530051004C004500580050005200450053005300000000000000",
+      "Channel": "Application",
+      "Data": "[\"Microsoft SQL Server 2025 (RTM) - 17.0.1000.7 (X64) \\n#011Oct 21 2025 12:05:57 \\n#011Copyright (C) 2025 Microsoft Corporation\\n#011Express Edition (64-bit) on Windows Server 2022 Datacenter 10.0 <X64> (Build 20348: ) (Hypervisor)\\n\"]",
+      "Keywords": "0x80000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "0",
+      "Task": "2",
+      "ThreadID": "0",
+      "Version": "0"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-14T08:55:19.103645Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "MSSQL$SQLEXPRESS",
+      "product_event_type": "17126",
+      "product_log_id": "19405"
+    },
+    "principal": {
+      "hostname": "SQL01.lab.local"
+    },
+    "additional": {
+      "Binary": "E64200000A00000011000000530051004C00300031005C00530051004C004500580050005200450053005300000000000000",
+      "Channel": "Application",
+      "Keywords": "0x80000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "0",
+      "Task": "2",
+      "ThreadID": "0",
+      "Version": "0"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-14T08:55:30.639841Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "MSSQL$SQLEXPRESS",
+      "product_event_type": "17069",
+      "product_log_id": "19454"
+    },
+    "principal": {
+      "hostname": "SQL01.lab.local"
+    },
+    "additional": {
+      "Binary": "AD4200000A00000011000000530051004C00300031005C00530051004C004500580050005200450053005300000000000000",
+      "Channel": "Application",
+      "Data": "[\"Microsoft SQL Server 2025 (RTM) - 17.0.1000.7 (X64) \\n#011Oct 21 2025 12:05:57 \\n#011Copyright (C) 2025 Microsoft Corporation\\n#011Express Edition (64-bit) on Windows Server 2022 Datacenter 10.0 <X64> (Build 20348: ) (Hypervisor)\\n\"]",
+      "Keywords": "0x80000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "0",
+      "Task": "2",
+      "ThreadID": "0",
+      "Version": "0"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-14T08:57:01.905992Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "MSSQL$SQLEXPRESS",
+      "product_event_type": "18453",
+      "product_log_id": "19571"
+    },
+    "principal": {
+      "ip": [
+        "10.0.3.20"
+      ]
+    },
+    "target": {
+      "hostname": "SQL01.lab.local",
+      "application": "MSSQL$SQLEXPRESS",
+      "user": {
+        "userid": "WS02$",
+        "windows_sid": "S-1-5-21-391006851-2022789845-3521147971-1215"
+      },
+      "administrative_domain": "LAB"
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED"
+      }
+    },
+    "additional": {
+      "Binary": "154800000A00000011000000530051004C00300031005C00530051004C0045005800500052004500530053000000070000006D00610073007400650072000000",
+      "Channel": "Application",
+      "Keywords": "0xa0000000000000",
+      "Level": "0",
+      "Opcode": "0",
+      "ProcessID": "0",
+      "Task": "4",
+      "ThreadID": "0",
+      "Version": "0"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-14T08:57:01.921671Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "MSSQL$SQLEXPRESS",
+      "product_event_type": "18456",
+      "product_log_id": "19572"
+    },
+    "principal": {
+      "ip": [
+        "10.0.3.20"
+      ]
+    },
+    "target": {
+      "hostname": "SQL01.lab.local",
+      "application": "MSSQL$SQLEXPRESS",
+      "user": {
+        "userid": "sa"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "BLOCK"
+        ],
+        "description": "An attempt to login using SQL authentication failed. Server is configured for Integrated authentication only."
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED"
+      }
+    },
+    "additional": {
+      "Binary": "184800000E00000011000000530051004C00300031005C00530051004C0045005800500052004500530053000000070000006D00610073007400650072000000",
+      "Channel": "Application",
+      "Keywords": "0x90000000000000",
+      "Level": "0",
+      "Opcode": "0",
+      "ProcessID": "0",
+      "Task": "4",
+      "ThreadID": "0",
+      "Version": "0"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-14T09:24:26.648458Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "MSSQL$SQLEXPRESS",
+      "product_event_type": "18453",
+      "product_log_id": "19584"
+    },
+    "target": {
+      "hostname": "SQL01.lab.local",
+      "application": "MSSQL$SQLEXPRESS",
+      "user": {
+        "userid": "SQLTELEMETRY$SQLEXPRESS",
+        "windows_sid": "S-1-5-80-1985561900-798682989-2213159822-1904180398-3434236965"
+      },
+      "administrative_domain": "NT SERVICE"
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED"
+      }
+    },
+    "additional": {
+      "Binary": "154800000A00000011000000530051004C00300031005C00530051004C0045005800500052004500530053000000070000006D00610073007400650072000000",
+      "Channel": "Application",
+      "Keywords": "0xa0000000000000",
+      "Level": "0",
+      "Opcode": "0",
+      "ProcessID": "0",
+      "Task": "4",
+      "ThreadID": "0",
+      "Version": "0",
+      "sql_client": "<local machine>"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-14T08:56:21.590988Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "MSSQL$SQLEXPRESS",
+      "product_event_type": "18453",
+      "product_log_id": "19567"
+    },
+    "principal": {
+      "ip": [
+        "fe80::592b:568e:af95:d3fb"
+      ]
+    },
+    "target": {
+      "hostname": "SQL01.lab.local",
+      "application": "MSSQL$SQLEXPRESS",
+      "user": {
+        "userid": "SYSTEM",
+        "windows_sid": "S-1-5-18"
+      },
+      "administrative_domain": "NT AUTHORITY"
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED"
+      }
+    },
+    "additional": {
+      "Binary": "154800000A00000011000000530051004C00300031005C00530051004C0045005800500052004500530053000000070000006D00610073007400650072000000",
+      "Channel": "Application",
+      "Keywords": "0xa0000000000000",
+      "Level": "0",
+      "Opcode": "0",
+      "ProcessID": "0",
+      "Task": "4",
+      "ThreadID": "0",
+      "Version": "0",
+      "principal_ip_zone": "7"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-14T09:09:26.504117Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "MSSQL$SQLEXPRESS",
+      "product_event_type": "18453",
+      "product_log_id": "19583"
+    },
+    "target": {
+      "hostname": "SQL01.lab.local",
+      "application": "MSSQL$SQLEXPRESS",
+      "user": {
+        "userid": "SQLTELEMETRY$SQLEXPRESS",
+        "windows_sid": "S-1-5-80-1985561900-798682989-2213159822-1904180398-3434236965"
+      },
+      "administrative_domain": "NT SERVICE"
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED"
+      }
+    },
+    "additional": {
+      "Binary": "154800000A00000011000000530051004C00300031005C00530051004C0045005800500052004500530053000000070000006D00610073007400650072000000",
+      "Channel": "Application",
+      "Keywords": "0xa0000000000000",
+      "Level": "0",
+      "Opcode": "0",
+      "ProcessID": "0",
+      "Task": "4",
+      "ThreadID": "0",
+      "Version": "0",
+      "sql_client": "<local machine>"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-14T09:00:38.284565Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "MSSQL$SQLEXPRESS",
+      "product_event_type": "18453",
+      "product_log_id": "19573"
+    },
+    "target": {
+      "hostname": "SQL01.lab.local",
+      "application": "MSSQL$SQLEXPRESS",
+      "user": {
+        "userid": "SQLTELEMETRY$SQLEXPRESS",
+        "windows_sid": "S-1-5-80-1985561900-798682989-2213159822-1904180398-3434236965"
+      },
+      "administrative_domain": "NT SERVICE"
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED"
+      }
+    },
+    "additional": {
+      "Binary": "154800000A00000011000000530051004C00300031005C00530051004C0045005800500052004500530053000000070000006D00610073007400650072000000",
+      "Channel": "Application",
+      "Keywords": "0xa0000000000000",
+      "Level": "0",
+      "Opcode": "0",
+      "ProcessID": "0",
+      "Task": "4",
+      "ThreadID": "0",
+      "Version": "0",
+      "sql_client": "<local machine>"
+    }
+  }
+]

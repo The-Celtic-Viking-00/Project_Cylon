@@ -1,0 +1,11 @@
+{"EventTime":"2026-12-10 04:50:00","Hostname":"WS1.lab.example","EventID":7036,"SourceName":"Service Control Manager","Channel":"System","RecordNumber":3501,"Message":"The Print Spooler service entered the stopped state.","param1":"Print Spooler","param2":"stopped"}
+this is not JSON
+
+[4688, 4624]
+{"EventID":4624,"EventID":4625,"EventTime":"2026-12-10 04:50:01"}
+{"EventID":4624,"EventTime":"2026-12-10 04:50:02","IpPort":NaN}
+{"EventTime":"2026-12-10 04:50:03","Hostname":"WS1.lab.example","Channel":"System"}
+{"EventTime":"10/12/2026 04:50:04","EventID":7036,"Channel":"System"}
+{"EventTime":"2026-12-10 04:50:05","EventID":4625,"Channel":"Security","TargetUserName":"alice","IpAddress":"203.0.113.500"}
+{"EventTime":"2026-12-10 04:50:06","EventID":4688,"Channel":"Security","NewProcessId":"8000","NewProcessName":"C:\\Windows\\System32\\whoami.exe"}
+{"EventTime":"2026-12-10 04:50:07","Hostname":"WS1.lab.example","EventID":7036,"SourceName":"Service Control Manager","Channel":"System","RecordNumber":3502,"Message":"The Print Spooler service entered the stopped state.","param1":"Print Spooler","param2":"stopped"}

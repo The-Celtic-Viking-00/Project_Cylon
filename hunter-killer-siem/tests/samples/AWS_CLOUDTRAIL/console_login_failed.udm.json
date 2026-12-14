@@ -1,0 +1,56 @@
+[
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-10T03:54:00Z",
+      "log_type": "AWS_CLOUDTRAIL",
+      "vendor_name": "AMAZON",
+      "product_name": "AWS CloudTrail",
+      "product_event_type": "ConsoleLogin",
+      "product_log_id": "aaaaaaaa-bbbb-cccc-dddd-000000000015"
+    },
+    "principal": {
+      "ip": [
+        "192.0.2.77"
+      ]
+    },
+    "target": {
+      "user": {
+        "userid": "alice-admin"
+      },
+      "application": "signin.amazonaws.com",
+      "location": {
+        "name": "us-east-1"
+      }
+    },
+    "network": {
+      "http": {
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:120.0) Gecko/20100101 Firefox/120.0"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "BLOCK"
+        ],
+        "summary": "Failed authentication"
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "USERNAME_PASSWORD"
+        ]
+      }
+    },
+    "additional": {
+      "userIdentity.arn": "arn:aws:iam::111122223333:user/alice-admin",
+      "userIdentity.accountId": "111122223333",
+      "recipientAccountId": "111122223333",
+      "readOnly": "false",
+      "eventType": "AwsConsoleSignIn",
+      "additionalEventData.MFAUsed": "No"
+    }
+  }
+]

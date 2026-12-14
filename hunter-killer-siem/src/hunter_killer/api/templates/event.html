@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% from "_event.html" import event_detail with context %}
+{% block main %}
+<h1>{{ event.metadata.event_type.value }} at {{ event.metadata.event_timestamp|utc }}</h1>
+{{ event_detail(False) }}
+{% endblock %}

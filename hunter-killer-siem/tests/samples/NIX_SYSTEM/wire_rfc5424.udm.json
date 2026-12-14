@@ -1,0 +1,177 @@
+[
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-09T23:20:01.123000Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sshd",
+      "product_event_type": "sshd_failed_password",
+      "description": "<38>1 2026-12-09T23:20:01.123Z web1 sshd 2101 - - Failed password for invalid user admin from 203.0.113.88 port 40022 ssh2"
+    },
+    "principal": {
+      "ip": [
+        "203.0.113.88"
+      ],
+      "port": 40022
+    },
+    "target": {
+      "hostname": "web1",
+      "application": "sshd",
+      "process": {
+        "pid": "2101"
+      },
+      "user": {
+        "userid": "admin"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "BLOCK"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "USERNAME_PASSWORD"
+        ]
+      }
+    },
+    "additional": {
+      "auth_method": "password",
+      "invalid_user": "true",
+      "syslog_facility": "auth",
+      "syslog_severity": "info"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-09T23:21:00.000003Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "evntslog",
+      "product_event_type": "generic",
+      "description": "<165>1 2026-12-09T23:21:00.000003+00:00 app1.example.com evntslog 8710 ID47 [exampleSDID@32473 iut=\"3\" eventSource=\"Application\" eventID=\"1011\"][origin ip=\"192.0.2.10\"] An application event log entry"
+    },
+    "principal": {
+      "hostname": "app1.example.com",
+      "application": "evntslog",
+      "process": {
+        "pid": "8710"
+      }
+    },
+    "additional": {
+      "syslog_facility": "local4",
+      "syslog_severity": "notice",
+      "syslog_msgid": "ID47",
+      "syslog_structured_data": "[exampleSDID@32473 iut=\"3\" eventSource=\"Application\" eventID=\"1011\"][origin ip=\"192.0.2.10\"]"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-09T23:22:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_event_type": "generic",
+      "description": "<13>1 2026-12-09T23:22:00Z - - - - -"
+    },
+    "additional": {
+      "syslog_facility": "user",
+      "syslog_severity": "notice"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-09T23:23:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "app",
+      "product_event_type": "generic",
+      "description": "<14>1 2026-12-09T23:23:00Z web1 app - - [meta note=\"a \\] and a \\\" inside\"] \ufeffhello"
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "app"
+    },
+    "additional": {
+      "syslog_facility": "user",
+      "syslog_severity": "info",
+      "syslog_structured_data": "[meta note=\"a \\] and a \\\" inside\"]"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-09T23:25:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sshd-session",
+      "product_event_type": "sshd_accepted",
+      "description": "<38>1 2026-12-09T23:25:00Z web1 sshd-session 77 - - Accepted publickey for don from 2001:db8::7 port 50000 ssh2: ED25519 SHA256:abc"
+    },
+    "principal": {
+      "ip": [
+        "2001:db8::7"
+      ],
+      "port": 50000
+    },
+    "target": {
+      "hostname": "web1",
+      "application": "sshd-session",
+      "process": {
+        "pid": "77"
+      },
+      "user": {
+        "userid": "don"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "MECHANISM_OTHER"
+        ]
+      }
+    },
+    "additional": {
+      "auth_method": "publickey",
+      "syslog_facility": "auth",
+      "syslog_severity": "info"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-09T23:27:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "systemd",
+      "product_event_type": "generic",
+      "description": "<30>1 2026-12-09T23:27:00Z web1 systemd worker-3 - - Started job"
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "systemd",
+      "process": {
+        "pid": "worker-3"
+      }
+    },
+    "additional": {
+      "syslog_facility": "daemon",
+      "syslog_severity": "info"
+    }
+  }
+]

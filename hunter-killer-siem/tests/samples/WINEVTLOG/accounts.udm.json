@@ -1,0 +1,111 @@
+[
+  {
+    "metadata": {
+      "event_type": "USER_CREATION",
+      "event_timestamp": "2026-12-10T04:30:00Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Security-Auditing",
+      "product_event_type": "4720",
+      "product_log_id": "7001",
+      "description": "A user account was created."
+    },
+    "principal": {
+      "hostname": "DC1.lab.example",
+      "user": {
+        "userid": "admin1"
+      },
+      "administrative_domain": "LAB"
+    },
+    "target": {
+      "user": {
+        "userid": "svc-backup",
+        "windows_sid": "S-1-5-21-1111111111-2222222222-3333333333-1009"
+      },
+      "administrative_domain": "LAB"
+    },
+    "additional": {
+      "Channel": "Security",
+      "SamAccountName": "svc-backup"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GROUP_MODIFICATION",
+      "event_timestamp": "2026-12-10T04:30:20Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Security-Auditing",
+      "product_event_type": "4732",
+      "product_log_id": "7002",
+      "description": "A member was added to a security-enabled local group."
+    },
+    "principal": {
+      "hostname": "DC1.lab.example",
+      "user": {
+        "userid": "admin1"
+      }
+    },
+    "target": {
+      "user": {
+        "userid": "S-1-5-21-1111111111-2222222222-3333333333-1009",
+        "windows_sid": "S-1-5-21-1111111111-2222222222-3333333333-1009"
+      }
+    },
+    "additional": {
+      "Channel": "Security",
+      "group_name": "Administrators",
+      "TargetDomainName": "Builtin",
+      "TargetSid": "S-1-5-32-544"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_DELETION",
+      "event_timestamp": "2026-12-10T05:15:00Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Security-Auditing",
+      "product_event_type": "4726",
+      "product_log_id": "7003",
+      "description": "A user account was deleted."
+    },
+    "principal": {
+      "hostname": "DC1.lab.example",
+      "user": {
+        "userid": "admin1"
+      }
+    },
+    "target": {
+      "user": {
+        "userid": "svc-backup",
+        "windows_sid": "S-1-5-21-1111111111-2222222222-3333333333-1009"
+      }
+    },
+    "additional": {
+      "Channel": "Security"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SYSTEM_AUDIT_LOG_WIPE",
+      "event_timestamp": "2026-12-10T05:16:00Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Eventlog",
+      "product_event_type": "1102",
+      "product_log_id": "7004",
+      "description": "The audit log was cleared."
+    },
+    "principal": {
+      "hostname": "DC1.lab.example",
+      "user": {
+        "userid": "admin1"
+      },
+      "administrative_domain": "LAB"
+    },
+    "additional": {
+      "Channel": "Security"
+    }
+  }
+]

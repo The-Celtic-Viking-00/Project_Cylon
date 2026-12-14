@@ -1,0 +1,7 @@
+[
+  [8, "srcport is not a port number"],
+  [9, "answers is not a list"],
+  [10, "query log record has no query_timestamp"],
+  [11, "line is not valid JSON: duplicate key 'query_name'"],
+  [12, "an answer has no text Rdata"]
+]

@@ -1,0 +1,8 @@
+<174>1 2026-12-14T08:46:28.042996+00:00 web01 nginx-access - - - 127.0.0.1 - - [14/Dec/2026:08:46:28 +0000] "GET / HTTP/1.1" 200 417 "-" "Mozilla/5.0 (lab check)"
+<174>1 2026-12-14T08:46:28.052503+00:00 web01 nginx-access - - - 127.0.0.1 - - [14/Dec/2026:08:46:28 +0000] "GET /policies.html HTTP/1.1" 200 230 "-" "Mozilla/5.0 (lab check)"
+<174>1 2026-12-14T08:46:28.061809+00:00 web01 nginx-access - - - 127.0.0.1 - - [14/Dec/2026:08:46:28 +0000] "GET /directory/ HTTP/1.1" 200 578 "-" "Mozilla/5.0 (lab check)"
+<174>1 2026-12-14T08:46:28.071171+00:00 web01 nginx-access - - - 127.0.0.1 - - [14/Dec/2026:08:46:28 +0000] "GET /directory/?q=clark HTTP/1.1" 200 174 "-" "Mozilla/5.0 (lab check)"
+<174>1 2026-12-14T08:46:28.080109+00:00 web01 nginx-access - - - 127.0.0.1 - - [14/Dec/2026:08:46:28 +0000] "GET /directory/api HTTP/1.1" 200 770 "-" "Mozilla/5.0 (lab check)"
+<171>1 2026-12-14T08:46:28.088412+00:00 web01 nginx-error - - - 2026/12/14 08:46:28 [error] 2292#2292: *12 open() "/var/www/intranet/nothere" failed (2: No such file or directory), client: 127.0.0.1, server: intranet.lab.local, request: "GET /nothere HTTP/1.1", host: "127.0.0.1"
+<174>1 2026-12-14T08:46:28.088448+00:00 web01 nginx-access - - - 127.0.0.1 - - [14/Dec/2026:08:46:28 +0000] "GET /nothere HTTP/1.1" 404 162 "-" "Mozilla/5.0 (lab check)"
+<171>1 2026-12-14T08:39:52.112030+00:00 web01 nginx-error - - - 2026/12/14 08:39:47 [notice] 2120#2120: using inherited sockets from "5;6;"

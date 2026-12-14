@@ -1,0 +1,6 @@
+[
+  [
+    2,
+    "event does not fit UDM: metadata.event_timestamp: Value error, timestamp is outside the years 1 to 9999 once moved to UTC"
+  ]
+]

@@ -1,0 +1,9 @@
+#Computer: EC2AMAZ-VAFPAEE
+#Version: 1.5
+#Software: Microsoft Windows Firewall
+#Time Format: Local
+#Fields: date time action protocol src-ip dst-ip src-port dst-port size tcpflags tcpsyn tcpack tcpwin icmptype icmpcode info path pid
+#Sender: 10.0.2.10
+2026-12-14 00:40:21 INFO-EVENTS-LOST - - - - - - - - - - - - 68 -
+#Sender: 10.0.2.10
+2026-12-14 01:11:42 INFO-EVENTS-LOST - - - - - - - - - - - - 13 -

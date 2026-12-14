@@ -1,0 +1,592 @@
+[
+ {
+  "metadata": {
+   "event_type": "USER_LOGIN",
+   "event_timestamp": "2026-12-13T08:13:07.505000Z",
+   "log_type": "NIX_SYSTEM",
+   "vendor_name": "Wazuh",
+   "product_name": "Wazuh",
+   "product_event_type": "5710",
+   "description": "Dec 13 08:13:07 ip-10-0-2-30 sshd[1922]: Invalid user nosuchuser from 10.0.1.10 port 52912"
+  },
+  "principal": {
+   "ip": [
+    "10.0.1.10"
+   ],
+   "port": 52912
+  },
+  "target": {
+   "hostname": "ip-10-0-2-30",
+   "ip": [
+    "10.0.2.30"
+   ],
+   "user": {
+    "userid": "nosuchuser"
+   }
+  },
+  "observer": {
+   "hostname": "ip-10-0-2-50"
+  },
+  "security_result": [
+   {
+    "action": [
+     "BLOCK"
+    ],
+    "severity": "LOW",
+    "summary": "sshd: Attempt to login using a non-existent user",
+    "rule_id": "5710",
+    "category_details": [
+     "syslog",
+     "sshd",
+     "authentication_failed",
+     "invalid_login"
+    ]
+   }
+  ],
+  "extensions": {
+   "auth": {
+    "type": "AUTHTYPE_UNSPECIFIED"
+   }
+  },
+  "additional": {
+   "rule.mitre.id": "[\"T1110.001\",\"T1021.004\"]",
+   "rule.mitre.tactic": "[\"Credential Access\",\"Lateral Movement\"]",
+   "rule.mitre.technique": "[\"Password Guessing\",\"SSH\"]",
+   "rule.firedtimes": "1",
+   "rule.mail": "false",
+   "rule.gdpr": "[\"IV_35.7.d\",\"IV_32.2\"]",
+   "rule.gpg13": "[\"7.1\"]",
+   "rule.hipaa": "[\"164.312.b\"]",
+   "rule.nist_800_53": "[\"AU.14\",\"AC.7\",\"AU.6\"]",
+   "rule.pci_dss": "[\"10.2.4\",\"10.2.5\",\"10.6.1\"]",
+   "rule.tsc": "[\"CC6.1\",\"CC6.8\",\"CC7.2\",\"CC7.3\"]",
+   "agent.id": "008",
+   "id": "1797149587.6760737",
+   "predecoder.program_name": "sshd",
+   "predecoder.timestamp": "Dec 13 08:13:07",
+   "predecoder.hostname": "ip-10-0-2-30",
+   "decoder.parent": "sshd",
+   "decoder.name": "sshd",
+   "location": "/var/log/auth.log",
+   "syslog_host": "ip-10-0-2-50",
+   "syslog_time": "2026-12-13T08:13:07.529745+00:00",
+   "syslog_facility": "local5",
+   "syslog_severity": "info"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "GENERIC_EVENT",
+   "event_timestamp": "2026-12-13T08:13:07.500000Z",
+   "log_type": "NIX_SYSTEM",
+   "vendor_name": "Wazuh",
+   "product_name": "Wazuh",
+   "product_event_type": "5403",
+   "description": "Dec 13 08:13:06 ip-10-0-2-30 sudo:   ubuntu : PWD=/home/ubuntu ; USER=root ; COMMAND=/usr/bin/id"
+  },
+  "principal": {
+   "hostname": "ip-10-0-2-30",
+   "ip": [
+    "10.0.2.30"
+   ],
+   "user": {
+    "userid": "ubuntu"
+   }
+  },
+  "target": {
+   "user": {
+    "userid": "root"
+   }
+  },
+  "observer": {
+   "hostname": "ip-10-0-2-50"
+  },
+  "security_result": [
+   {
+    "severity": "LOW",
+    "summary": "First time user executed sudo.",
+    "rule_id": "5403",
+    "category_details": [
+     "syslog",
+     "sudo"
+    ]
+   }
+  ],
+  "additional": {
+   "rule.mitre.id": "[\"T1548.003\"]",
+   "rule.mitre.tactic": "[\"Privilege Escalation\",\"Defense Evasion\"]",
+   "rule.mitre.technique": "[\"Sudo and Sudo Caching\"]",
+   "rule.firedtimes": "1",
+   "rule.mail": "false",
+   "agent.id": "008",
+   "id": "1797149587.6759214",
+   "predecoder.program_name": "sudo",
+   "predecoder.timestamp": "Dec 13 08:13:06",
+   "predecoder.hostname": "ip-10-0-2-30",
+   "decoder.parent": "sudo",
+   "decoder.name": "sudo",
+   "decoder.ftscomment": "First time user executed the sudo command",
+   "data.pwd": "/home/ubuntu",
+   "data.command": "/usr/bin/id",
+   "location": "/var/log/auth.log",
+   "syslog_host": "ip-10-0-2-50",
+   "syslog_time": "2026-12-13T08:13:07.503130+00:00",
+   "syslog_facility": "local5",
+   "syslog_severity": "info"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "USER_LOGIN",
+   "event_timestamp": "2026-12-13T02:08:45.437000Z",
+   "log_type": "NIX_SYSTEM",
+   "vendor_name": "Wazuh",
+   "product_name": "Wazuh",
+   "product_event_type": "5501",
+   "description": "Dec 13 02:08:42 kali login[868]: pam_unix(login:session): session opened for user root(uid=0) by root(uid=0)"
+  },
+  "principal": {
+   "user": {
+    "userid": "root"
+   }
+  },
+  "target": {
+   "hostname": "kali",
+   "ip": [
+    "10.0.1.20"
+   ],
+   "user": {
+    "userid": "root(uid=0)"
+   }
+  },
+  "observer": {
+   "hostname": "ip-10-0-2-50"
+  },
+  "security_result": [
+   {
+    "action": [
+     "ALLOW"
+    ],
+    "severity": "INFORMATIONAL",
+    "summary": "PAM: Login session opened.",
+    "rule_id": "5501",
+    "category_details": [
+     "pam",
+     "syslog",
+     "authentication_success"
+    ]
+   }
+  ],
+  "extensions": {
+   "auth": {
+    "type": "AUTHTYPE_UNSPECIFIED"
+   }
+  },
+  "additional": {
+   "rule.mitre.id": "[\"T1078\"]",
+   "rule.mitre.tactic": "[\"Defense Evasion\",\"Persistence\",\"Privilege Escalation\",\"Initial Access\"]",
+   "rule.mitre.technique": "[\"Valid Accounts\"]",
+   "rule.firedtimes": "1",
+   "rule.mail": "false",
+   "rule.pci_dss": "[\"10.2.5\"]",
+   "rule.gpg13": "[\"7.8\",\"7.9\"]",
+   "rule.gdpr": "[\"IV_32.2\"]",
+   "rule.hipaa": "[\"164.312.b\"]",
+   "rule.nist_800_53": "[\"AU.14\",\"AC.7\"]",
+   "rule.tsc": "[\"CC6.8\",\"CC7.2\",\"CC7.3\"]",
+   "agent.id": "006",
+   "id": "1797127725.3415813",
+   "predecoder.program_name": "login",
+   "predecoder.timestamp": "Dec 13 02:08:42",
+   "predecoder.hostname": "kali",
+   "decoder.parent": "pam",
+   "decoder.name": "pam",
+   "data.uid": "0",
+   "location": "journald",
+   "syslog_host": "ip-10-0-2-50",
+   "syslog_time": "2026-12-13T08:12:48.923845+00:00",
+   "syslog_facility": "local5",
+   "syslog_severity": "info"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "GENERIC_EVENT",
+   "event_timestamp": "2026-12-13T02:06:42.568000Z",
+   "log_type": "NIX_SYSTEM",
+   "vendor_name": "Wazuh",
+   "product_name": "Wazuh",
+   "product_event_type": "510",
+   "description": "Trojaned version of file '/bin/diff' detected. Signature used: 'bash|^/bin/sh|file\\.h|proc\\.h|/dev/[^n]|^/bin/.*sh' (Generic)."
+  },
+  "principal": {
+   "hostname": "ip-10-0-2-50"
+  },
+  "observer": {
+   "hostname": "ip-10-0-2-50"
+  },
+  "security_result": [
+   {
+    "severity": "MEDIUM",
+    "summary": "Host-based anomaly detection event (rootcheck).",
+    "rule_id": "510",
+    "category_details": [
+     "ossec",
+     "rootcheck"
+    ]
+   }
+  ],
+  "additional": {
+   "rule.firedtimes": "1",
+   "rule.mail": "false",
+   "rule.pci_dss": "[\"10.6.1\"]",
+   "rule.gdpr": "[\"IV_35.7.d\"]",
+   "agent.id": "000",
+   "id": "1797127602.96113",
+   "decoder.name": "rootcheck",
+   "data.title": "Trojaned version of file detected.",
+   "data.file": "/bin/diff",
+   "location": "rootcheck",
+   "syslog_host": "ip-10-0-2-50",
+   "syslog_time": "2026-12-13T08:12:48.914510+00:00",
+   "syslog_facility": "local5",
+   "syslog_severity": "info"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "GENERIC_EVENT",
+   "event_timestamp": "2026-12-13T08:12:49.435000Z",
+   "log_type": "NIX_SYSTEM",
+   "vendor_name": "Wazuh",
+   "product_name": "Wazuh",
+   "product_event_type": "80705",
+   "description": "type=DAEMON_CONFIG msg=audit(1797149568.950:4627): op=reconfigure state=changed auid=0 pid=1870 subj=snap.amazon-ssm-agent.amazon-ssm-agent res=success\u001dAUID=\"root\""
+  },
+  "principal": {
+   "hostname": "ip-10-0-2-30",
+   "ip": [
+    "10.0.2.30"
+   ]
+  },
+  "observer": {
+   "hostname": "ip-10-0-2-50"
+  },
+  "security_result": [
+   {
+    "severity": "INFORMATIONAL",
+    "summary": "Auditd: Configuration changed.",
+    "rule_id": "80705",
+    "category_details": [
+     "audit",
+     "audit_configuration"
+    ]
+   }
+  ],
+  "additional": {
+   "rule.firedtimes": "1",
+   "rule.mail": "false",
+   "rule.gdpr": "[\"IV_30.1.g\"]",
+   "rule.gpg13": "[\"10.1\"]",
+   "agent.id": "008",
+   "id": "1797149569.6756963",
+   "decoder.name": "auditd",
+   "data.audit.type": "DAEMON_CONFIG",
+   "data.audit.id": "4627",
+   "data.audit.pid": "1870",
+   "data.audit.auid": "0",
+   "data.audit.res": "success",
+   "location": "/var/log/audit/audit.log",
+   "syslog_host": "ip-10-0-2-50",
+   "syslog_time": "2026-12-13T08:12:49.527605+00:00",
+   "syslog_facility": "local5",
+   "syslog_severity": "info"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "GENERIC_EVENT",
+   "event_timestamp": "2026-12-13T02:07:35.132000Z",
+   "log_type": "NIX_SYSTEM",
+   "vendor_name": "Wazuh",
+   "product_name": "Wazuh",
+   "product_event_type": "19004",
+   "description": "<174>1 2026-12-13T08:12:48.923179+00:00 ip-10-0-2-50 wazuh-alerts - - - {\"timestamp\":\"2026-12-13T02:07:35.132+0000\",\"rule\":{\"level\":7,\"description\":\"SCA summary: CIS Microsoft Windows Server 2022 Benchmark v2.0.0: Score less than 50% (35)\",\"id\":\"19004\",\"firedtimes\":1,\"mail\":false,\"groups\":[\"sca\"],\"gdpr\":[\"IV_35.7.d\"],\"pci_dss\":[\"2.2\"],\"nist_800_53\":[\"CM.1\"],\"tsc\":[\"CC7.1\",\"CC7.2\"]},\"agent\":{\"id\":\"003\",\"name\":\"EC2AMAZ-VAFPAEE\",\"ip\":\"10.0.2.10\"},\"manager\":{\"name\":\"ip-10-0-2-50\"},\"id\":\"1797127655.3169316\",\"decoder\":{\"name\":\"sca\"},\"data\":{\"sca\":{\"type\":\"summary\",\"scan_id\":\"361599358\",\"policy\":\"CIS Microsoft Windows Server 2022 Benchmark v2.0.0\",\"description\":\"This document provides prescriptive guidance for establishing a secure configuration posture for Microsoft Windows Server 2022.\",\"policy_id\":\"cis_win2022\",\"passed\":\"127\",\"failed\":\"232\",\"invalid\":\"0\",\"total_checks\":\"359\",\"score\":\"35\",\"file\":\"cis_win2022.yml\"}},\"location\":\"sca\"}"
+  },
+  "principal": {
+   "hostname": "EC2AMAZ-VAFPAEE",
+   "ip": [
+    "10.0.2.10"
+   ]
+  },
+  "observer": {
+   "hostname": "ip-10-0-2-50"
+  },
+  "security_result": [
+   {
+    "severity": "MEDIUM",
+    "summary": "SCA summary: CIS Microsoft Windows Server 2022 Benchmark v2.0.0: Score less than 50% (35)",
+    "rule_id": "19004",
+    "category_details": [
+     "sca"
+    ]
+   }
+  ],
+  "additional": {
+   "rule.firedtimes": "1",
+   "rule.mail": "false",
+   "rule.gdpr": "[\"IV_35.7.d\"]",
+   "rule.pci_dss": "[\"2.2\"]",
+   "rule.nist_800_53": "[\"CM.1\"]",
+   "rule.tsc": "[\"CC7.1\",\"CC7.2\"]",
+   "agent.id": "003",
+   "id": "1797127655.3169316",
+   "decoder.name": "sca",
+   "data.sca.type": "summary",
+   "data.sca.scan_id": "361599358",
+   "data.sca.policy": "CIS Microsoft Windows Server 2022 Benchmark v2.0.0",
+   "data.sca.description": "This document provides prescriptive guidance for establishing a secure configuration posture for Microsoft Windows Server 2022.",
+   "data.sca.policy_id": "cis_win2022",
+   "data.sca.passed": "127",
+   "data.sca.failed": "232",
+   "data.sca.invalid": "0",
+   "data.sca.total_checks": "359",
+   "data.sca.score": "35",
+   "data.sca.file": "cis_win2022.yml",
+   "location": "sca",
+   "syslog_host": "ip-10-0-2-50",
+   "syslog_time": "2026-12-13T08:12:48.923179+00:00",
+   "syslog_facility": "local5",
+   "syslog_severity": "info"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "GENERIC_EVENT",
+   "event_timestamp": "2026-12-13T02:13:14.243000Z",
+   "log_type": "NIX_SYSTEM",
+   "vendor_name": "Wazuh",
+   "product_name": "Wazuh",
+   "product_event_type": "2902",
+   "description": "2026-12-13 02:13:12 status installed logrotate:amd64 3.22.0-1"
+  },
+  "principal": {
+   "hostname": "kali",
+   "ip": [
+    "10.0.1.20"
+   ]
+  },
+  "observer": {
+   "hostname": "ip-10-0-2-50"
+  },
+  "security_result": [
+   {
+    "severity": "MEDIUM",
+    "summary": "New dpkg (Debian Package) installed.",
+    "rule_id": "2902",
+    "category_details": [
+     "syslog",
+     "dpkg",
+     "config_changed"
+    ]
+   }
+  ],
+  "additional": {
+   "rule.firedtimes": "1",
+   "rule.mail": "false",
+   "rule.pci_dss": "[\"10.6.1\",\"10.2.7\"]",
+   "rule.gpg13": "[\"4.10\"]",
+   "rule.gdpr": "[\"IV_35.7.d\"]",
+   "rule.hipaa": "[\"164.312.b\"]",
+   "rule.nist_800_53": "[\"AU.6\",\"AU.14\"]",
+   "rule.tsc": "[\"CC7.2\",\"CC7.3\",\"CC6.8\",\"CC8.1\"]",
+   "agent.id": "006",
+   "id": "1797127994.3764688",
+   "decoder.name": "dpkg-decoder",
+   "data.dpkg_status": "status installed",
+   "data.package": "logrotate",
+   "data.arch": "amd64",
+   "data.version": "3.22.0-1",
+   "location": "/var/log/dpkg.log",
+   "syslog_host": "ip-10-0-2-50",
+   "syslog_time": "2026-12-13T08:12:48.924770+00:00",
+   "syslog_facility": "local5",
+   "syslog_severity": "info"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "GENERIC_EVENT",
+   "event_timestamp": "2026-12-13T02:06:37.658000Z",
+   "log_type": "NIX_SYSTEM",
+   "vendor_name": "Wazuh",
+   "product_name": "Wazuh",
+   "product_event_type": "503",
+   "description": "ossec: Agent started: 'EC2AMAZ-MHT49LP->any'."
+  },
+  "principal": {
+   "hostname": "EC2AMAZ-MHT49LP",
+   "ip": [
+    "10.0.2.20"
+   ]
+  },
+  "observer": {
+   "hostname": "ip-10-0-2-50"
+  },
+  "security_result": [
+   {
+    "severity": "INFORMATIONAL",
+    "summary": "Wazuh agent started.",
+    "rule_id": "503",
+    "category_details": [
+     "ossec"
+    ]
+   }
+  ],
+  "additional": {
+   "rule.firedtimes": "1",
+   "rule.mail": "false",
+   "rule.pci_dss": "[\"10.6.1\",\"10.2.6\"]",
+   "rule.gpg13": "[\"10.1\"]",
+   "rule.gdpr": "[\"IV_35.7.d\"]",
+   "rule.hipaa": "[\"164.312.b\"]",
+   "rule.nist_800_53": "[\"AU.6\",\"AU.14\",\"AU.5\"]",
+   "rule.tsc": "[\"CC7.2\",\"CC7.3\",\"CC6.8\"]",
+   "agent.id": "005",
+   "id": "1797127597.0",
+   "decoder.parent": "ossec",
+   "decoder.name": "ossec",
+   "data.extra_data": "EC2AMAZ-MHT49LP->any",
+   "location": "wazuh-agent",
+   "syslog_host": "ip-10-0-2-50",
+   "syslog_time": "2026-12-13T08:12:48.913690+00:00",
+   "syslog_facility": "local5",
+   "syslog_severity": "info"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "GENERIC_EVENT",
+   "event_timestamp": "2026-12-13T02:06:42.843000Z",
+   "log_type": "NIX_SYSTEM",
+   "vendor_name": "Wazuh",
+   "product_name": "Wazuh",
+   "product_event_type": "92217",
+   "description": "<174>1 2026-12-13T08:12:48.914764+00:00 ip-10-0-2-50 wazuh-alerts - - - {\"timestamp\":\"2026-12-13T02:06:42.843+0000\",\"rule\":{\"level\":6,\"description\":\"Executable dropped in Windows root folder\",\"id\":\"92217\",\"mitre\":{\"id\":[\"T1570\"],\"tactic\":[\"Lateral Movement\"],\"technique\":[\"Lateral Tool Transfer\"]},\"firedtimes\":1,\"mail\":false,\"groups\":[\"sysmon\",\"sysmon_eid11_detections\",\"windows\"]},\"agent\":{\"id\":\"005\",\"name\":\"EC2AMAZ-MHT49LP\",\"ip\":\"10.0.2.20\"},\"manager\":{\"name\":\"ip-10-0-2-50\"},\"id\":\"1797127602.157176\",\"decoder\":{\"name\":\"windows_eventchannel\"},\"data\":{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385f-c22a-43e0-bf4c-06f5698ffbd9}\",\"eventID\":\"11\",\"version\":\"2\",\"level\":\"4\",\"task\":\"11\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2026-12-13T02:06:32.3032120Z\",\"eventRecordID\":\"1427\",\"processID\":\"2632\",\"threadID\":\"4088\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"EC2AMAZ-MHT49LP\",\"severityValue\":\"INFORMATION\",\"message\":\"\\\"File created:\\r\\nRuleName: DLL\\r\\nUtcTime: 2026-12-13 02:06:32.301\\r\\nProcessGuid: {181e0e61-fd9e-6b1d-4300-00000000a602}\\r\\nProcessId: 2716\\r\\nImage: C:\\\\ProgramData\\\\Microsoft\\\\Windows Defender\\\\Platform\\\\4.18.26100.4-0\\\\MsMpEng.exe\\r\\nTargetFilename: C:\\\\Windows\\\\Temp\\\\4A915498-9B39-44A0-B267-55CD3DF1DC5A\\\\AppxProvider.dll\\r\\nCreationUtcTime: 2026-12-13 02:06:32.301\\r\\nUser: NT AUTHORITY\\\\SYSTEM\\\"\"},\"eventdata\":{\"ruleName\":\"DLL\",\"utcTime\":\"2026-12-13 02:06:32.301\",\"processGuid\":\"{181e0e61-fd9e-6b1d-4300-00000000a602}\",\"processId\":\"2716\",\"image\":\"C:\\\\\\\\ProgramData\\\\\\\\Microsoft\\\\\\\\Windows Defender\\\\\\\\Platform\\\\\\\\4.18.26100.4-0\\\\\\\\MsMpEng.exe\",\"targetFilename\":\"C:\\\\\\\\Windows\\\\\\\\Temp\\\\\\\\4A915498-9B39-44A0-B267-55CD3DF1DC5A\\\\\\\\AppxProvider.dll\",\"creationUtcTime\":\"2026-12-13 02:06:32.301\",\"user\":\"NT AUTHORITY\\\\\\\\SYSTEM\"}}},\"location\":\"EventChannel\"}"
+  },
+  "principal": {
+   "hostname": "EC2AMAZ-MHT49LP",
+   "ip": [
+    "10.0.2.20"
+   ]
+  },
+  "observer": {
+   "hostname": "ip-10-0-2-50"
+  },
+  "security_result": [
+   {
+    "severity": "LOW",
+    "summary": "Executable dropped in Windows root folder",
+    "rule_id": "92217",
+    "category_details": [
+     "sysmon",
+     "sysmon_eid11_detections",
+     "windows"
+    ]
+   }
+  ],
+  "additional": {
+   "rule.mitre.id": "[\"T1570\"]",
+   "rule.mitre.tactic": "[\"Lateral Movement\"]",
+   "rule.mitre.technique": "[\"Lateral Tool Transfer\"]",
+   "rule.firedtimes": "1",
+   "rule.mail": "false",
+   "agent.id": "005",
+   "id": "1797127602.157176",
+   "decoder.name": "windows_eventchannel",
+   "data.win.system.providerName": "Microsoft-Windows-Sysmon",
+   "data.win.system.providerGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+   "data.win.system.eventID": "11",
+   "data.win.system.version": "2",
+   "data.win.system.level": "4",
+   "data.win.system.task": "11",
+   "data.win.system.opcode": "0",
+   "data.win.system.keywords": "0x8000000000000000",
+   "data.win.system.systemTime": "2026-12-13T02:06:32.3032120Z",
+   "data.win.system.eventRecordID": "1427",
+   "data.win.system.processID": "2632",
+   "data.win.system.threadID": "4088",
+   "data.win.system.channel": "Microsoft-Windows-Sysmon/Operational",
+   "data.win.system.computer": "EC2AMAZ-MHT49LP",
+   "data.win.system.severityValue": "INFORMATION",
+   "data.win.system.message": "\"File created:\r\nRuleName: DLL\r\nUtcTime: 2026-12-13 02:06:32.301\r\nProcessGuid: {181e0e61-fd9e-6b1d-4300-00000000a602}\r\nProcessId: 2716\r\nImage: C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.26100.4-0\\MsMpEng.exe\r\nTargetFilename: C:\\Windows\\Temp\\4A915498-9B39-44A0-B267-55CD3DF1DC5A\\AppxProvider.dll\r\nCreationUtcTime: 2026-12-13 02:06:32.301\r\nUser: NT AUTHORITY\\SYSTEM\"",
+   "data.win.eventdata.ruleName": "DLL",
+   "data.win.eventdata.utcTime": "2026-12-13 02:06:32.301",
+   "data.win.eventdata.processGuid": "{181e0e61-fd9e-6b1d-4300-00000000a602}",
+   "data.win.eventdata.processId": "2716",
+   "data.win.eventdata.image": "C:\\\\ProgramData\\\\Microsoft\\\\Windows Defender\\\\Platform\\\\4.18.26100.4-0\\\\MsMpEng.exe",
+   "data.win.eventdata.targetFilename": "C:\\\\Windows\\\\Temp\\\\4A915498-9B39-44A0-B267-55CD3DF1DC5A\\\\AppxProvider.dll",
+   "data.win.eventdata.creationUtcTime": "2026-12-13 02:06:32.301",
+   "data.win.eventdata.user": "NT AUTHORITY\\\\SYSTEM",
+   "location": "EventChannel",
+   "syslog_host": "ip-10-0-2-50",
+   "syslog_time": "2026-12-13T08:12:48.914764+00:00",
+   "syslog_facility": "local5",
+   "syslog_severity": "info"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "GENERIC_EVENT",
+   "event_timestamp": "2026-12-13T08:30:00.000200Z",
+   "log_type": "NIX_SYSTEM",
+   "vendor_name": "Linux",
+   "product_name": "wazuh-alerts",
+   "product_event_type": "generic",
+   "description": "<174>1 2026-12-13T08:30:00.000200+00:00 ip-10-0-2-50 wazuh-alerts - - -  imfile: alerts.json was rotated"
+  },
+  "principal": {
+   "hostname": "ip-10-0-2-50",
+   "application": "wazuh-alerts"
+  },
+  "additional": {
+   "syslog_facility": "local5",
+   "syslog_severity": "info"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "GENERIC_EVENT",
+   "event_timestamp": "2026-12-13T08:31:00Z",
+   "log_type": "NIX_SYSTEM",
+   "vendor_name": "Wazuh",
+   "product_name": "Wazuh",
+   "product_event_type": "100900",
+   "description": "<173>1 2026-12-13T08:31:00.000300+00:00 ip-10-0-2-30 wazuh-alerts - - - {\"timestamp\":\"2026-12-13T08:31:00.000+0000\",\"rule\":{\"level\":15,\"description\":\"Ransomware activity detected\",\"id\":\"100900\",\"groups\":[\"ransomware\"]},\"agent\":{\"id\":\"005\",\"name\":\"EC2AMAZ-MHT49LP\"},\"manager\":{\"name\":\"ip-10-0-2-50\"},\"id\":\"1797127660.9\"}"
+  },
+  "principal": {
+   "hostname": "EC2AMAZ-MHT49LP"
+  },
+  "observer": {
+   "hostname": "ip-10-0-2-50"
+  },
+  "security_result": [
+   {
+    "severity": "CRITICAL",
+    "summary": "Ransomware activity detected",
+    "rule_id": "100900",
+    "category_details": [
+     "ransomware"
+    ]
+   }
+  ],
+  "additional": {
+   "agent.id": "005",
+   "id": "1797127660.9",
+   "syslog_host": "ip-10-0-2-30",
+   "syslog_time": "2026-12-13T08:31:00.000300+00:00",
+   "syslog_facility": "local5",
+   "syslog_severity": "notice"
+  }
+ }
+]

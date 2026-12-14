@@ -1,0 +1,2 @@
+Dec  9 22:55:00 web1 sshd-session[4600]: Accepted publickey for don from 198.51.100.7 port 40060 ssh2: ED25519 SHA256:CCCCexampleKeyFingerprint000000000000000000
+Dec  9 22:55:01 web1 sshd-session[4600]: pam_unix(sshd:session): session opened for user don(uid=1000) by don(uid=0)

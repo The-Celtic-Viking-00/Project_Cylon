@@ -1,0 +1,185 @@
+[
+  {
+    "metadata": {
+      "event_type": "NETWORK_DNS",
+      "event_timestamp": "2021-02-04T17:51:55Z",
+      "log_type": "AWS_ROUTE_53",
+      "vendor_name": "AMAZON",
+      "product_name": "AWS Route 53 Resolver"
+    },
+    "principal": {
+      "ip": ["4.5.64.102"],
+      "port": 56067,
+      "resource": {"name": "i-0d15cd0d3example", "resource_type": "VIRTUAL_MACHINE"}
+    },
+    "network": {
+      "ip_protocol": "UDP",
+      "application_protocol": "DNS",
+      "dns": {
+        "questions": [{"name": "15.3.4.32.in-addr.arpa.", "type": 12}],
+        "answers": [{"data": "203.0.113.9", "type": 12}],
+        "response_code": 0
+      }
+    },
+    "security_result": [{"action": ["BLOCK"], "rule_id": "rslvr-frg-01234567890abcdef"}],
+    "additional": {
+      "vpc_id": "vpc-7example",
+      "firewall_rule_action": "BLOCK",
+      "firewall_domain_list_id": "rslvr-fdl-01234567890abcdef",
+      "query_class": "IN",
+      "version": "1.100000",
+      "account_id": "111122223333",
+      "region": "us-east-1"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_DNS",
+      "event_timestamp": "2026-12-13T08:15:02Z",
+      "log_type": "AWS_ROUTE_53",
+      "vendor_name": "AMAZON",
+      "product_name": "AWS Route 53 Resolver"
+    },
+    "principal": {
+      "ip": ["10.0.2.30"],
+      "port": 41532,
+      "resource": {"name": "i-REDACTED", "resource_type": "VIRTUAL_MACHINE"}
+    },
+    "network": {
+      "ip_protocol": "UDP",
+      "application_protocol": "DNS",
+      "dns": {
+        "questions": [{"name": "www.example.com.", "type": 1}],
+        "answers": [{"data": "example.com.", "type": 5}, {"data": "192.0.2.44", "type": 1}],
+        "response_code": 0
+      }
+    },
+    "additional": {
+      "version": "1.100000",
+      "account_id": "111122223333",
+      "region": "us-east-2",
+      "vpc_id": "vpc-REDACTED",
+      "query_class": "IN"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_DNS",
+      "event_timestamp": "2026-12-13T08:15:07Z",
+      "log_type": "AWS_ROUTE_53",
+      "vendor_name": "AMAZON",
+      "product_name": "AWS Route 53 Resolver"
+    },
+    "principal": {
+      "ip": ["10.0.2.30"],
+      "port": 53311,
+      "resource": {"name": "i-REDACTED", "resource_type": "VIRTUAL_MACHINE"}
+    },
+    "network": {
+      "ip_protocol": "TCP",
+      "application_protocol": "DNS",
+      "dns": {
+        "questions": [{"name": "aGVsbG8.tunnel.example.net.", "type": 16}],
+        "response_code": 3
+      }
+    },
+    "additional": {
+      "version": "1.100000",
+      "account_id": "111122223333",
+      "region": "us-east-2",
+      "vpc_id": "vpc-REDACTED",
+      "query_class": "IN"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_DNS",
+      "event_timestamp": "2026-12-13T08:16:00Z",
+      "log_type": "AWS_ROUTE_53",
+      "vendor_name": "AMAZON",
+      "product_name": "AWS Route 53 Resolver"
+    },
+    "principal": {
+      "ip": ["10.0.1.10"],
+      "port": 60001,
+      "resource": {"name": "i-REDACTED", "resource_type": "VIRTUAL_MACHINE"}
+    },
+    "network": {
+      "ip_protocol": "UDP",
+      "application_protocol": "DNS",
+      "dns": {
+        "questions": [{"name": "updates.example.org.", "type": 28}],
+        "answers": [{"data": "2001:db8::7", "type": 28}],
+        "response_code": 0
+      }
+    },
+    "security_result": [{"action": ["ALLOW"], "rule_id": "rslvr-frg-0aaaabbbbccccdddd"}],
+    "additional": {
+      "version": "1.100000",
+      "account_id": "111122223333",
+      "region": "us-east-2",
+      "vpc_id": "vpc-REDACTED",
+      "query_class": "IN",
+      "firewall_rule_action": "ALERT",
+      "firewall_domain_list_id": "rslvr-fdl-0aaaabbbbccccdddd"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_DNS",
+      "event_timestamp": "2026-12-13T08:17:00Z",
+      "log_type": "AWS_ROUTE_53",
+      "vendor_name": "AMAZON",
+      "product_name": "AWS Route 53 Resolver"
+    },
+    "principal": {
+      "ip": ["10.0.2.30"],
+      "port": 53
+    },
+    "network": {
+      "application_protocol": "DNS",
+      "dns": {
+        "questions": [{"name": "odd.example.", "type": 65534}],
+        "answers": [{"data": "\\# 0"}]
+      }
+    },
+    "additional": {
+      "version": "1.100000",
+      "account_id": "111122223333",
+      "region": "us-east-2",
+      "vpc_id": "vpc-REDACTED",
+      "query_class": "CH",
+      "rcode": "BADVERS",
+      "transport": "SCTP",
+      "srcids.resolver_endpoint": "rslvr-in-0123456789abcdef0",
+      "srcids.resolver_network_interface": "rni-0123456789abcdef0",
+      "additional_properties.is_delayed": "true",
+      "answers.0.Type": "NULL",
+      "answers.0.Class": "CH"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-13T08:18:00Z",
+      "log_type": "AWS_ROUTE_53",
+      "vendor_name": "AMAZON",
+      "product_name": "AWS Route 53 Resolver"
+    },
+    "principal": {
+      "ip": ["10.0.2.30"],
+      "port": 40000
+    },
+    "network": {
+      "ip_protocol": "UDP",
+      "application_protocol": "DNS",
+      "dns": {
+        "response_code": 2
+      }
+    },
+    "additional": {
+      "version": "1.100000",
+      "query_type": "A"
+    }
+  }
+]

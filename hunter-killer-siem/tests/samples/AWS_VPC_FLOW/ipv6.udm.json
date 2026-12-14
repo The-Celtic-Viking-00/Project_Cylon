@@ -1,0 +1,80 @@
+[
+  {
+    "metadata": {
+      "event_type": "NETWORK_CONNECTION",
+      "event_timestamp": "2026-12-10T05:20:00Z",
+      "log_type": "AWS_VPC_FLOW",
+      "vendor_name": "AMAZON",
+      "product_name": "AWS VPC Flow"
+    },
+    "principal": {
+      "ip": [
+        "2001:db8:1::15"
+      ],
+      "port": 50022
+    },
+    "target": {
+      "ip": [
+        "2001:db8:2::20"
+      ],
+      "port": 22
+    },
+    "network": {
+      "ip_protocol": "TCP",
+      "sent_bytes": 672,
+      "sent_packets": 8
+    },
+    "security_result": [
+      {
+        "action": [
+          "BLOCK"
+        ]
+      }
+    ],
+    "additional": {
+      "version": "2",
+      "account-id": "111122223333",
+      "interface-id": "eni-REDACTED",
+      "end": "1796880060",
+      "log-status": "OK"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_CONNECTION",
+      "event_timestamp": "2026-12-10T05:21:00Z",
+      "log_type": "AWS_VPC_FLOW",
+      "vendor_name": "AMAZON",
+      "product_name": "AWS VPC Flow"
+    },
+    "principal": {
+      "ip": [
+        "2001:db8:2::20"
+      ]
+    },
+    "target": {
+      "ip": [
+        "2001:db8:1::15"
+      ]
+    },
+    "network": {
+      "ip_protocol": "ICMP6",
+      "sent_bytes": 208,
+      "sent_packets": 2
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "additional": {
+      "version": "2",
+      "account-id": "111122223333",
+      "interface-id": "eni-REDACTED",
+      "end": "1796880120",
+      "log-status": "OK"
+    }
+  }
+]

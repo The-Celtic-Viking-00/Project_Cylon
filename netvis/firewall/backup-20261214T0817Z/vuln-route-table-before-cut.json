@@ -1,0 +1,55 @@
+{
+    "RouteTables": [
+        {
+            "Associations": [
+                {
+                    "Main": false,
+                    "RouteTableAssociationId": "rtbassoc-REDACTED",
+                    "RouteTableId": "rtb-REDACTED",
+                    "SubnetId": "subnet-REDACTED",
+                    "AssociationState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "PropagatingVgws": [],
+            "RouteTableId": "rtb-REDACTED",
+            "Routes": [
+                {
+                    "DestinationCidrBlock": "10.0.0.0/16",
+                    "GatewayId": "local",
+                    "Origin": "CreateRouteTable",
+                    "State": "active"
+                },
+                {
+                    "DestinationCidrBlock": "0.0.0.0/0",
+                    "NatGatewayId": "nat-REDACTED",
+                    "Origin": "CreateRoute",
+                    "State": "active"
+                },
+                {
+                    "DestinationPrefixListId": "pl-7ba54012",
+                    "GatewayId": "vpce-REDACTED",
+                    "Origin": "CreateRoute",
+                    "State": "active"
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Name",
+                    "Value": "Corp-Vuln-RT"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "cylon-lab"
+                },
+                {
+                    "Key": "Zone",
+                    "Value": "Vulnerable"
+                }
+            ],
+            "VpcId": "vpc-REDACTED",
+            "OwnerId": "ACCOUNT_ID"
+        }
+    ]
+}

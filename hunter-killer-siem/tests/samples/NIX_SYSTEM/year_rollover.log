@@ -1,0 +1,3 @@
+Dec 11 04:00:00 web1 CRON[10]: (root) CMD (exactly one day ahead)
+Dec 11 05:00:00 web1 CRON[11]: (root) CMD (25 hours ahead)
+Dec 31 23:59:59 web1 CRON[12]: (root) CMD (new year's eve)

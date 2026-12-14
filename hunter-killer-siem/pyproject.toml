@@ -1,0 +1,52 @@
+# pyproject.toml is the one config file for a modern Python project.
+# It names the package, lists the libraries it needs, and configures the tools (pytest, ruff, mypy).
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hunter-killer"
+version = "0.1.0"
+description = "Lightweight home-lab SIEM modeled on Google SecOps (UDM + UDM Search)"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.6",          # data models that validate themselves (our UDM events)
+    "pydantic-settings>=2.2", # settings loaded from environment variables
+    "duckdb>=2.0,<3",         # Phase 2: storage. 2.x only: the code and docs rely on 2.x behavior
+    "lark>=1.1,<2",           # Phase 4: parse UDM Search text (moved here in Block 4.2)
+    "fastapi>=0.115,<1",      # Phase 6: the web API (Block 6.0)
+    "uvicorn>=0.30,<1",       # Phase 6: the web server that runs it
+    "jinja2>=3.1,<4",         # Phase 6: HTML pages, with autoescape
+    "defusedxml>=0.7.1,<1",   # Phase 7: Windows event XML, read with DTDs and entities refused
+    "maxminddb>=3.3,<4",      # Phase 8: read GeoIP and ASN .mmdb files (local, no network calls)
+]
+
+[project.optional-dependencies]
+# Tools for building and testing. Install with: pip install -e ".[dev]"
+# httpx: FastAPI's TestClient sends its requests with it (Phase 6).
+# mmdb-writer: writes the tiny GeoIP test databases the Phase 8 tests use (never a real database).
+dev = ["pytest>=8", "ruff>=0.4", "mypy>=1.10", "httpx>=0.27", "types-defusedxml", "mmdb-writer>=0.2.7,<1"]
+
+# `pip install -e .` adds a `hunter-killer` command that runs cli.main (Phase 3, Block 10a).
+[project.scripts]
+hunter-killer = "hunter_killer.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hunter_killer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]  # S = security checks (bandit rules)
+ignore = ["S101"]                          # allow assert in tests
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]

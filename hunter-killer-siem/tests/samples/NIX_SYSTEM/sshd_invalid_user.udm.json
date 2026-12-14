@@ -1,0 +1,90 @@
+[
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-09T22:15:10Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sshd",
+      "product_event_type": "sshd_invalid_user",
+      "description": "Dec  9 22:15:10 web1 sshd[4110]: Invalid user admin from 203.0.113.5 port 52200"
+    },
+    "principal": {
+      "ip": [
+        "203.0.113.5"
+      ],
+      "port": 52200
+    },
+    "target": {
+      "hostname": "web1",
+      "application": "sshd",
+      "process": {
+        "pid": "4110"
+      },
+      "user": {
+        "userid": "admin"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "BLOCK"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "MECHANISM_UNSPECIFIED"
+        ]
+      }
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-09T22:15:12Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sshd",
+      "product_event_type": "sshd_failed_password",
+      "description": "Dec  9 22:15:12 web1 sshd[4110]: Failed password for invalid user admin from 203.0.113.5 port 52200 ssh2"
+    },
+    "principal": {
+      "ip": [
+        "203.0.113.5"
+      ],
+      "port": 52200
+    },
+    "target": {
+      "hostname": "web1",
+      "application": "sshd",
+      "process": {
+        "pid": "4110"
+      },
+      "user": {
+        "userid": "admin"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "BLOCK"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "USERNAME_PASSWORD"
+        ]
+      }
+    },
+    "additional": {
+      "auth_method": "password",
+      "invalid_user": "true"
+    }
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "awsRegion": "us-east-1",
+      "userAgent": "AWS Internal",
+      "requestParameters": {
+        "includeShadowTrails": false
+      },
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "111122223333",
+      "eventCategory": "Management",
+      "eventID": "aaaaaaaa-bbbb-cccc-dddd-000000000019",
+      "eventTime": "2026-12-10T03:46:00Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "DescribeTrails",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEID00000001",
+        "arn": "arn:aws:iam::111122223333:user/alice-admin",
+        "accountId": "111122223333",
+        "accessKeyId": "AKIAEXAMPLEKEY000001",
+        "userName": "alice-admin"
+      },
+      "sourceIPAddress": "AWS Internal"
+    }
+  ]
+}

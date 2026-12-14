@@ -1,0 +1,23 @@
+	<RuleGroup name="" groupRelation="or">
+		<ProcessAccess onmatch="include">
+			<!--Cylon 2026-12-13: any process opening LSASS (credential dumping, T1003.001) gives Sysmon event 10.-->
+			<TargetImage name="technique_id=T1003.001,technique_name=LSASS Memory" condition="end with">\lsass.exe</TargetImage>
+		</ProcessAccess>
+	</RuleGroup>
+	<RuleGroup name="" groupRelation="or">
+		<ProcessAccess onmatch="exclude">
+			<!--Cylon 2026-12-13: the usual benign readers of LSASS on these hosts. Exclude wins over include in Sysmon.-->
+			<Rule groupRelation="and">
+				<SourceImage condition="begin with">C:\ProgramData\Microsoft\Windows Defender\Platform\</SourceImage>
+				<SourceImage condition="end with">\MsMpEng.exe</SourceImage>
+			</Rule>
+			<SourceImage condition="is">C:\Windows\system32\wininit.exe</SourceImage>
+			<SourceImage condition="is">C:\Windows\system32\csrss.exe</SourceImage>
+			<SourceImage condition="is">C:\Program Files\Velociraptor\Velociraptor.exe</SourceImage>
+			<SourceImage condition="begin with">C:\Program Files\Amazon\SSM\</SourceImage>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<GrantedAccess condition="is any">0x1000;0x1400</GrantedAccess>
+			</Rule>
+		</ProcessAccess>
+	</RuleGroup>

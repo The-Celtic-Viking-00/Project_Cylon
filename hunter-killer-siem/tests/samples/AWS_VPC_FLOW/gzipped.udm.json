@@ -1,0 +1,42 @@
+[
+  {
+    "metadata": {
+      "event_type": "NETWORK_CONNECTION",
+      "event_timestamp": "2026-12-10T05:30:00Z",
+      "log_type": "AWS_VPC_FLOW",
+      "vendor_name": "AMAZON",
+      "product_name": "AWS VPC Flow"
+    },
+    "principal": {
+      "ip": [
+        "10.0.1.16"
+      ],
+      "port": 49999
+    },
+    "target": {
+      "ip": [
+        "10.0.2.21"
+      ],
+      "port": 80
+    },
+    "network": {
+      "ip_protocol": "TCP",
+      "sent_bytes": 1024,
+      "sent_packets": 6
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "additional": {
+      "version": "2",
+      "account-id": "111122223333",
+      "interface-id": "eni-REDACTED",
+      "end": "1796880660",
+      "log-status": "OK"
+    }
+  }
+]

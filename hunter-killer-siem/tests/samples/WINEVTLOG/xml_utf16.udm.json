@@ -1,0 +1,54 @@
+[
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-10T06:20:00Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Security-Auditing",
+      "product_event_type": "4648",
+      "product_log_id": "9010",
+      "description": "A logon was attempted using explicit credentials."
+    },
+    "principal": {
+      "user": {
+        "userid": "bob"
+      },
+      "administrative_domain": "LAB"
+    },
+    "target": {
+      "hostname": "FS1.lab.example",
+      "user": {
+        "userid": "administrator"
+      },
+      "administrative_domain": "LAB"
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "MECHANISM_UNSPECIFIED"
+        ]
+      }
+    },
+    "additional": {
+      "Version": "0",
+      "Level": "0",
+      "Task": "12544",
+      "Opcode": "0",
+      "Keywords": "0x8020000000000000",
+      "ProcessID": "636",
+      "ThreadID": "712",
+      "Channel": "Security",
+      "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+      "ProcessName": "C:\\Windows\\System32\\svchost.exe"
+    }
+  }
+]

@@ -1,0 +1,34 @@
+[
+  [
+    2,
+    "line is not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+    4,
+    "record is not a JSON object (got list)"
+  ],
+  [
+    5,
+    "line is not valid JSON: duplicate key 'EventID'"
+  ],
+  [
+    6,
+    "line is not valid JSON: NaN is not allowed"
+  ],
+  [
+    7,
+    "EventID is missing"
+  ],
+  [
+    8,
+    "EventTime is not ISO 8601 with a zone or NXLog's YYYY-MM-DD HH:MM:SS"
+  ],
+  [
+    9,
+    "event does not fit UDM: principal.ip.0: value is not a valid IPv4 or IPv6 address"
+  ],
+  [
+    10,
+    "NewProcessId is not a process ID (0x and hex digits)"
+  ]
+]

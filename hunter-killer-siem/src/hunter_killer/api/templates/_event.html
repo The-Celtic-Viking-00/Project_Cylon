@@ -1,0 +1,61 @@
+{# One event, for its full page (event.html) and the search page's side panel (panel.html).
+   Phase 9, Block 9.3: the summary line, the alerts that hold it, pivots, the GeoIP and asset
+   fields, then every other field by noun. `in_panel` picks how the pivot buttons send. #}
+{% macro side(noun) %}
+{% if noun.hostname is not none %}<span class="host">{{ noun.hostname|visible }}</span>{% endif %}
+{% for address in noun.addresses %}<span class="ip">{{ address.ip|visible }}{% if address.place %} <span class="geo">{{ address.place|visible }}</span>{% endif %}</span>{% endfor %}
+{% if noun.user is not none %}<span class="user">{{ noun.user|visible }}</span>{% endif %}
+{% if noun.application is not none %}<span class="app">{{ noun.application|visible }}</span>{% endif %}
+{% endmacro %}
+{% macro event_detail(in_panel) %}
+{# Headings: the full page's sections are h2 under its h1; in the panel, h3 under its h2. #}
+{% set h = "h3" if in_panel else "h2" %}
+<p class="meta">Event <code>{{ event_id }}</code>, record {{ record_index }} of <code>{{ source_file|visible }}</code>. <a href="/api/events/{{ event_id }}">As JSON</a>{% if in_panel %} · <a href="/events/{{ event_id }}">Full page</a>{% endif %}</p>
+<p class="flow"><span class="who">{{ side(row.principal) }}</span> <span class="arrow" aria-label="to">&rarr;</span> <span class="who">{{ side(row.target) }}</span> {% for action, chip in row.actions %}<span class="chip {{ chip }}">{{ action }}</span>{% endfor %}</p>
+{% if alerts %}
+<ul class="alert-links" aria-label="Alerts that hold this event">
+{% for link in alerts %}
+<li><a href="/alerts/{{ link.alert_id }}">Alert #{{ link.alert_id }}</a> {{ link.rule_name|visible }} <span class="chip chip-other">{{ link.severity|visible }}</span> <span class="meta">{{ link.status }}</span></li>
+{% endfor %}
+</ul>
+{% endif %}
+{% if pivots %}
+<div class="pivots">
+<{{ h }}>Pivot: search for</{{ h }}>
+{% for path, value in pivots %}
+{% if in_panel %}
+{# Sent with the search form (form="search-form"), so the search keeps its time range. #}
+<button type="submit" form="search-form" name="pivot" value="{{ path }}={{ value }}" class="pivot"><code>{{ path }} = {{ value|visible }}</code></button>
+{% else %}
+{# The full page has no search range: search the 24 hours around this event. #}
+<form method="post" action="/search" class="pivot-form">
+<input type="hidden" name="range" value="custom"><input type="hidden" name="start" value="{{ around[0] }}"><input type="hidden" name="end" value="{{ around[1] }}">
+<button type="submit" name="pivot" value="{{ path }}={{ value }}" class="pivot"><code>{{ path }} = {{ value|visible }}</code></button>
+</form>
+{% endif %}
+{% endfor %}
+{% if more_addresses %}<p class="meta">{{ more_addresses }} more addresses: pivot from the query box (every address is listed below).</p>{% endif %}
+{% if not in_panel %}<p class="meta">Each pivot searches {{ around[0] }} to {{ around[1] }} UTC (12 hours either side of this event).</p>{% endif %}
+</div>
+{% endif %}
+{% if context %}
+<{{ h }}>GeoIP and asset</{{ h }}>
+<table class="fields context">
+<tbody>
+{% for path, value in context %}
+<tr><th scope="row">{{ path|visible }}</th><td>{{ value|visible }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endif %}
+{% for group, rows in groups %}
+<{{ h }}>{{ group|visible }}</{{ h }}>
+<table class="fields">
+<tbody>
+{% for path, value in rows %}
+<tr><th scope="row">{{ path|visible }}</th><td>{{ value|visible }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endfor %}
+{% endmacro %}

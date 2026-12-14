@@ -1,0 +1,13 @@
+[Unit]
+Description=Cylon feeder: S3 logs and Windows event files into the inbox
+
+[Service]
+Type=oneshot
+User=cylon
+Group=cylon
+ExecStart=/opt/cylon/feeder.sh
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/cylon

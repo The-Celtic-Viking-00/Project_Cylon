@@ -1,0 +1,103 @@
+[
+  {
+    "metadata": {
+      "event_type": "NETWORK_CONNECTION",
+      "event_timestamp": "2026-12-13T17:41:02.118204Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Zeek",
+      "product_name": "Zeek",
+      "product_event_type": "conn",
+      "description": "<166>1 2026-12-13T17:41:02.300000+00:00 ip-10-0-2-30 zeek-conn - - - {\"ts\":1797183662.118204,\"uid\":\"CsWbRg3xKtCvd4Fqj5\",\"id.orig_h\":\"10.0.1.10\",\"id.orig_p\":51544,\"id.resp_h\":\"10.0.2.30\",\"id.resp_p\":22,\"proto\":\"tcp\",\"service\":\"ssh\",\"conn_state\":\"SF\",\"community_id\":\"1:Xn3Jd2c8vZr1Q0b8mUe0aYv3k1s=\"}"
+    },
+    "principal": {
+      "ip": [
+        "10.0.1.10"
+      ],
+      "port": 51544
+    },
+    "target": {
+      "ip": [
+        "10.0.2.30"
+      ],
+      "port": 22
+    },
+    "observer": {
+      "hostname": "ip-10-0-2-30"
+    },
+    "network": {
+      "ip_protocol": "TCP",
+      "application_protocol": "SSH",
+      "session_id": "CsWbRg3xKtCvd4Fqj5",
+      "community_id": "1:Xn3Jd2c8vZr1Q0b8mUe0aYv3k1s="
+    },
+    "additional": {
+      "conn_state": "SF",
+      "syslog_host": "ip-10-0-2-30",
+      "syslog_time": "2026-12-13T17:41:02.300000+00:00",
+      "syslog_facility": "local4",
+      "syslog_severity": "info"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_DNS",
+      "event_timestamp": "2026-12-13T17:43:10.250000Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Zeek",
+      "product_name": "Zeek",
+      "product_event_type": "dns",
+      "description": "<166>1 2026-12-13T17:43:10.400000+00:00 ip-10-0-2-30 zeek - - - {\"_path\":\"dns\",\"ts\":1797183790.25,\"uid\":\"C9yX1kq2lF0aN3vB7e\",\"id.orig_h\":\"10.0.2.30\",\"id.resp_h\":\"10.0.0.2\",\"query\":\"updates.example.org\",\"qtype\":28,\"rcode\":3,\"_node_name\":\"lnx01-zeek\",\"syslog_host\":\"dc01\"}"
+    },
+    "principal": {
+      "ip": [
+        "10.0.2.30"
+      ]
+    },
+    "target": {
+      "ip": [
+        "10.0.0.2"
+      ]
+    },
+    "observer": {
+      "hostname": "lnx01-zeek"
+    },
+    "network": {
+      "session_id": "C9yX1kq2lF0aN3vB7e",
+      "dns": {
+        "questions": [
+          {
+            "name": "updates.example.org",
+            "type": 28
+          }
+        ],
+        "response_code": 3
+      }
+    },
+    "additional": {
+      "syslog_host#2": "dc01",
+      "syslog_host": "ip-10-0-2-30",
+      "syslog_time": "2026-12-13T17:43:10.400000+00:00",
+      "syslog_facility": "local4",
+      "syslog_severity": "info"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-13T17:50:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "zeek-dns",
+      "product_event_type": "generic",
+      "description": "<166>1 2026-12-13T17:50:00.000000+00:00 ip-10-0-2-30 zeek-dns - - - zeek log file reopened"
+    },
+    "principal": {
+      "hostname": "ip-10-0-2-30",
+      "application": "zeek-dns"
+    },
+    "additional": {
+      "syslog_facility": "local4",
+      "syslog_severity": "info"
+    }
+  }
+]

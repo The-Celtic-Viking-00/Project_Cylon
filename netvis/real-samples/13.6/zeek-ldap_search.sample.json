@@ -1,0 +1,2 @@
+{"ts":1797249800.746525,"uid":"CEPT5y2K8r1eWCYlf","id.orig_h":"10.0.2.20","id.orig_p":49848,"id.resp_h":"10.0.2.10","id.resp_p":389,"message_id":17,"scope":"base","deref_aliases":"never","result_count":1,"result":"success","filter":"(&(&(&(DnsDomain=ForestDnsZones.lab.local)(Host=WS01))(NtVer=0x20000016))(DnsHostName=WS01.lab.local))"}
+{"ts":1797249800.746843,"uid":"CEPT5y2K8r1eWCYlf","id.orig_h":"10.0.2.20","id.orig_p":49848,"id.resp_h":"10.0.2.10","id.resp_p":389,"message_id":17,"result_count":1,"result":"success"}

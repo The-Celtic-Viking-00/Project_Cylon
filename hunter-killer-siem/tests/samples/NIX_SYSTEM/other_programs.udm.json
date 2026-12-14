@@ -1,0 +1,82 @@
+[
+  {
+    "metadata": {
+      "event_type": "PROCESS_LAUNCH",
+      "event_timestamp": "2026-12-09T06:25:01Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "CRON",
+      "product_event_type": "cron_command",
+      "description": "Dec  9 06:25:01 web1 CRON[3301]: (root) CMD (test -x /usr/sbin/anacron || run-parts --report /etc/cron.daily)"
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "CRON",
+      "process": {
+        "pid": "3301"
+      }
+    },
+    "target": {
+      "user": {
+        "userid": "root"
+      },
+      "process": {
+        "command_line": "test -x /usr/sbin/anacron || run-parts --report /etc/cron.daily"
+      }
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGOUT",
+      "event_timestamp": "2026-12-09T07:00:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "systemd-logind",
+      "product_event_type": "logind_removed_session",
+      "description": "Dec  9 07:00:00 web1 systemd-logind[512]: Removed session 6."
+    },
+    "target": {
+      "hostname": "web1",
+      "application": "systemd-logind",
+      "process": {
+        "pid": "512"
+      }
+    },
+    "additional": {
+      "session_id": "6"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-09T07:05:13Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "kernel",
+      "product_event_type": "generic",
+      "description": "Dec  9 07:05:13 web1 kernel: [ 3601.120000] eth0: renamed from veth1a2b3c"
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "kernel"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-09T07:06:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "/usr/sbin/cron",
+      "product_event_type": "generic",
+      "description": "Dec  9 07:06:00 web1 /usr/sbin/cron[88]: (CRON) INFO (Running @reboot jobs)"
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "/usr/sbin/cron",
+      "process": {
+        "pid": "88"
+      }
+    }
+  }
+]

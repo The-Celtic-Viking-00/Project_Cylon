@@ -1,0 +1,10 @@
+{
+ "zeek_conn_with_cid": 1412,
+ "suricata_with_cid": 2296,
+ "shared": 1377,
+ "example": {
+  "community_id": "1:Rzbl3aTDhhfK1fUa/1Zktg+iAfk=",
+  "zeek": "<174>1 2026-12-13T22:16:44.965496+00:00 ip-10-0-2-30 zeek-conn - - - {\"ts\":1797200185.525287,\"uid\":\"CEICzn2QCH1dU689Ng\",\"id.orig_h\":\"10.0.2.30\",\"id.orig_p\":57458,\"id.resp_h\":\"10.0.2.60\",\"id.resp_p\":514,\"proto\":\"tcp\",\"conn_state\":\"OTH\",\"local_orig\":true,\"local_resp\":true,\"missed_bytes\":0,\"history\":\"C\",\"orig_pkts\":0,\"orig_ip_bytes\":0,\"resp_pkts\":0,\"resp_ip_bytes\":0,\"ip_proto\":6,\"community_id\":\"1:Rzbl3aTDhhfK1fUa/1Zktg+iAfk=\"}",
+  "suricata": "<174>1 2026-12-13T22:16:44.877868+00:00 ip-10-0-2-30 suricata-eve - - - {\"timestamp\":\"2026-12-13T22:16:44.875551+0000\",\"flow_id\":1919797117387751,\"in_iface\":\"ens5\",\"event_type\":\"alert\",\"src_ip\":\"10.0.2.60\",\"src_port\":514,\"dest_ip\":\"10.0.2.30\",\"dest_port\":57458,\"proto\":\"TCP\",\"metadata\":{\"flowints\":{\"applayer.anomaly.count\":1}},\"community_id\":\"1:Rzbl3aTDhhfK1fUa/1Zktg+iAfk=\",\"alert\":{\"action\":\"allowed\",\"gid\":1,\"signature_id\":2260003,\"rev\":1,\"signature\":\"SURICATA Applayer Protocol detection skipped\",\"category\":\"Generic Protocol Command Decode\",\"severity\":3},\"app_proto\":\"failed\",\"flow\":{\"pkts_toserver\":71,\"pkts_toclient\":69,\"bytes_toserver\":105615,\"bytes_toclient\":4562,\"start\":\"2026-12-13T22:16:25.525287+0000\"}}"
+ }
+}

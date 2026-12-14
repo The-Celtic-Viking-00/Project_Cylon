@@ -1,0 +1,92 @@
+[
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-09T22:25:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sshd",
+      "product_event_type": "sshd_accepted",
+      "description": "Dec  9 22:25:00 web1 sshd[4300]: Accepted publickey for don from 198.51.100.7 port 40030 ssh2: ED25519 SHA256:AAAAexampleKeyFingerprint000000000000000000"
+    },
+    "principal": {
+      "ip": [
+        "198.51.100.7"
+      ],
+      "port": 40030
+    },
+    "target": {
+      "hostname": "web1",
+      "application": "sshd",
+      "process": {
+        "pid": "4300"
+      },
+      "user": {
+        "userid": "don"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "MECHANISM_OTHER"
+        ]
+      }
+    },
+    "additional": {
+      "auth_method": "publickey"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-09T22:26:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sshd",
+      "product_event_type": "sshd_failed_publickey",
+      "description": "Dec  9 22:26:00 web1 sshd[4310]: Failed publickey for git from 198.51.100.7 port 40031 ssh2: RSA SHA256:BBBBexampleKeyFingerprint000000000000000000"
+    },
+    "principal": {
+      "ip": [
+        "198.51.100.7"
+      ],
+      "port": 40031
+    },
+    "target": {
+      "hostname": "web1",
+      "application": "sshd",
+      "process": {
+        "pid": "4310"
+      },
+      "user": {
+        "userid": "git"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "BLOCK"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "MECHANISM_OTHER"
+        ]
+      }
+    },
+    "additional": {
+      "auth_method": "publickey"
+    }
+  }
+]

@@ -1,0 +1,11 @@
+# Appended to /opt/zeek/share/zeek/site/local.zeek on LNX01 (original kept as local.zeek.bak-<time>).
+
+# --- Cylon (Phase 12, Block 12.8) ---
+# One JSON object per line, ts as seconds since 1970 (Cylon's BRO_JSON parser reads both).
+@load policy/tuning/json-logs.zeek
+redef LogAscii::json_timestamps = JSON::TS_EPOCH;
+# community_id in conn.log, seed 0 like Suricata's, so network.community_id joins the two.
+@load policy/protocols/conn/community-id-logging
+redef CommunityID::seed = 0;
+# AWS ENA offloads checksums: without this Zeek drops this host's own packets as bad (reporter.log warned).
+redef ignore_checksums = T;

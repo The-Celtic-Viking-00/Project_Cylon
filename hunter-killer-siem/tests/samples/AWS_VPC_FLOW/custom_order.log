@@ -1,0 +1,3 @@
+flow-direction start srcaddr dstaddr srcport dstport protocol bytes packets action log-status vpc-id instance-id tcp-flags pkt-srcaddr pkt-dstaddr traffic-path version end
+ingress 1796879400 10.0.0.50 10.0.2.20 40211 443 6 5120 12 ACCEPT OK vpc-REDACTED i-REDACTED 2 198.51.100.23 10.0.2.20 - 5 1796879460
+egress 1796879460 10.0.2.20 198.51.100.23 443 40211 6 18432 14 ACCEPT OK vpc-REDACTED - 19 - - 1 5 1796879520

@@ -1,0 +1,1 @@
+[[9, "alert is nested more than 8 levels"], [10, "alert is not strict JSON (a duplicate key, NaN, or nested too deeply)"], [11, "alert is not JSON"], [12, "not a Wazuh alert (no rule object)"], [13, "alert timestamp has no time zone"], [14, "alert holds text that is not valid Unicode (a lone surrogate)"], [15, "alert has no timestamp"]]

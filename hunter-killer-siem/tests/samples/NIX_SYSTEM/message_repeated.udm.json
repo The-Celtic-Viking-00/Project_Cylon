@@ -1,0 +1,66 @@
+[
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-09T22:50:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sshd",
+      "product_event_type": "sshd_failed_password",
+      "description": "Dec  9 22:50:00 web1 sshd[4501]: message repeated 5 times: [ Failed password for root from 203.0.113.5 port 52144 ssh2]"
+    },
+    "principal": {
+      "ip": [
+        "203.0.113.5"
+      ],
+      "port": 52144
+    },
+    "target": {
+      "hostname": "web1",
+      "application": "sshd",
+      "process": {
+        "pid": "4501"
+      },
+      "user": {
+        "userid": "root"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "BLOCK"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "USERNAME_PASSWORD"
+        ]
+      }
+    },
+    "additional": {
+      "auth_method": "password",
+      "repeat_count": "5"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-09T22:51:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "kernel",
+      "product_event_type": "generic",
+      "description": "Dec  9 22:51:00 web1 kernel: message repeated 3 times: [ eth0: link down]"
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "kernel"
+    },
+    "additional": {
+      "repeat_count": "3"
+    }
+  }
+]

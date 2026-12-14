@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Alerts</h1>
+{# Phase 9, Block 9.5: the filter as pill links; the current one is marked for screen readers too. #}
+<nav class="filters" aria-label="Show alerts">
+<a href="/alerts?status=open" class="pill-link"{% if shown == "open" %} aria-current="true"{% endif %}>Open</a>
+<a href="/alerts?status=closed" class="pill-link"{% if shown == "closed" %} aria-current="true"{% endif %}>Closed</a>
+<a href="/alerts" class="pill-link"{% if not shown %} aria-current="true"{% endif %}>All</a>
+</nav>
+<p class="meta">Newest activity first{% if alerts|length >= limit %}, the newest {{ limit }} only{% endif %}. Times are UTC.</p>
+{% if alerts %}
+<table class="alerts">
+<thead><tr><th>Alert</th><th>Status</th><th>Severity</th><th>Rule</th><th>Match</th><th>From</th><th>To</th><th>Detections</th><th>Last seen</th></tr></thead>
+<tbody>
+{% for alert in alerts %}
+<tr class="alert-{{ alert.status }}">
+<td><a href="/alerts/{{ alert.alert_id }}">#{{ alert.alert_id }}</a></td>
+<td><span class="chip {{ alert.status|status_chip }}">{{ alert.status }}</span></td>
+<td><span class="chip {{ alert.severity|severity_chip }}">{{ alert.severity|visible }}</span></td>
+<td class="mono">{{ alert.rule_name|visible }}</td>
+<td>{% for name, found in alert.match_values %}{{ name }}={{ found|json }}{% if not loop.last %} {% endif %}{% endfor %}</td>
+<td class="nowrap">{{ alert.first_start|utc }}</td>
+<td class="nowrap">{{ alert.last_end|utc }}</td>
+<td>{{ alert.detection_count }}</td>
+<td class="nowrap">{{ alert.last_seen|utc }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p class="count">No alerts{% if shown %} {{ shown }}{% endif %}.</p>
+{% endif %}
+{% endblock %}

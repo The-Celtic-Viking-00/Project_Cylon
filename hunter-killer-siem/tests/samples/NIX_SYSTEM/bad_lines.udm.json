@@ -1,0 +1,28 @@
+[
+  {
+    "metadata": {
+      "event_type": "PROCESS_LAUNCH",
+      "event_timestamp": "2026-12-09T08:00:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "CRON",
+      "product_event_type": "cron_command",
+      "description": "Dec  9 08:00:00 web1 CRON[1]: (root) CMD (true)"
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "CRON",
+      "process": {
+        "pid": "1"
+      }
+    },
+    "target": {
+      "user": {
+        "userid": "root"
+      },
+      "process": {
+        "command_line": "true"
+      }
+    }
+  }
+]

@@ -1,0 +1,80 @@
+{# The search results, alone (HTMX swaps this into the page) or inside search.html.
+   Phase 9, Block 9.2: the facet counts beside the regrouped table (api/view.py); Block 9.3: the
+   event panel after it. #}
+{% from "_query.html" import query_box %}
+{% if rewritten %}{{ query_box(query, oob=True) }}{% endif %}
+{% if outcome.error %}
+<div class="error" role="alert">
+<p>{{ outcome.error|printable }}</p>
+{% if outcome.line %}<p>Line {{ outcome.line }}, column {{ outcome.column }}.</p>{% endif %}
+</div>
+{% else %}
+{% set result = outcome.result %}
+{% set shown = result.events|length %}
+<p class="count">{{ shown }} event{{ "" if shown == 1 else "s" }} from {{ outcome.start|utc }} up to {{ outcome.end|utc }}, newest first.</p>
+{% if result.capped %}
+<p class="notice">More events matched than are shown. Narrow the time range or the query.</p>
+{% endif %}
+{% if result.unreadable %}
+<div class="notice">
+<p>{{ result.unreadable|length }} matching stored event{{ "" if result.unreadable|length == 1 else "s" }} can't be read by this version. Reprocess the file to repair:</p>
+<ul>
+{% for name in result.unreadable|map(attribute="source_file")|unique|sort %}
+<li><code>hunter-killer reprocess {{ name|shell }}</code></li>
+{% endfor %}
+</ul>
+</div>
+{% endif %}
+{% if result.events %}
+<div class="hunt">
+<aside class="facets" aria-labelledby="facets-title">
+<h2 id="facets-title">In these {{ shown }} event{{ "" if shown == 1 else "s" }}</h2>
+{% for facet in count_facets(result.events) %}
+<section class="facet">
+<h3>{{ facet.label }}</h3>
+<p class="path"><code>{{ facet.path }}</code></p>
+{% if facet.values %}
+<ul>
+{% for item in facet.values %}
+{% if item.addable %}
+<li><button type="submit" form="search-form" name="add" value="{{ facet.path }}={{ item.value }}" class="facet-value" title="Add to the query: AND {{ facet.path }} = this value"><span class="v">{{ item.value|visible }}</span> <span class="n">{{ item.count }}</span></button></li>
+{% else %}
+<li><span class="facet-value"><span class="v">{{ item.value|visible }}</span> <span class="n">{{ item.count }}</span></span></li>
+{% endif %}
+{% endfor %}
+</ul>
+{% if facet.more %}<p class="more">and {{ facet.more }} more</p>{% endif %}
+{% else %}
+<p class="none">none in these events</p>
+{% endif %}
+</section>
+{% endfor %}
+</aside>
+<table class="results">
+<thead><tr><th>Time (UTC)</th><th>Event type</th><th>Principal</th><th>Target</th><th>Action</th><th>Log type</th></tr></thead>
+<tbody>
+{% for event in result.events %}
+{% set row = result_row(event) %}
+<tr>
+<td class="time"><a href="/events/{{ row.event_id }}" hx-get="/events/{{ row.event_id }}/panel" hx-target="#panel" hx-swap="innerHTML">{{ event.metadata.event_timestamp|utc }}</a></td>
+<td class="type">{{ event.metadata.event_type.value }}</td>
+{% for noun in (row.principal, row.target) %}
+<td class="noun">
+{% if noun.hostname is not none %}<div class="host" title="hostname">{{ noun.hostname|visible }}</div>{% endif %}
+{% for address in noun.addresses %}<div class="ip" title="ip">{{ address.ip|visible }}{% if address.place %} <span class="geo">{{ address.place|visible }}</span>{% endif %}</div>{% endfor %}
+{% if noun.user is not none %}<div class="user" title="user.userid">{{ noun.user|visible }}</div>{% endif %}
+{% if noun.application is not none %}<div class="app" title="application">{{ noun.application|visible }}</div>{% endif %}
+</td>
+{% endfor %}
+<td class="action">{% for action, chip in row.actions %}<span class="chip {{ chip }}">{{ action }}</span>{% endfor %}</td>
+<td class="log">{{ row.log_type }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{# Block 9.3: the event panel. Empty (and hidden by style.css) until a result's time is clicked;
+   without JavaScript the same link opens the event's full page. No space inside: :empty. #}
+<aside id="panel" class="panel" aria-label="Event" aria-live="polite"></aside>
+</div>
+{% endif %}
+{% endif %}

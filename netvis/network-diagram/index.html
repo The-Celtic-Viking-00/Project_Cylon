@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cylon lab network</title>
+<meta name="claude:search" content="A network diagram of a small AWS threat-hunting lab: one VPC with an attacker subnet, a corporate subnet and four empty zone subnets, and how every log source reaches the Cylon SIEM. Below the drawing are tables of segments, hosts, security groups and log feeds. It reads like an architecture sheet: black and white with one mint highlight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#555,#a8a8a8);--line:light-dark(#d8d8d8,#2c2c2c);--mint:#b8f5d0;--mk:light-dark(#b8f5d0,#b8f5d0);--on:#0b0b0b;--panel:light-dark(#f4f4f4,#111)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:700}
+h2{font-size:clamp(24px,3vw,32px);font-weight:700;margin-bottom:14px}
+h3{font-size:18px;font-weight:700;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.top{background:var(--mint);color:var(--on)}
+.top p{color:var(--on);font-size:17px;margin-top:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+.figs div{border-top:2px solid var(--on);padding-top:8px}
+.figs b{display:block;font:700 clamp(26px,3.4vw,38px)/1 "Space Grotesk",sans-serif}
+.figs span{font-size:14px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px}
+nav a{color:var(--ink)}
+.dia{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.dia svg{display:block;width:100%;min-width:880px;height:auto;color:var(--ink);font-family:Inter,sans-serif}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;max-width:none}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+td code,p code{font-size:13.5px}
+.hl td:first-child{box-shadow:inset 4px 0 0 var(--mk)}
+.tag{display:inline-block;font-size:13px;padding:1px 7px;border-radius:10px;border:1px solid var(--line);margin:2px 4px 2px 0;white-space:nowrap}
+.tag.on{background:var(--mint);color:var(--on);border-color:var(--mint)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
+.note{font-size:14px;color:var(--mute)}
+ul{margin:0;padding-left:20px}li{margin-bottom:6px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+<h1>Every lab host logs to one box: CYLON01</h1>
+<p>ThreatHunt-Lab-VPC in us-east-2: one attacker subnet, one corporate subnet and four zone subnets that are built but empty. Hosts send syslog and Windows events straight to CYLON01; AWS logs land in three S3 buckets that CYLON01 pulls through a private endpoint. Nothing in the lab has a public IP, and Cylon's web page is reached only through an SSM tunnel.</p>
+<div class="figs">
+<div><b>6</b><span>subnets in 10.0.0.0/16</span></div>
+<div><b>7</b><span>instances, all private</span></div>
+<div><b>13</b><span>log feeds into Cylon</span></div>
+<div><b>0</b><span>inbound ports from the internet</span></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#diagram">Diagram</a><a href="#segments">Segments</a><a href="#hosts">Hosts</a><a href="#logs">Log sources</a><a href="#sgs">Security groups</a><a href="#access">Access and controls</a>
+</nav>
+
+<section class="band" id="diagram">
+<div class="wrap">
+<h2>Layout and log paths</h2>
+<figure style="margin:0">
+<div class="dia">
+<svg viewBox="0 0 1200 860" role="img" aria-label="The lab VPC: attacker subnet with ATK01, KALI01 and the NAT gateway; corporate subnet with DC01, WS01, LNX01, SIEM01 and CYLON01; four empty zone subnets; an S3 gateway endpoint. Hosts send logs to CYLON01 on ports 514 and 5515; CloudTrail, VPC flow logs, Resolver query logs and GuardDuty write to S3 buckets that CYLON01 pulls every five minutes; the admin Mac reaches Cylon only through an SSM tunnel.">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2fbf71"/></marker>
+</defs>
+<g fill="none" stroke="currentColor" font-size="13">
+
+<!-- internet + admin -->
+<rect x="40" y="20" width="240" height="56" rx="28" stroke-width="1.5"/>
+<text x="160" y="53" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">Internet</text>
+<rect x="880" y="20" width="280" height="56" rx="6" stroke-width="1.5"/>
+<text x="1020" y="44" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">Admin Mac</text>
+<text x="1020" y="63" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">browser → localhost (SSM tunnel)</text>
+
+<!-- region -->
+<rect x="20" y="100" width="1160" height="740" rx="8" stroke-dasharray="6 5" opacity=".6"/>
+<text x="36" y="122" fill="currentColor" stroke="none" font-size="12">AWS us-east-2 · project ACCOUNT_ID</text>
+
+<!-- VPC -->
+<rect x="40" y="136" width="790" height="690" rx="6" stroke-width="2"/>
+<text x="56" y="160" fill="currentColor" stroke="none" font-weight="700" font-size="15">ThreatHunt-Lab-VPC · 10.0.0.0/16 · us-east-2a</text>
+
+<!-- IGW -->
+<rect x="210" y="128" width="120" height="26" rx="4" fill="var(--panel)" stroke-width="1.5"/>
+<text x="270" y="146" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">Internet gateway</text>
+<line x1="160" y1="76" x2="250" y2="128" marker-end="url(#ar)"/>
+
+<!-- attacker subnet -->
+<rect x="60" y="176" width="750" height="128" rx="5" stroke-width="1.5"/>
+<text x="76" y="198" fill="currentColor" stroke="none" font-weight="600">Public-Attacker-Subnet · 10.0.1.0/24 · route 0.0.0.0/0 → IGW</text>
+<rect x="80" y="212" width="150" height="74" rx="4" fill="var(--bg)"/>
+<text x="155" y="238" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">ATK01</text>
+<text x="155" y="256" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">10.0.1.10 · red team</text>
+<text x="155" y="273" text-anchor="middle" fill="currentColor" stroke="none" font-size="11.5">Suricata · auditd · fwlog</text>
+<rect x="250" y="212" width="150" height="74" rx="4" fill="var(--bg)"/>
+<text x="325" y="238" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">KALI01</text>
+<text x="325" y="256" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">10.0.1.20 · Kali</text>
+<text x="325" y="273" text-anchor="middle" fill="currentColor" stroke="none" font-size="11.5">auditd · fwlog</text>
+<rect x="620" y="212" width="170" height="74" rx="4" fill="var(--bg)" stroke-dasharray="4 3"/>
+<text x="705" y="240" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">NAT gateway</text>
+<text x="705" y="258" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">10.0.1.111 · Elastic IP</text>
+<text x="705" y="275" text-anchor="middle" fill="currentColor" stroke="none" font-size="11.5">outbound for private subnets</text>
+
+<!-- corp subnet -->
+<rect x="60" y="322" width="750" height="282" rx="5" stroke-width="1.5"/>
+<text x="76" y="344" fill="currentColor" stroke="none" font-weight="600">Private-Corp-Subnet · 10.0.2.0/24 · route 0.0.0.0/0 → NAT, S3 → endpoint</text>
+<g>
+<rect x="80" y="358" width="164" height="86" rx="4" fill="var(--bg)"/>
+<text x="162" y="382" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">DC01</text>
+<text x="162" y="400" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">10.0.2.10 · AD lab.local</text>
+<text x="162" y="417" text-anchor="middle" fill="currentColor" stroke="none" font-size="11.5">Sysmon · forward.ps1</text>
+<text x="162" y="433" text-anchor="middle" fill="currentColor" stroke="none" font-size="11.5">Wazuh agent</text>
+<rect x="262" y="358" width="164" height="86" rx="4" fill="var(--bg)"/>
+<text x="344" y="382" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">WS01</text>
+<text x="344" y="400" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">10.0.2.20 · Windows</text>
+<text x="344" y="417" text-anchor="middle" fill="currentColor" stroke="none" font-size="11.5">Sysmon · forward.ps1</text>
+<text x="344" y="433" text-anchor="middle" fill="currentColor" stroke="none" font-size="11.5">Wazuh agent</text>
+<rect x="444" y="358" width="164" height="86" rx="4" fill="var(--bg)"/>
+<text x="526" y="382" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">LNX01</text>
+<text x="526" y="400" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">10.0.2.30 · Linux target</text>
+<text x="526" y="417" text-anchor="middle" fill="currentColor" stroke="none" font-size="11.5">Zeek · Suricata</text>
+<text x="526" y="433" text-anchor="middle" fill="currentColor" stroke="none" font-size="11.5">auditd · fwlog</text>
+<rect x="626" y="358" width="164" height="86" rx="4" fill="var(--bg)"/>
+<text x="708" y="382" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">SIEM01</text>
+<text x="708" y="400" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">10.0.2.50 · Wazuh mgr</text>
+<text x="708" y="417" text-anchor="middle" fill="currentColor" stroke="none" font-size="11.5">Velociraptor server</text>
+<text x="708" y="433" text-anchor="middle" fill="currentColor" stroke="none" font-size="11.5">auditd · fwlog</text>
+</g>
+<!-- CYLON01 -->
+<rect x="300" y="498" width="270" height="92" rx="6" fill="#b8f5d0" stroke="#0b0b0b" stroke-width="2"/>
+<text x="435" y="524" text-anchor="middle" fill="#0b0b0b" stroke="none" font-weight="700" font-size="16">CYLON01 · Cylon SIEM</text>
+<text x="435" y="544" text-anchor="middle" fill="#0b0b0b" stroke="none" font-size="12">10.0.2.60 · t4g.small · always on</text>
+<text x="435" y="561" text-anchor="middle" fill="#0b0b0b" stroke="none" font-size="12">rsyslog :514 / :5515 → listener 127.0.0.1</text>
+<text x="435" y="578" text-anchor="middle" fill="#0b0b0b" stroke="none" font-size="12">feeder (1 min) · web UI on 127.0.0.1 only</text>
+
+<!-- host -> cylon arrows -->
+<path d="M162,444 V470 H340 V498" marker-end="url(#ar)"/>
+<path d="M344,444 V478 H360 V498" marker-end="url(#ar)"/>
+<text x="196" y="466" fill="currentColor" stroke="none" font-size="12">events tcp 5515</text>
+<path d="M526,444 V478 H510 V498" marker-end="url(#ar)"/>
+<path d="M708,444 V470 H530 V498" marker-end="url(#ar)"/>
+<text x="585" y="466" fill="currentColor" stroke="none" font-size="12">syslog 514</text>
+<path d="M155,286 V310 H50 V545 H300" marker-end="url(#ar)" stroke-dasharray="5 4"/>
+<path d="M325,286 V306 H58 V560 H300" stroke-dasharray="5 4"/>
+<text x="64" y="620" fill="currentColor" stroke="none" font-size="12" transform="rotate(-90 64 620)">attackers' syslog 514</text>
+
+<!-- zone subnets -->
+<text x="76" y="638" fill="currentColor" stroke="none" font-weight="600">Zone subnets · built, no instances yet · route → NAT, S3 → endpoint</text>
+<rect x="60" y="650" width="178" height="62" rx="5" stroke-dasharray="5 4"/>
+<text x="149" y="676" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">Workstations</text>
+<text x="149" y="695" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">10.0.3.0/24</text>
+<rect x="250" y="650" width="178" height="62" rx="5" stroke-dasharray="5 4"/>
+<text x="339" y="676" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">DMZ</text>
+<text x="339" y="695" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">10.0.4.0/24</text>
+<rect x="440" y="650" width="178" height="62" rx="5" stroke-dasharray="5 4"/>
+<text x="529" y="676" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">Vuln</text>
+<text x="529" y="695" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">10.0.5.0/24</text>
+<rect x="630" y="650" width="180" height="62" rx="5" stroke-dasharray="5 4"/>
+<text x="720" y="676" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">Mgmt</text>
+<text x="720" y="695" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">10.0.6.0/24</text>
+
+<!-- endpoint -->
+<rect x="60" y="740" width="750" height="66" rx="5" stroke-width="1.5"/>
+<text x="435" y="767" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">S3 gateway endpoint · vpce-REDACTED</text>
+<text x="435" y="787" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">private route to S3 for every NAT subnet · the log buckets accept CYLON01 only through here</text>
+<path d="M570,560 H590 V740" stroke="#2fbf71" stroke-width="2.2" marker-end="url(#am)"/>
+<text x="600" y="610" fill="currentColor" stroke="none" font-size="12">pulls every 5 min</text>
+
+<!-- AWS services column -->
+<text x="860" y="160" fill="currentColor" stroke="none" font-weight="700" font-size="15">AWS logging</text>
+<rect x="860" y="176" width="300" height="52" rx="4"/>
+<text x="1010" y="198" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">CloudTrail · threathunt-lab-trail</text>
+<text x="1010" y="216" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">all regions, management + S3 data</text>
+<rect x="860" y="240" width="300" height="52" rx="4"/>
+<text x="1010" y="262" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">VPC flow log · fl-REDACTED…</text>
+<text x="1010" y="280" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">all traffic, 1-minute, v8 fields</text>
+<rect x="860" y="304" width="300" height="52" rx="4"/>
+<text x="1010" y="326" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">Route 53 Resolver query logs</text>
+<text x="1010" y="344" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">every DNS lookup in the VPC</text>
+<rect x="860" y="368" width="300" height="52" rx="4"/>
+<text x="1010" y="390" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">GuardDuty · detector 3797…</text>
+<text x="1010" y="408" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">findings exported within seconds</text>
+
+<text x="860" y="470" fill="currentColor" stroke="none" font-weight="700" font-size="15">S3 buckets (locked)</text>
+<rect x="860" y="486" width="300" height="56" rx="4" stroke-width="1.5"/>
+<text x="1010" y="509" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">threathunt-cloudtrail-…</text>
+<text x="1010" y="528" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">→ AWS_CLOUDTRAIL</text>
+<rect x="860" y="556" width="300" height="56" rx="4" stroke-width="1.5"/>
+<text x="1010" y="579" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">threathunt-vpcflow-…</text>
+<text x="1010" y="598" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">→ AWS_VPC_FLOW, AWS_ROUTE_53</text>
+<rect x="860" y="626" width="300" height="56" rx="4" stroke-width="1.5"/>
+<text x="1010" y="649" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">cylon-guardduty-findings-…</text>
+<text x="1010" y="668" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">KMS-encrypted → GUARDDUTY</text>
+
+<path d="M1170,202 H1176 V514 H1160" marker-end="url(#ar)"/>
+<path d="M1166,266 H1170 V570 H1160" marker-end="url(#ar)"/>
+<path d="M1162,330 H1166 V590 H1160"/>
+<path d="M1164,394 H1168 V654 H1160" marker-end="url(#ar)"/>
+<text x="1150" y="460" text-anchor="end" fill="currentColor" stroke="none" font-size="12">writes</text>
+
+<path d="M860,560 H840 V773 H810" stroke="#2fbf71" stroke-width="2.2" marker-start="url(#am)"/>
+
+<!-- tunnel -->
+<path d="M1020,76 V92 H600 V510 H570" stroke="#2fbf71" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#am)"/>
+<text x="700" y="88" fill="currentColor" stroke="none" font-size="12">SSM port-forward (no open port)</text>
+<!-- NAT path -->
+<path d="M705,212 V188 H330 V154" stroke-dasharray="3 3" opacity=".7"/>
+</g>
+</svg>
+</div>
+<figcaption>Solid arrows are log flows; the green lines are CYLON01's own paths (pulling S3 through the endpoint, and the admin tunnel in). Dashed boxes are the NAT gateway and the zone subnets, which have no instances yet. Today only CYLON01 is running; the other six VMs start on demand.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band" id="segments" style="border-top:1px solid var(--line)">
+<div class="wrap">
+<h2>Segments</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Subnet</th><th>CIDR</th><th>Default route</th><th>Holds</th></tr></thead>
+<tbody id="seg"></tbody></table></div>
+<p class="note" style="margin-top:10px">All subnets sit in us-east-2a. Every private subnet also routes S3 (prefix list pl-7ba54012) to the gateway endpoint. The default VPC (172.31.0.0/16) exists but holds nothing.</p>
+</div>
+</section>
+
+<section class="band" id="hosts" style="border-top:1px solid var(--line)">
+<div class="wrap">
+<h2>Hosts</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Host</th><th>IP</th><th>Type · OS</th><th>Security group</th><th>Sensors on it</th><th>State</th></tr></thead>
+<tbody id="host"></tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="logs" style="border-top:1px solid var(--line)">
+<div class="wrap">
+<h2>Log sources and how they reach Cylon</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Source</th><th>From</th><th>Path</th><th>Cylon log type</th></tr></thead>
+<tbody id="log"></tbody></table></div>
+<p class="note" style="margin-top:10px">Noise filters (14 Dec): PowerShell 800 and the forwarder's own 4103 events are skipped on Windows; empty auditd EOE lines are dropped at CYLON01; Sysmon skips Wazuh's and EC2Launch's routine child processes; CYLON01's own feeder tools are not audited; CloudTrail skips CYLON01's reads of its own buckets.</p>
+</div>
+</section>
+
+<section class="band" id="sgs" style="border-top:1px solid var(--line)">
+<div class="wrap">
+<h2>Security groups</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Group</th><th>Attached to</th><th>Inbound</th></tr></thead>
+<tbody id="sg"></tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="access" style="border-top:1px solid var(--line)">
+<div class="wrap cols">
+<div>
+<h2>Access and controls</h2>
+<ul>
+<li>No instance has a public IP. The attacker subnet reaches the internet through the internet gateway; every other subnet goes out through the NAT gateway.</li>
+<li>CYLON01 accepts only syslog (514) and Windows events (5515), and only from the corporate and attacker groups.</li>
+<li>Cylon's web page binds to 127.0.0.1 and has no login, so the only way in is an SSM port-forward from the admin Mac (<code>cylon-tunnel.sh</code>).</li>
+<li>The three log buckets deny everyone except the admin role, the account and CYLON01's role, and CYLON01 only through the S3 endpoint. GuardDuty findings are KMS-encrypted; only CYLON01's role and the admin role may decrypt.</li>
+</ul>
+</div>
+<div>
+<h2>Gaps worth knowing</h2>
+<ul>
+<li>The four zone subnets and their groups (Workstations, Servers, DMZ, Mgmt, Vuln) are built but nothing runs in them yet.</li>
+<li>Wazuh agents run on the Windows hosts only; the Linux agent repository refused downloads.</li>
+<li>No traffic mirroring: network detail comes from flow logs, Zeek and Suricata on LNX01 and ATK01, and Windows firewall events.</li>
+<li>Sensor lists come from the deployment records; the stopped VMs were not re-checked for this page.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const seg=[
+["Public-Attacker-Subnet","10.0.1.0/24","Internet gateway","ATK01, KALI01, NAT gateway"],
+["Private-Corp-Subnet","10.0.2.0/24","NAT gateway","DC01, WS01, LNX01, SIEM01, CYLON01",1],
+["Corp-Workstations-Subnet","10.0.3.0/24","NAT gateway","nothing yet"],
+["Corp-DMZ-Subnet","10.0.4.0/24","NAT gateway","nothing yet"],
+["Corp-Vuln-Subnet","10.0.5.0/24","NAT gateway","nothing yet"],
+["Corp-Mgmt-Subnet","10.0.6.0/24","NAT gateway","nothing yet"]];
+document.getElementById('seg').innerHTML=seg.map(r=>`<tr${r[4]?' class="hl"':''}><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+const host=[
+["CYLON01","10.0.2.60","t4g.small · Ubuntu (arm64)","CYLON01-SG","Cylon SIEM, rsyslog relay, feeder, auditd","running",1],
+["DC01","10.0.2.10","m7i-flex.large · Windows Server 2022","Corp-Internal-SG","Sysmon, forward.ps1, Wazuh agent","stopped"],
+["WS01","10.0.2.20","c7i-flex.large · Windows","Corp-Internal-SG","Sysmon, forward.ps1, Wazuh agent","stopped"],
+["LNX01","10.0.2.30","t3.small · Linux","Corp-Internal-SG","Zeek, Suricata, auditd, iptables log","stopped"],
+["SIEM01","10.0.2.50","m7i-flex.large · Linux","Corp-Internal-SG","Wazuh manager, Velociraptor server, auditd, iptables log","stopped"],
+["ATK01","10.0.1.10","m7i-flex.large · Linux","Attacker-SG","Suricata, auditd, iptables log","stopped"],
+["KALI01","10.0.1.20","t3.small · Kali Linux","Attacker-SG","auditd, iptables log","stopped"]];
+document.getElementById('host').innerHTML=host.map(r=>`<tr${r[6]?' class="hl"':''}><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${r[4].split(', ').map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</td><td>${r[5]==='running'?'<span class="tag on">running</span>':'stopped'}</td></tr>`).join('');
+const log=[
+["Windows Security, Sysmon, PowerShell, WFP, DNS client and 10 network channels","DC01, WS01","forward.ps1 every minute → TCP 5515 → rsyslog files → feeder","WINEVTLOG"],
+["Windows firewall log (pfirewall.log)","DC01, WS01","forward.ps1 → TCP 5515 → feeder","WINDOWS_FIREWALL"],
+["Linux syslog and auditd (via local6)","ATK01, KALI01, LNX01, SIEM01, CYLON01","rsyslog → 10.0.2.60:514 → listener 127.0.0.1:5514","NIX_SYSTEM"],
+["iptables LOG (cylon-fwlog)","ATK01, KALI01, LNX01, SIEM01","kernel log → rsyslog 514","NIX_SYSTEM"],
+["Suricata eve.json","LNX01, ATK01","syslog tag suricata-eve → 514","SURICATA_EVE"],
+["Zeek logs","LNX01","syslog tag zeek-&lt;log&gt; → 514","BRO_JSON"],
+["Wazuh alerts.json","SIEM01","rsyslog imfile, tag wazuh-alerts → 514","WAZUH"],
+["Velociraptor process and connection rows","SIEM01","rows.json hourly → 514","VELOCIRAPTOR"],
+["CloudTrail","AWS account (all regions)","S3 bucket → feeder pulls every 5 min","AWS_CLOUDTRAIL"],
+["VPC flow logs","Lab VPC, all traffic","S3 bucket → feeder pulls every 5 min","AWS_VPC_FLOW"],
+["Route 53 Resolver query logs","Lab VPC DNS","S3 bucket → feeder pulls every 5 min","AWS_ROUTE_53"],
+["GuardDuty findings","GuardDuty detector","S3 bucket (KMS) → feeder pulls every 5 min","GUARDDUTY"],
+["Wazuh agents' own events","DC01, WS01","agent → SIEM01, then into WAZUH above","WAZUH"]];
+document.getElementById('log').innerHTML=log.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${r[2].replace(/&(?!lt;|gt;)/g,'&amp;')}</td><td><code>${esc(r[3])}</code></td></tr>`).join('');
+const sg=[
+["CYLON01-SG","CYLON01","tcp/udp 514, tcp 5515 from Corp-Internal-SG and Attacker-SG only",1],
+["Corp-Internal-SG","DC01, WS01, LNX01, SIEM01","all traffic from 10.0.0.0/16"],
+["Attacker-SG","ATK01, KALI01","none"],
+["Workstations-SG","not attached","all from itself, Mgmt-SG, Attacker-SG; 445, 3389, 5985-5986 from Servers-SG"],
+["Servers-SG","not attached","AD ports (53, 88, 135, 137-139, 389, 445, 464, 636, 3268-3269, 49152-65535), 80, 443, 1433, 3389, 5985-5986 from Workstations-SG; all from Mgmt-SG, Attacker-SG"],
+["DMZ-SG","not attached","80/443 from 10.0.0.0/16; all from Mgmt-SG"],
+["Mgmt-SG","not attached","514, 1514-1515, 5515, 8000, udp 4789 from 10.0.0.0/16"],
+["Vuln-SG","not attached","all traffic from 10.0.0.0/16"]];
+document.getElementById('sg').innerHTML=sg.map(r=>`<tr${r[3]?' class="hl"':''}><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

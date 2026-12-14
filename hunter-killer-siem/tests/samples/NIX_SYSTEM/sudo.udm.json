@@ -1,0 +1,135 @@
+[
+  {
+    "metadata": {
+      "event_type": "PROCESS_LAUNCH",
+      "event_timestamp": "2026-12-09T22:40:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sudo",
+      "product_event_type": "sudo_command",
+      "description": "Dec  9 22:40:00 web1 sudo:      don : TTY=pts/0 ; PWD=/home/don ; USER=root ; COMMAND=/usr/bin/apt update"
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "sudo",
+      "user": {
+        "userid": "don"
+      }
+    },
+    "target": {
+      "user": {
+        "userid": "root"
+      },
+      "process": {
+        "command_line": "/usr/bin/apt update",
+        "file": {
+          "full_path": "/usr/bin/apt"
+        }
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-09T22:40:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sudo",
+      "product_event_type": "pam_session_opened",
+      "description": "Dec  9 22:40:00 web1 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by don(uid=1000)"
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "sudo"
+    },
+    "target": {
+      "user": {
+        "userid": "root"
+      }
+    },
+    "additional": {
+      "uid": "0"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "PROCESS_LAUNCH",
+      "event_timestamp": "2026-12-09T22:41:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sudo",
+      "product_event_type": "sudo_denied",
+      "description": "Dec  9 22:41:00 web1 sudo:      don : 3 incorrect password attempts ; TTY=pts/0 ; PWD=/home/don ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow"
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "sudo",
+      "user": {
+        "userid": "don"
+      }
+    },
+    "target": {
+      "user": {
+        "userid": "root"
+      },
+      "process": {
+        "command_line": "/usr/bin/cat /etc/shadow",
+        "file": {
+          "full_path": "/usr/bin/cat"
+        }
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "BLOCK"
+        ],
+        "summary": "3 incorrect password attempts"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "event_type": "PROCESS_LAUNCH",
+      "event_timestamp": "2026-12-09T22:42:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sudo",
+      "product_event_type": "sudo_denied",
+      "description": "Dec  9 22:42:00 web1 sudo:    guest : user NOT in sudoers ; TTY=pts/1 ; PWD=/home/guest ; USER=root ; COMMAND=/bin/bash"
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "sudo",
+      "user": {
+        "userid": "guest"
+      }
+    },
+    "target": {
+      "user": {
+        "userid": "root"
+      },
+      "process": {
+        "command_line": "/bin/bash",
+        "file": {
+          "full_path": "/bin/bash"
+        }
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "BLOCK"
+        ],
+        "summary": "user NOT in sudoers"
+      }
+    ]
+  }
+]

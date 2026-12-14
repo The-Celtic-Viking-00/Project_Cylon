@@ -1,0 +1,7 @@
+{"ts":1797183662.118204,"uid":"CsWbRg3xKtCvd4Fqj5","id.orig_h":"10.0.1.10","id.orig_p":51544,"id.resp_h":"10.0.2.30","id.resp_p":22,"proto":"tcp","service":"ssh","duration":63.2,"orig_bytes":2958,"resp_bytes":3870,"conn_state":"SF","local_orig":true,"local_resp":true,"missed_bytes":0,"history":"ShAdDaFf","orig_pkts":14,"orig_ip_bytes":3690,"resp_pkts":12,"resp_ip_bytes":4498,"community_id":"1:Xn3Jd2c8vZr1Q0b8mUe0aYv3k1s="}
+{"ts":"2026-12-13T17:43:10.250000Z","uid":"C9yX1kq2lF0aN3vB7e","id.orig_h":"10.0.2.30","id.orig_p":40112,"id.resp_h":"10.0.0.2","id.resp_p":53,"proto":"udp","service":"dns","duration":0.0012,"orig_bytes":34,"resp_bytes":66,"conn_state":"SF","orig_pkts":1,"resp_pkts":1}
+{"ts":1797183990,"uid":"CHz8tq1nVb3sW0pK2a","id.orig_h":"10.0.2.30","id.orig_p":48210,"id.resp_h":"198.51.100.66","id.resp_p":443,"proto":"tcp","service":"ssl,http","conn_state":"S0","orig_pkts":3,"resp_pkts":0}
+#separator \x09
+{"uid":"CnoTime","id.orig_h":"10.0.1.10"}
+{"ts":1797183990.0,"id.orig_h":"10.0.1.10","id.orig_p":"4444","id.resp_h":"10.0.2.30","id.resp_p":22}
+{"ts":"yesterday","uid":"CbadTime"}

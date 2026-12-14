@@ -1,0 +1,362 @@
+[
+ {
+  "metadata": {
+   "event_type": "FILE_MODIFICATION",
+   "event_timestamp": "2026-12-13T09:00:00.100000Z",
+   "log_type": "WAZUH",
+   "vendor_name": "Wazuh",
+   "product_name": "Wazuh",
+   "product_event_type": "550",
+   "description": "File '/etc/passwd' modified\nMode: realtime\n"
+  },
+  "principal": {
+   "hostname": "ip-10-0-2-30",
+   "ip": [
+    "10.0.2.30"
+   ]
+  },
+  "target": {
+   "file": {
+    "full_path": "/etc/passwd",
+    "md5": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sha1": "cccccccccccccccccccccccccccccccccccccccc",
+    "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+   }
+  },
+  "observer": {
+   "hostname": "ip-10-0-2-50"
+  },
+  "security_result": [
+   {
+    "severity": "MEDIUM",
+    "summary": "Integrity checksum changed.",
+    "rule_id": "550",
+    "category_details": [
+     "ossec",
+     "syscheck",
+     "syscheck_entry_modified",
+     "syscheck_file"
+    ]
+   }
+  ],
+  "additional": {
+   "rule.firedtimes": "1",
+   "rule.mail": "false",
+   "rule.mitre.id": "[\"T1565.001\"]",
+   "rule.mitre.tactic": "[\"Impact\"]",
+   "agent.id": "008",
+   "id": "1797152400.1001",
+   "syscheck.mode": "realtime",
+   "syscheck.size_before": "1810",
+   "syscheck.size_after": "1851",
+   "syscheck.md5_before": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "syscheck.changed_attributes": "[\"size\",\"mtime\",\"md5\",\"sha1\",\"sha256\"]",
+   "decoder.name": "syscheck_integrity_changed",
+   "location": "syscheck"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "FILE_CREATION",
+   "event_timestamp": "2026-12-13T09:00:01.200000Z",
+   "log_type": "WAZUH",
+   "vendor_name": "Wazuh",
+   "product_name": "Wazuh",
+   "product_event_type": "554",
+   "description": "{\"timestamp\":\"2026-12-13T09:00:01.200+0000\",\"rule\":{\"level\":5,\"description\":\"File added to the system.\",\"id\":\"554\",\"groups\":[\"ossec\",\"syscheck\",\"syscheck_entry_added\",\"syscheck_file\"]},\"agent\":{\"id\":\"006\",\"name\":\"kali\",\"ip\":\"10.0.1.20\"},\"manager\":{\"name\":\"ip-10-0-2-50\"},\"id\":\"1797152401.1002\",\"syscheck\":{\"path\":\"/tmp/.x/implant\",\"event\":\"added\",\"sha256_after\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\"},\"location\":\"syscheck\"}"
+  },
+  "principal": {
+   "hostname": "kali",
+   "ip": [
+    "10.0.1.20"
+   ]
+  },
+  "target": {
+   "file": {
+    "full_path": "/tmp/.x/implant",
+    "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+   }
+  },
+  "observer": {
+   "hostname": "ip-10-0-2-50"
+  },
+  "security_result": [
+   {
+    "severity": "LOW",
+    "summary": "File added to the system.",
+    "rule_id": "554",
+    "category_details": [
+     "ossec",
+     "syscheck",
+     "syscheck_entry_added",
+     "syscheck_file"
+    ]
+   }
+  ],
+  "additional": {
+   "agent.id": "006",
+   "id": "1797152401.1002",
+   "location": "syscheck"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "FILE_DELETION",
+   "event_timestamp": "2026-12-13T09:00:02.300000Z",
+   "log_type": "WAZUH",
+   "vendor_name": "Wazuh",
+   "product_name": "Wazuh",
+   "product_event_type": "553",
+   "description": "{\"timestamp\":\"2026-12-13T09:00:02.300+0000\",\"rule\":{\"level\":7,\"description\":\"File deleted.\",\"id\":\"553\",\"groups\":[\"ossec\",\"syscheck\",\"syscheck_entry_deleted\",\"syscheck_file\"]},\"agent\":{\"id\":\"006\",\"name\":\"kali\",\"ip\":\"10.0.1.20\"},\"manager\":{\"name\":\"ip-10-0-2-50\"},\"id\":\"1797152402.1003\",\"syscheck\":{\"path\":\"/var/log/auth.log\",\"event\":\"deleted\"},\"location\":\"syscheck\"}"
+  },
+  "principal": {
+   "hostname": "kali",
+   "ip": [
+    "10.0.1.20"
+   ]
+  },
+  "target": {
+   "file": {
+    "full_path": "/var/log/auth.log"
+   }
+  },
+  "observer": {
+   "hostname": "ip-10-0-2-50"
+  },
+  "security_result": [
+   {
+    "severity": "MEDIUM",
+    "summary": "File deleted.",
+    "rule_id": "553",
+    "category_details": [
+     "ossec",
+     "syscheck",
+     "syscheck_entry_deleted",
+     "syscheck_file"
+    ]
+   }
+  ],
+  "additional": {
+   "agent.id": "006",
+   "id": "1797152402.1003",
+   "location": "syscheck"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "USER_LOGIN",
+   "event_timestamp": "2026-12-13T09:00:03.400000Z",
+   "log_type": "WAZUH",
+   "vendor_name": "Wazuh",
+   "product_name": "Wazuh",
+   "product_event_type": "5715",
+   "description": "Dec 13 09:00:03 ip-10-0-2-30 sshd[2001]: Accepted publickey for ubuntu from fe80::1%eth0 port 99999 ssh2"
+  },
+  "principal": {
+   "ip": [
+    "fe80::1"
+   ]
+  },
+  "target": {
+   "hostname": "ip-10-0-2-30",
+   "ip": [
+    "10.0.2.30"
+   ],
+   "user": {
+    "userid": "ubuntu"
+   }
+  },
+  "observer": {
+   "hostname": "ip-10-0-2-50"
+  },
+  "security_result": [
+   {
+    "action": [
+     "ALLOW"
+    ],
+    "severity": "INFORMATIONAL",
+    "summary": "sshd: authentication success.",
+    "rule_id": "5715",
+    "category_details": [
+     "syslog",
+     "sshd",
+     "authentication_success"
+    ]
+   }
+  ],
+  "extensions": {
+   "auth": {
+    "type": "AUTHTYPE_UNSPECIFIED"
+   }
+  },
+  "additional": {
+   "rule.mail": "false",
+   "agent.id": "008",
+   "id": "1797152403.1004",
+   "data.srcport": "99999",
+   "location": "/var/log/auth.log",
+   "principal_ip_zone": "eth0"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "USER_LOGIN",
+   "event_timestamp": "2026-12-13T09:00:04.500000Z",
+   "log_type": "WAZUH",
+   "vendor_name": "Wazuh",
+   "product_name": "Wazuh",
+   "product_event_type": "40112",
+   "description": "{\"timestamp\":\"2026-12-13T09:00:04.500+0000\",\"rule\":{\"level\":15,\"description\":\"Multiple authentication failures followed by a success.\",\"id\":\"40112\",\"groups\":[\"authentication_failures\",\"authentication_success\"]},\"agent\":{\"id\":\"008\",\"name\":\"ip-10-0-2-30\",\"ip\":\"10.0.2.30\"},\"manager\":{\"name\":\"ip-10-0-2-50\"},\"id\":\"1797152404.1005\",\"data\":{\"srcip\":\"203.0.113.9\",\"srcport\":\"40022\",\"srcuser\":\"alice\"}}"
+  },
+  "principal": {
+   "ip": [
+    "203.0.113.9"
+   ],
+   "port": 40022
+  },
+  "target": {
+   "hostname": "ip-10-0-2-30",
+   "ip": [
+    "10.0.2.30"
+   ],
+   "user": {
+    "userid": "alice"
+   }
+  },
+  "observer": {
+   "hostname": "ip-10-0-2-50"
+  },
+  "security_result": [
+   {
+    "action": [
+     "ALLOW"
+    ],
+    "severity": "CRITICAL",
+    "summary": "Multiple authentication failures followed by a success.",
+    "rule_id": "40112",
+    "category_details": [
+     "authentication_failures",
+     "authentication_success"
+    ]
+   }
+  ],
+  "extensions": {
+   "auth": {
+    "type": "AUTHTYPE_UNSPECIFIED"
+   }
+  },
+  "additional": {
+   "agent.id": "008",
+   "id": "1797152404.1005"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "GENERIC_EVENT",
+   "event_timestamp": "2026-12-13T09:00:05.600000Z",
+   "log_type": "WAZUH",
+   "vendor_name": "Wazuh",
+   "product_name": "Wazuh",
+   "product_event_type": "100001",
+   "description": "{\"timestamp\":\"2026-12-13T09:00:05.600+0000\",\"rule\":{\"level\":12,\"description\":\"High importance event.\",\"id\":\"100001\",\"groups\":[\"local\",7]},\"agent\":{\"id\":\"000\",\"name\":\"ip-10-0-2-50\"},\"manager\":{\"name\":\"ip-10-0-2-50\"},\"id\":\"1797152405.1006\",\"data\":{\"count\":3,\"ratio\":0.5,\"flag\":true,\"items\":[1,{\"a\":\"b\"}]}}"
+  },
+  "principal": {
+   "hostname": "ip-10-0-2-50"
+  },
+  "observer": {
+   "hostname": "ip-10-0-2-50"
+  },
+  "security_result": [
+   {
+    "severity": "HIGH",
+    "summary": "High importance event.",
+    "rule_id": "100001"
+   }
+  ],
+  "additional": {
+   "rule.groups": "[\"local\",7]",
+   "agent.id": "000",
+   "id": "1797152405.1006",
+   "data.count": "3",
+   "data.ratio": "0.5",
+   "data.flag": "true",
+   "data.items": "[1,{\"a\":\"b\"}]"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "GENERIC_EVENT",
+   "event_timestamp": "2026-12-13T09:00:06.700000Z",
+   "log_type": "WAZUH",
+   "vendor_name": "Wazuh",
+   "product_name": "Wazuh",
+   "product_event_type": "100002",
+   "description": "{\"timestamp\":\"2026-12-13T09:00:06.700+0000\",\"rule\":{\"level\":\"abc\",\"description\":\"Level as text.\",\"id\":\"100002\",\"groups\":[]},\"agent\":{\"id\":\"009\",\"name\":\"ws01\",\"ip\":\"not-an-ip\"},\"manager\":{\"name\":\"ip-10-0-2-50\"}}"
+  },
+  "principal": {
+   "hostname": "ws01"
+  },
+  "observer": {
+   "hostname": "ip-10-0-2-50"
+  },
+  "security_result": [
+   {
+    "summary": "Level as text.",
+    "rule_id": "100002"
+   }
+  ],
+  "additional": {
+   "rule.level": "abc",
+   "agent.id": "009",
+   "agent.ip": "not-an-ip"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "GENERIC_EVENT",
+   "event_timestamp": "2026-12-13T09:00:07.800000Z",
+   "log_type": "WAZUH",
+   "vendor_name": "Wazuh",
+   "product_name": "Wazuh",
+   "product_event_type": "100003",
+   "description": "{\"timestamp\":\"2026-12-13T09:00:07.800+0000\",\"rule\":{\"level\":0,\"id\":100003},\"data\":{\"srcip\":\"10.0.1.10\",\"srcuser\":\"bob\"}}"
+  },
+  "principal": {
+   "ip": [
+    "10.0.1.10"
+   ],
+   "user": {
+    "userid": "bob"
+   }
+  },
+  "security_result": [
+   {
+    "severity": "INFORMATIONAL",
+    "rule_id": "100003"
+   }
+  ]
+ },
+ {
+  "metadata": {
+   "event_type": "GENERIC_EVENT",
+   "event_timestamp": "2026-12-13T09:00:16Z",
+   "log_type": "WAZUH",
+   "vendor_name": "Wazuh",
+   "product_name": "Wazuh",
+   "product_event_type": "100004",
+   "description": "{\"timestamp\":\"2026-12-13T09:00:16.000+0000\",\"data.a.b\":\"zero\",\"rule\":{\"level\":2,\"id\":\"100004\",\"description\":\"Dotted name clash\"},\"data\":{\"a.b\":\"first\",\"a\":{\"b\":\"second\"}}}"
+  },
+  "security_result": [
+   {
+    "severity": "INFORMATIONAL",
+    "summary": "Dotted name clash",
+    "rule_id": "100004"
+   }
+  ],
+  "additional": {
+   "data.a.b": "zero",
+   "data.a.b#2": "first",
+   "data.a.b#3": "second"
+  }
+ }
+]

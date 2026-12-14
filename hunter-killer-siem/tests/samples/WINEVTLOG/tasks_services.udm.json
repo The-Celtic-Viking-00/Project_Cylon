@@ -1,0 +1,995 @@
+[
+  {
+    "metadata": {
+      "event_type": "SCHEDULED_TASK_UNCATEGORIZED",
+      "event_timestamp": "2026-12-13T02:26:00.286110Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TaskScheduler",
+      "product_event_type": "100",
+      "product_log_id": "1054"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local",
+      "administrative_domain": "NT AUTHORITY",
+      "user": {
+        "userid": "SYSTEM"
+      }
+    },
+    "target": {
+      "resource": {
+        "name": "\\Microsoft\\Windows\\Workplace Join\\Automatic-Device-Join"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TaskScheduler/Operational",
+      "Keywords": "0x8000000000000001",
+      "Level": "4",
+      "Opcode": "1",
+      "ProcessID": "1684",
+      "ProviderGuid": "{de7b24ea-73c8-4a09-985d-5bdadcfa9017}",
+      "Task": "100",
+      "ThreadID": "6008",
+      "UserID": "S-1-5-18",
+      "Version": "0",
+      "ActivityID": "{926591bb-9967-4e56-8dcc-1dba96301857}",
+      "InstanceId": "{926591bb-9967-4e56-8dcc-1dba96301857}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SCHEDULED_TASK_UNCATEGORIZED",
+      "event_timestamp": "2026-12-13T02:26:01.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TaskScheduler",
+      "product_event_type": "101",
+      "product_log_id": "1055"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local",
+      "user": {
+        "userid": "(default user)"
+      }
+    },
+    "target": {
+      "resource": {
+        "name": "\\Microsoft\\Windows\\Workplace Join\\Automatic-Device-Join"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "FAIL"
+        ]
+      }
+    ],
+    "additional": {
+      "Channel": "Microsoft-Windows-TaskScheduler/Operational",
+      "Keywords": "0x8000000000000001",
+      "Level": "2",
+      "Opcode": "0",
+      "ProcessID": "1684",
+      "ProviderGuid": "{de7b24ea-73c8-4a09-985d-5bdadcfa9017}",
+      "Task": "101",
+      "ThreadID": "6008",
+      "UserID": "S-1-5-18",
+      "Version": "0",
+      "ResultCode": "2147943568"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SCHEDULED_TASK_UNCATEGORIZED",
+      "event_timestamp": "2026-12-13T02:26:02.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TaskScheduler",
+      "product_event_type": "102",
+      "product_log_id": "1056"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local",
+      "administrative_domain": "NT AUTHORITY",
+      "user": {
+        "userid": "SYSTEM"
+      }
+    },
+    "target": {
+      "resource": {
+        "name": "\\Cylon Event Forwarder"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TaskScheduler/Operational",
+      "Keywords": "0x8000000000000001",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "1684",
+      "ProviderGuid": "{de7b24ea-73c8-4a09-985d-5bdadcfa9017}",
+      "Task": "102",
+      "ThreadID": "6008",
+      "UserID": "S-1-5-18",
+      "Version": "0",
+      "InstanceId": "{2a79aee5-cb3f-4773-b987-4226f689cc74}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SCHEDULED_TASK_UNCATEGORIZED",
+      "event_timestamp": "2026-12-13T02:26:03.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TaskScheduler",
+      "product_event_type": "103",
+      "product_log_id": "1057"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local",
+      "administrative_domain": "NT AUTHORITY",
+      "user": {
+        "userid": "SYSTEM"
+      }
+    },
+    "target": {
+      "resource": {
+        "name": "\\Microsoft\\Windows\\Registry\\RegIdleBackup"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "FAIL"
+        ]
+      }
+    ],
+    "additional": {
+      "Channel": "Microsoft-Windows-TaskScheduler/Operational",
+      "Keywords": "0x8000000000000001",
+      "Level": "2",
+      "Opcode": "0",
+      "ProcessID": "1684",
+      "ProviderGuid": "{de7b24ea-73c8-4a09-985d-5bdadcfa9017}",
+      "Task": "103",
+      "ThreadID": "6008",
+      "UserID": "S-1-5-18",
+      "Version": "0",
+      "ResultCode": "2147942450",
+      "InstanceId": "{7e79d87a-a0ec-4593-aaf9-60ce37184970}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SCHEDULED_TASK_CREATION",
+      "event_timestamp": "2026-12-13T02:13:42.818062Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TaskScheduler",
+      "product_event_type": "106",
+      "product_log_id": "1058"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local",
+      "user": {
+        "userid": "SYSTEM"
+      }
+    },
+    "target": {
+      "resource": {
+        "name": "\\Cylon Event Forwarder"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TaskScheduler/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "1684",
+      "ProviderGuid": "{de7b24ea-73c8-4a09-985d-5bdadcfa9017}",
+      "Task": "106",
+      "ThreadID": "6008",
+      "UserID": "S-1-5-18",
+      "Version": "0"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SCHEDULED_TASK_UNCATEGORIZED",
+      "event_timestamp": "2026-12-13T02:26:04.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TaskScheduler",
+      "product_event_type": "107",
+      "product_log_id": "1059"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local"
+    },
+    "target": {
+      "resource": {
+        "name": "\\Cylon Event Forwarder"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TaskScheduler/Operational",
+      "Keywords": "0x8000000000000001",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "1684",
+      "ProviderGuid": "{de7b24ea-73c8-4a09-985d-5bdadcfa9017}",
+      "Task": "107",
+      "ThreadID": "6008",
+      "UserID": "S-1-5-18",
+      "Version": "0",
+      "InstanceId": "{d5ee6fca-011f-422d-ab6d-89d68de23082}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SCHEDULED_TASK_UNCATEGORIZED",
+      "event_timestamp": "2026-12-13T02:26:05.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TaskScheduler",
+      "product_event_type": "110",
+      "product_log_id": "1060"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local",
+      "user": {
+        "userid": "System"
+      }
+    },
+    "target": {
+      "resource": {
+        "name": "\\Microsoft\\Windows\\Workplace Join\\Automatic-Device-Join"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TaskScheduler/Operational",
+      "Keywords": "0x8000000000000001",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "1684",
+      "ProviderGuid": "{de7b24ea-73c8-4a09-985d-5bdadcfa9017}",
+      "Task": "110",
+      "ThreadID": "6008",
+      "UserID": "S-1-5-18",
+      "Version": "0",
+      "InstanceId": "{2f918e3f-67f0-464c-acb8-c7c9bc32c5c3}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SCHEDULED_TASK_UNCATEGORIZED",
+      "event_timestamp": "2026-12-13T02:26:06.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TaskScheduler",
+      "product_event_type": "118",
+      "product_log_id": "1061"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local"
+    },
+    "target": {
+      "resource": {
+        "name": "\\LabDnsForwarder"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TaskScheduler/Operational",
+      "Keywords": "0x8000000000000001",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "1684",
+      "ProviderGuid": "{de7b24ea-73c8-4a09-985d-5bdadcfa9017}",
+      "Task": "118",
+      "ThreadID": "6008",
+      "UserID": "S-1-5-18",
+      "Version": "0",
+      "InstanceId": "{47fedb7a-fc6d-4085-a020-6fd5db3b2701}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "PROCESS_LAUNCH",
+      "event_timestamp": "2026-12-13T02:26:07.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TaskScheduler",
+      "product_event_type": "129",
+      "product_log_id": "1062"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local"
+    },
+    "target": {
+      "resource": {
+        "name": "\\Microsoft\\Windows\\Workplace Join\\Automatic-Device-Join"
+      },
+      "process": {
+        "pid": "4708",
+        "file": {
+          "full_path": "%SystemRoot%\\System32\\dsregcmd.exe"
+        }
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TaskScheduler/Operational",
+      "Keywords": "0x8000000000000001",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "1684",
+      "ProviderGuid": "{de7b24ea-73c8-4a09-985d-5bdadcfa9017}",
+      "Task": "129",
+      "ThreadID": "6008",
+      "UserID": "S-1-5-18",
+      "Version": "0",
+      "Priority": "16384"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SCHEDULED_TASK_MODIFICATION",
+      "event_timestamp": "2026-12-13T02:26:08.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TaskScheduler",
+      "product_event_type": "140",
+      "product_log_id": "1063"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local",
+      "administrative_domain": "NT AUTHORITY",
+      "user": {
+        "userid": "SYSTEM"
+      }
+    },
+    "target": {
+      "resource": {
+        "name": "\\Microsoft\\Windows\\WindowsUpdate\\Scheduled Start"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TaskScheduler/Operational",
+      "Keywords": "0x8000000000000001",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "1684",
+      "ProviderGuid": "{de7b24ea-73c8-4a09-985d-5bdadcfa9017}",
+      "Task": "140",
+      "ThreadID": "6008",
+      "UserID": "S-1-5-18",
+      "Version": "0"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SCHEDULED_TASK_DELETION",
+      "event_timestamp": "2026-12-13T02:26:09.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TaskScheduler",
+      "product_event_type": "141",
+      "product_log_id": "1064"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local",
+      "administrative_domain": "NT AUTHORITY",
+      "user": {
+        "userid": "System"
+      }
+    },
+    "target": {
+      "resource": {
+        "name": "\\Microsoft\\Windows\\Windows Defender\\Windows Defender Scheduled Scan"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TaskScheduler/Operational",
+      "Keywords": "0x8000000000000001",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "1684",
+      "ProviderGuid": "{de7b24ea-73c8-4a09-985d-5bdadcfa9017}",
+      "Task": "141",
+      "ThreadID": "6008",
+      "UserID": "S-1-5-18",
+      "Version": "0"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SCHEDULED_TASK_DISABLE",
+      "event_timestamp": "2026-12-13T02:26:10.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TaskScheduler",
+      "product_event_type": "142",
+      "product_log_id": "1065"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local",
+      "user": {
+        "userid": "INTERACTIVE"
+      }
+    },
+    "target": {
+      "resource": {
+        "name": "\\Microsoft\\Windows\\SoftwareProtectionPlatform\\SvcRestartTaskLogon"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TaskScheduler/Operational",
+      "Keywords": "0x8000000000000001",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "1684",
+      "ProviderGuid": "{de7b24ea-73c8-4a09-985d-5bdadcfa9017}",
+      "Task": "142",
+      "ThreadID": "6008",
+      "UserID": "S-1-5-18",
+      "Version": "0"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SCHEDULED_TASK_UNCATEGORIZED",
+      "event_timestamp": "2026-12-13T02:26:11.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TaskScheduler",
+      "product_event_type": "200",
+      "product_log_id": "1066"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local"
+    },
+    "target": {
+      "resource": {
+        "name": "\\Microsoft\\Windows\\Workplace Join\\Automatic-Device-Join"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TaskScheduler/Operational",
+      "Keywords": "0x8000000000000001",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "1684",
+      "ProviderGuid": "{de7b24ea-73c8-4a09-985d-5bdadcfa9017}",
+      "Task": "200",
+      "ThreadID": "6008",
+      "UserID": "S-1-5-18",
+      "Version": "0",
+      "ActionName": "%SystemRoot%\\System32\\dsregcmd.exe",
+      "EnginePID": "4708",
+      "TaskInstanceId": "{926591bb-9967-4e56-8dcc-1dba96301857}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SCHEDULED_TASK_UNCATEGORIZED",
+      "event_timestamp": "2026-12-13T02:26:12.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TaskScheduler",
+      "product_event_type": "201",
+      "product_log_id": "1067"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local"
+    },
+    "target": {
+      "resource": {
+        "name": "\\Cylon Event Forwarder"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TaskScheduler/Operational",
+      "Keywords": "0x8000000000000001",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "1684",
+      "ProviderGuid": "{de7b24ea-73c8-4a09-985d-5bdadcfa9017}",
+      "Task": "201",
+      "ThreadID": "6008",
+      "UserID": "S-1-5-18",
+      "Version": "0",
+      "ActionName": "powershell.exe",
+      "EnginePID": "5920",
+      "ResultCode": "0",
+      "TaskInstanceId": "{2a79aee5-cb3f-4773-b987-4226f689cc74}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SCHEDULED_TASK_UNCATEGORIZED",
+      "event_timestamp": "2026-12-13T02:26:13.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TaskScheduler",
+      "product_event_type": "202",
+      "product_log_id": "1068"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local"
+    },
+    "target": {
+      "resource": {
+        "name": "\\Microsoft\\Windows\\Registry\\RegIdleBackup"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "FAIL"
+        ]
+      }
+    ],
+    "additional": {
+      "Channel": "Microsoft-Windows-TaskScheduler/Operational",
+      "Keywords": "0x8000000000000001",
+      "Level": "2",
+      "Opcode": "0",
+      "ProcessID": "1684",
+      "ProviderGuid": "{de7b24ea-73c8-4a09-985d-5bdadcfa9017}",
+      "Task": "202",
+      "ThreadID": "6008",
+      "UserID": "S-1-5-18",
+      "Version": "0",
+      "ActionName": "RegistryIdleBackupHandler",
+      "EnginePID": "5828",
+      "ResultCode": "2147942450",
+      "TaskInstanceId": "{7e79d87a-a0ec-4593-aaf9-60ce37184970}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SCHEDULED_TASK_CREATION",
+      "event_timestamp": "2026-12-13T03:35:00.200000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TaskScheduler",
+      "product_event_type": "106",
+      "product_log_id": "2001"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "LAB",
+      "user": {
+        "userid": "jdoe"
+      }
+    },
+    "target": {
+      "resource": {
+        "name": "\\Updater"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TaskScheduler/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "1200",
+      "ProviderGuid": "{de7b24ea-73c8-4a09-985d-5bdadcfa9017}",
+      "Task": "106",
+      "ThreadID": "6008",
+      "UserID": "S-1-5-18",
+      "Version": "0"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SCHEDULED_TASK_UNCATEGORIZED",
+      "event_timestamp": "2026-12-13T03:35:05.200000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TaskScheduler",
+      "product_event_type": "101",
+      "product_log_id": "2002"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "LAB",
+      "user": {
+        "userid": "jdoe"
+      }
+    },
+    "target": {
+      "resource": {
+        "name": "\\Updater"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TaskScheduler/Operational",
+      "Keywords": "0x8000000000000001",
+      "Level": "2",
+      "Opcode": "0",
+      "ProcessID": "1200",
+      "ProviderGuid": "{de7b24ea-73c8-4a09-985d-5bdadcfa9017}",
+      "Task": "101",
+      "ThreadID": "6008",
+      "UserID": "S-1-5-18",
+      "Version": "0",
+      "ResultCode": "0x80070490"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SERVICE_UNSPECIFIED",
+      "event_timestamp": "2026-12-13T02:06:33.122474Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Service Control Manager",
+      "product_event_type": "7026",
+      "product_log_id": "156545"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local"
+    },
+    "target": {
+      "application": "dam"
+    },
+    "additional": {
+      "Channel": "System",
+      "Keywords": "0x8080000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "644",
+      "Task": "0",
+      "ThreadID": "648",
+      "Version": "0",
+      "ProviderGuid": "{555908d1-a6d7-4695-8e1e-26931d2012f4}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SERVICE_START",
+      "event_timestamp": "2026-12-13T02:14:20.500000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Service Control Manager",
+      "product_event_type": "7036",
+      "product_log_id": "98001"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP"
+    },
+    "target": {
+      "application": "Microsoft Edge Update Service (edgeupdate)"
+    },
+    "additional": {
+      "Channel": "System",
+      "Keywords": "0x8080000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "644",
+      "Task": "0",
+      "ThreadID": "648",
+      "Version": "0",
+      "param2": "running",
+      "Binary": "65006400670065007500700064006100740065002F0034000000",
+      "ProviderGuid": "{555908d1-a6d7-4695-8e1e-26931d2012f4}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "STATUS_STARTUP",
+      "event_timestamp": "2026-12-13T02:06:22.363001Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "EventLog",
+      "product_event_type": "6005",
+      "product_log_id": "156405"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local"
+    },
+    "additional": {
+      "Channel": "System",
+      "Keywords": "0x80000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "0",
+      "Task": "0",
+      "ThreadID": "0",
+      "Version": "0",
+      "Binary": "EA070C0000000D000200060016006B010000000000000000"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "STATUS_STARTUP",
+      "event_timestamp": "2026-12-13T02:06:16.993989Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Kernel-General",
+      "product_event_type": "12",
+      "product_log_id": "156420"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local"
+    },
+    "additional": {
+      "Channel": "System",
+      "Keywords": "0x8000000000000080",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "4",
+      "Task": "1",
+      "ThreadID": "8",
+      "Version": "0",
+      "UserID": "S-1-5-18",
+      "MajorVersion": "10",
+      "MinorVersion": "0",
+      "BuildVersion": "20348",
+      "QfeVersion": "5866",
+      "ServiceVersion": "0",
+      "BootMode": "0",
+      "StartTime": "2026-12-13T02:06:16.5000000Z",
+      "ProviderGuid": "{a68ca8b7-004f-d7b6-a698-07e2de0f1f5d}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SERVICE_STOP",
+      "event_timestamp": "2026-12-13T03:40:00.300000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Service Control Manager",
+      "product_event_type": "7036",
+      "product_log_id": "98002"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP"
+    },
+    "target": {
+      "application": "Microsoft Defender Antivirus Service (WinDefend)"
+    },
+    "additional": {
+      "Channel": "System",
+      "Keywords": "0x8080000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "644",
+      "Task": "0",
+      "ThreadID": "648",
+      "Version": "0",
+      "param2": "stopped",
+      "ProviderGuid": "{555908d1-a6d7-4695-8e1e-26931d2012f4}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SERVICE_UNSPECIFIED",
+      "event_timestamp": "2026-12-13T03:40:01.300000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Service Control Manager",
+      "product_event_type": "7036",
+      "product_log_id": "98003"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP"
+    },
+    "target": {
+      "application": "Print Spooler"
+    },
+    "additional": {
+      "Channel": "System",
+      "Keywords": "0x8080000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "644",
+      "Task": "0",
+      "ThreadID": "648",
+      "Version": "0",
+      "param2": "paused",
+      "ProviderGuid": "{555908d1-a6d7-4695-8e1e-26931d2012f4}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SERVICE_MODIFICATION",
+      "event_timestamp": "2026-12-13T03:40:02.300000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Service Control Manager",
+      "product_event_type": "7040",
+      "product_log_id": "98004"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP"
+    },
+    "target": {
+      "application": "Background Intelligent Transfer Service"
+    },
+    "additional": {
+      "Channel": "System",
+      "Keywords": "0x8080000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "644",
+      "Task": "0",
+      "ThreadID": "648",
+      "Version": "0",
+      "UserID": "S-1-5-21-334489602-3984253623-4108782998-500",
+      "param2": "auto start",
+      "param3": "demand start",
+      "param4": "BITS",
+      "ProviderGuid": "{555908d1-a6d7-4695-8e1e-26931d2012f4}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SERVICE_UNSPECIFIED",
+      "event_timestamp": "2026-12-13T03:40:03.300000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Service Control Manager",
+      "product_event_type": "7034",
+      "product_log_id": "98005"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP"
+    },
+    "target": {
+      "application": "Sysmon64"
+    },
+    "additional": {
+      "Channel": "System",
+      "Keywords": "0x8080000000000000",
+      "Level": "2",
+      "Opcode": "0",
+      "ProcessID": "644",
+      "Task": "0",
+      "ThreadID": "648",
+      "Version": "0",
+      "param2": "1",
+      "ProviderGuid": "{555908d1-a6d7-4695-8e1e-26931d2012f4}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "STATUS_SHUTDOWN",
+      "event_timestamp": "2026-12-13T03:41:00.300000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "EventLog",
+      "product_event_type": "6006",
+      "product_log_id": "98006"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP"
+    },
+    "additional": {
+      "Channel": "System",
+      "Keywords": "0x80000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "644",
+      "Task": "0",
+      "ThreadID": "648",
+      "Version": "0",
+      "Binary": "EA070C0000000D000300290000002C010000000000000000"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "STATUS_SHUTDOWN",
+      "event_timestamp": "2026-12-13T03:45:00.300000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "EventLog",
+      "product_event_type": "6008",
+      "product_log_id": "98007"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP"
+    },
+    "additional": {
+      "Channel": "System",
+      "Keywords": "0x80000000000000",
+      "Level": "2",
+      "Opcode": "0",
+      "ProcessID": "644",
+      "Task": "0",
+      "ThreadID": "648",
+      "Version": "0",
+      "Data": "[\"3:41:10 AM\",\"12/13/2026\",\"\",\"\",\"40\",\"\",\"\"]"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "STATUS_SHUTDOWN",
+      "event_timestamp": "2026-12-13T03:40:59.300000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "User32",
+      "product_event_type": "1074",
+      "product_log_id": "98008"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP"
+    },
+    "additional": {
+      "Channel": "System",
+      "Keywords": "0x8080000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "1580",
+      "Task": "0",
+      "ThreadID": "648",
+      "Version": "0",
+      "UserID": "S-1-5-21-334489602-3984253623-4108782998-500",
+      "param1": "C:\\Windows\\system32\\shutdown.exe (EC2AMAZ-MHT49LP)",
+      "param2": "EC2AMAZ-MHT49LP",
+      "param3": "Other (Unplanned)",
+      "param4": "0x0",
+      "param5": "restart",
+      "param7": "EC2AMAZ-MHT49LP\\Administrator",
+      "ProviderGuid": "{b0aa8734-56f7-41cc-b2f4-de228e98b946}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "STATUS_SHUTDOWN",
+      "event_timestamp": "2026-12-13T03:41:05.300000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Kernel-General",
+      "product_event_type": "13",
+      "product_log_id": "98009"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP"
+    },
+    "additional": {
+      "Channel": "System",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "4",
+      "Task": "0",
+      "ThreadID": "648",
+      "Version": "0",
+      "UserID": "S-1-5-18",
+      "StopTime": "2026-12-13T03:41:05.2000000Z",
+      "ProviderGuid": "{a68ca8b7-004f-d7b6-a698-07e2de0f1f5d}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-13T02:06:30.300000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-UserModePowerService",
+      "product_event_type": "12",
+      "product_log_id": "98010"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local",
+      "user": {
+        "windows_sid": "S-1-5-18"
+      }
+    },
+    "additional": {
+      "Channel": "System",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "1236",
+      "Task": "0",
+      "ThreadID": "648",
+      "Version": "0",
+      "UserID": "S-1-5-18",
+      "ProcessPath": "C:\\Windows\\System32\\svchost.exe",
+      "ProcessPid": "1236",
+      "OldSchemeGuid": "{381b4222-f694-41f0-9685-ff5bb260df2e}",
+      "NewSchemeGuid": "{8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c}",
+      "ProviderGuid": "{ce8dee0b-d539-4000-b0f8-77bed049c590}"
+    }
+  }
+]

@@ -1,0 +1,392 @@
+[
+ {
+  "metadata": {
+   "event_type": "STATUS_SHUTDOWN",
+   "event_timestamp": "2026-12-14T00:28:32.429353Z",
+   "log_type": "WINEVTLOG",
+   "vendor_name": "Microsoft",
+   "product_name": "Microsoft-Windows-Eventlog",
+   "product_event_type": "1100",
+   "product_log_id": "392826"
+  },
+  "principal": {
+   "hostname": "WS01.lab.local"
+  },
+  "additional": {
+   "Channel": "Security",
+   "Keywords": "0x4020000000000000",
+   "Level": "4",
+   "Opcode": "0",
+   "ProcessID": "1200",
+   "ProviderGuid": "{fc65ddd8-d6ef-4962-83d5-6e5cfe9ce148}",
+   "Task": "103",
+   "ThreadID": "2560",
+   "Version": "0"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "SETTING_MODIFICATION",
+   "event_timestamp": "2026-12-14T00:28:32.405750Z",
+   "log_type": "WINEVTLOG",
+   "vendor_name": "Microsoft",
+   "product_name": "Microsoft-Windows-Security-Auditing",
+   "product_event_type": "4616",
+   "product_log_id": "392827"
+  },
+  "principal": {
+   "hostname": "WS01.lab.local",
+   "user": {
+    "userid": "LOCAL SERVICE",
+    "windows_sid": "S-1-5-19"
+   },
+   "administrative_domain": "NT AUTHORITY",
+   "process": {
+    "pid": "520",
+    "file": {
+     "full_path": "C:\\Windows\\System32\\svchost.exe"
+    }
+   }
+  },
+  "additional": {
+   "Channel": "Security",
+   "Keywords": "0x8020000000000000",
+   "Level": "0",
+   "Opcode": "0",
+   "ProcessID": "4",
+   "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+   "Task": "12288",
+   "ThreadID": "1068",
+   "Version": "1",
+   "SubjectLogonId": "0x3e5",
+   "PreviousTime": "2026-12-14T00:28:32.3947337Z",
+   "NewTime": "2026-12-14T00:28:32.4053410Z"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "SETTING_MODIFICATION",
+   "event_timestamp": "2026-12-14T00:24:08.414559Z",
+   "log_type": "WINEVTLOG",
+   "vendor_name": "Microsoft",
+   "product_name": "Microsoft-Windows-Security-Auditing",
+   "product_event_type": "4739",
+   "product_log_id": "391790"
+  },
+  "principal": {
+   "hostname": "WS01.lab.local",
+   "user": {
+    "userid": "WS01$",
+    "windows_sid": "S-1-5-18"
+   },
+   "administrative_domain": "LAB"
+  },
+  "target": {
+   "resource": {
+    "name": "Lockout Policy"
+   }
+  },
+  "additional": {
+   "Channel": "Security",
+   "Keywords": "0x8020000000000000",
+   "Level": "0",
+   "Opcode": "0",
+   "ProcessID": "664",
+   "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+   "Task": "13569",
+   "ThreadID": "772",
+   "Version": "0",
+   "ActivityID": "{6b2d9b8a-8b61-0001-079c-2d6b618bdd01}",
+   "DomainName": "WS01",
+   "DomainSid": "S-1-5-21-334489602-3984253623-4108782998",
+   "SubjectLogonId": "0x3e7",
+   "LockoutThreshold": "10",
+   "LockoutObservationWindow": "0:00:15:00",
+   "LockoutDuration": "0:00:15:00"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "STATUS_UPDATE",
+   "event_timestamp": "2026-12-14T00:24:06.633432Z",
+   "log_type": "WINEVTLOG",
+   "vendor_name": "Microsoft",
+   "product_name": "Microsoft-Windows-Security-Auditing",
+   "product_event_type": "4945",
+   "product_log_id": "391442"
+  },
+  "principal": {
+   "hostname": "WS01.lab.local"
+  },
+  "target": {
+   "resource": {
+    "name": "Core Networking - Packet Too Big (ICMPv6-Out)",
+    "resource_type": "FIREWALL_RULE"
+   }
+  },
+  "additional": {
+   "Channel": "Security",
+   "Keywords": "0x8020000000000000",
+   "Level": "0",
+   "Opcode": "0",
+   "ProcessID": "664",
+   "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+   "Task": "13571",
+   "ThreadID": "724",
+   "Version": "0",
+   "ActivityID": "{6b2d9b8a-8b61-0001-079c-2d6b618bdd01}",
+   "ProfileUsed": "(null)",
+   "RuleId": "CoreNet-ICMP6-PTB-Out"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "SETTING_CREATION",
+   "event_timestamp": "2026-12-14T00:24:06.719458Z",
+   "log_type": "WINEVTLOG",
+   "vendor_name": "Microsoft",
+   "product_name": "Microsoft-Windows-Security-Auditing",
+   "product_event_type": "4946",
+   "product_log_id": "391525"
+  },
+  "principal": {
+   "hostname": "WS01.lab.local"
+  },
+  "target": {
+   "resource": {
+    "name": "Defender Subsystem AI Platform Host",
+    "resource_type": "FIREWALL_RULE"
+   }
+  },
+  "additional": {
+   "Channel": "Security",
+   "Keywords": "0x8020000000000000",
+   "Level": "0",
+   "Opcode": "0",
+   "ProcessID": "664",
+   "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+   "Task": "13571",
+   "ThreadID": "772",
+   "Version": "0",
+   "ActivityID": "{6b2d9b8a-8b61-0001-079c-2d6b618bdd01}",
+   "ProfileChanged": "All",
+   "RuleId": "{D10A7528-E834-4376-9A36-44AB56B39754}"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "SETTING_DELETION",
+   "event_timestamp": "2026-12-14T00:24:06.717008Z",
+   "log_type": "WINEVTLOG",
+   "vendor_name": "Microsoft",
+   "product_name": "Microsoft-Windows-Security-Auditing",
+   "product_event_type": "4948",
+   "product_log_id": "391523"
+  },
+  "principal": {
+   "hostname": "WS01.lab.local"
+  },
+  "target": {
+   "resource": {
+    "name": "Defender Subsystem AI Platform Host",
+    "resource_type": "FIREWALL_RULE"
+   }
+  },
+  "additional": {
+   "Channel": "Security",
+   "Keywords": "0x8020000000000000",
+   "Level": "0",
+   "Opcode": "0",
+   "ProcessID": "664",
+   "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+   "Task": "13571",
+   "ThreadID": "720",
+   "Version": "0",
+   "ActivityID": "{6b2d9b8a-8b61-0001-079c-2d6b618bdd01}",
+   "ProfileChanged": "All",
+   "RuleId": "{527D921A-A794-43CA-A4DA-E6D83685513E}"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "STATUS_UPDATE",
+   "event_timestamp": "2026-12-14T00:24:06.217814Z",
+   "log_type": "WINEVTLOG",
+   "vendor_name": "Microsoft",
+   "product_name": "Microsoft-Windows-Security-Auditing",
+   "product_event_type": "4953",
+   "product_log_id": "391249"
+  },
+  "principal": {
+   "hostname": "WS01.lab.local"
+  },
+  "additional": {
+   "Channel": "Security",
+   "Keywords": "0x8010000000000000",
+   "Level": "0",
+   "Opcode": "0",
+   "ProcessID": "664",
+   "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+   "Task": "13571",
+   "ThreadID": "724",
+   "Version": "0",
+   "ActivityID": "{6b2d9b8a-8b61-0001-079c-2d6b618bdd01}",
+   "Profile": "All",
+   "ReasonForRejection": "An error occurred.",
+   "RuleId": "WMPNetworkSvc-2"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "STATUS_UPDATE",
+   "event_timestamp": "2026-12-14T00:24:14.162378Z",
+   "log_type": "WINEVTLOG",
+   "vendor_name": "Microsoft",
+   "product_name": "Microsoft-Windows-Security-Auditing",
+   "product_event_type": "4954",
+   "product_log_id": "392244"
+  },
+  "principal": {
+   "hostname": "WS01.lab.local"
+  },
+  "additional": {
+   "Channel": "Security",
+   "Keywords": "0x8020000000000000",
+   "Level": "0",
+   "Opcode": "0",
+   "ProcessID": "664",
+   "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+   "Task": "13571",
+   "ThreadID": "728",
+   "Version": "0",
+   "ActivityID": "{6b2d9b8a-8b61-0001-079c-2d6b618bdd01}"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "STATUS_UPDATE",
+   "event_timestamp": "2026-12-14T00:20:16.797742Z",
+   "log_type": "WINEVTLOG",
+   "vendor_name": "Microsoft",
+   "product_name": "Microsoft-Windows-Security-Auditing",
+   "product_event_type": "4956",
+   "product_log_id": "589855"
+  },
+  "principal": {
+   "hostname": "EC2AMAZ-VAFPAEE.lab.local"
+  },
+  "additional": {
+   "Channel": "Security",
+   "Keywords": "0x8020000000000000",
+   "Level": "0",
+   "Opcode": "0",
+   "ProcessID": "664",
+   "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+   "Task": "13571",
+   "ThreadID": "4344",
+   "Version": "0",
+   "ActivityID": "{ca3efc26-8b60-0001-a8fc-3eca608bdd01}",
+   "ActiveProfile": "(null)"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "STATUS_UPDATE",
+   "event_timestamp": "2026-12-14T00:24:06.610876Z",
+   "log_type": "WINEVTLOG",
+   "vendor_name": "Microsoft",
+   "product_name": "Microsoft-Windows-Security-Auditing",
+   "product_event_type": "4957",
+   "product_log_id": "391299"
+  },
+  "principal": {
+   "hostname": "WS01.lab.local"
+  },
+  "target": {
+   "resource": {
+    "name": "Cast to Device functionality (qWave-UDP-In)",
+    "resource_type": "FIREWALL_RULE"
+   }
+  },
+  "additional": {
+   "Channel": "Security",
+   "Keywords": "0x8010000000000000",
+   "Level": "0",
+   "Opcode": "0",
+   "ProcessID": "664",
+   "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+   "Task": "13571",
+   "ThreadID": "724",
+   "Version": "0",
+   "ActivityID": "{6b2d9b8a-8b61-0001-079c-2d6b618bdd01}",
+   "RuleId": "PlayTo-QWave-In-UDP-PlayToScope",
+   "RuleAttr": "Remote Addresses"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "USER_RESOURCE_CREATION",
+   "event_timestamp": "2026-12-14T00:24:06.654783Z",
+   "log_type": "WINEVTLOG",
+   "vendor_name": "Microsoft",
+   "product_name": "Microsoft-Windows-Security-Auditing",
+   "product_event_type": "5142",
+   "product_log_id": "391512"
+  },
+  "principal": {
+   "hostname": "WS01.lab.local",
+   "user": {
+    "userid": "WS01$",
+    "windows_sid": "S-1-5-18"
+   },
+   "administrative_domain": "LAB"
+  },
+  "target": {
+   "resource": {
+    "name": "\\\\*\\ADMIN$"
+   },
+   "file": {
+    "full_path": "C:\\Windows"
+   }
+  },
+  "additional": {
+   "Channel": "Security",
+   "Keywords": "0x8020000000000000",
+   "Level": "0",
+   "Opcode": "0",
+   "ProcessID": "4",
+   "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+   "Task": "12808",
+   "ThreadID": "116",
+   "Version": "0",
+   "SubjectLogonId": "0x3e7"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "GENERIC_EVENT",
+   "event_timestamp": "2026-12-14T00:28:54.506100Z",
+   "log_type": "WINEVTLOG",
+   "vendor_name": "Microsoft",
+   "product_name": "Microsoft-Windows-Security-Auditing",
+   "product_event_type": "4610",
+   "product_log_id": "392855"
+  },
+  "principal": {
+   "hostname": "WS01.lab.local"
+  },
+  "additional": {
+   "Channel": "Security",
+   "Keywords": "0x8020000000000000",
+   "Level": "0",
+   "Opcode": "0",
+   "ProcessID": "664",
+   "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+   "Task": "12289",
+   "ThreadID": "668",
+   "Version": "0",
+   "ActivityID": "{18081910-8b62-0001-9119-0818628bdd01}",
+   "AuthenticationPackageName": "C:\\Windows\\system32\\msv1_0.DLL : MICROSOFT_AUTHENTICATION_PACKAGE_V1_0"
+  }
+ }
+]

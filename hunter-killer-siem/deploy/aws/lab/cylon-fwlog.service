@@ -1,0 +1,10 @@
+[Unit]
+Description=Cylon connection logging (iptables LOG, never blocks)
+After=network-online.target
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh /usr/local/sbin/cylon-fwlog.sh start
+ExecStop=/bin/sh /usr/local/sbin/cylon-fwlog.sh stop
+[Install]
+WantedBy=multi-user.target

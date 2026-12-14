@@ -1,0 +1,21 @@
+[Unit]
+Description=Cylon SIEM (Hunter-Killer): web pages and syslog listener on 127.0.0.1 only
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=cylon
+Group=cylon
+EnvironmentFile=/etc/cylon/cylon.env
+WorkingDirectory=/opt/cylon/app
+ExecStart=/opt/cylon/venv/bin/python -m hunter_killer serve
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/cylon
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,3 @@
+# Put this as the FIRST line of /etc/rsyslog.conf (setup.sh does it): big Windows events must fit,
+# and the size must be set before any input module loads.
+global(maxMessageSize="64k")

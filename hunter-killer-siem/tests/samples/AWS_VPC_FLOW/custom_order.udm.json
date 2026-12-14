@@ -1,0 +1,94 @@
+[
+  {
+    "metadata": {
+      "event_type": "NETWORK_CONNECTION",
+      "event_timestamp": "2026-12-10T05:10:00Z",
+      "log_type": "AWS_VPC_FLOW",
+      "vendor_name": "AMAZON",
+      "product_name": "AWS VPC Flow"
+    },
+    "principal": {
+      "ip": [
+        "10.0.0.50"
+      ],
+      "port": 40211
+    },
+    "target": {
+      "ip": [
+        "10.0.2.20"
+      ],
+      "port": 443,
+      "resource": {
+        "name": "i-REDACTED",
+        "resource_type": "VIRTUAL_MACHINE"
+      }
+    },
+    "intermediary": {
+      "ip": [
+        "198.51.100.23"
+      ]
+    },
+    "network": {
+      "ip_protocol": "TCP",
+      "direction": "INBOUND",
+      "sent_bytes": 5120,
+      "sent_packets": 12
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "additional": {
+      "log-status": "OK",
+      "vpc-id": "vpc-REDACTED",
+      "tcp-flags": "2",
+      "version": "5",
+      "end": "1796879460"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_CONNECTION",
+      "event_timestamp": "2026-12-10T05:11:00Z",
+      "log_type": "AWS_VPC_FLOW",
+      "vendor_name": "AMAZON",
+      "product_name": "AWS VPC Flow"
+    },
+    "principal": {
+      "ip": [
+        "10.0.2.20"
+      ],
+      "port": 443
+    },
+    "target": {
+      "ip": [
+        "198.51.100.23"
+      ],
+      "port": 40211
+    },
+    "network": {
+      "ip_protocol": "TCP",
+      "direction": "OUTBOUND",
+      "sent_bytes": 18432,
+      "sent_packets": 14
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "additional": {
+      "log-status": "OK",
+      "vpc-id": "vpc-REDACTED",
+      "tcp-flags": "19",
+      "traffic-path": "1",
+      "version": "5",
+      "end": "1796879520"
+    }
+  }
+]

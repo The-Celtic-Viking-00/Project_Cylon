@@ -1,0 +1,49 @@
+[
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-09T22:20:01Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sshd",
+      "product_event_type": "pam_session_opened",
+      "description": "Dec  9 22:20:01 web1 sshd[4200]: pam_unix(sshd:session): session opened for user don(uid=1000) by (uid=0)"
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "sshd",
+      "process": {
+        "pid": "4200"
+      }
+    },
+    "target": {
+      "user": {
+        "userid": "don"
+      }
+    },
+    "additional": {
+      "uid": "1000"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGOUT",
+      "event_timestamp": "2026-12-09T23:10:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sshd",
+      "product_event_type": "pam_session_closed",
+      "description": "Dec  9 23:10:00 web1 sshd[4200]: pam_unix(sshd:session): session closed for user don"
+    },
+    "target": {
+      "hostname": "web1",
+      "application": "sshd",
+      "process": {
+        "pid": "4200"
+      },
+      "user": {
+        "userid": "don"
+      }
+    }
+  }
+]

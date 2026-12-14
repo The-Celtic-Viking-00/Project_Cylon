@@ -1,0 +1,941 @@
+{
+    "SecurityGroups": [
+        {
+            "GroupId": "sg-REDACTED",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "00_Kill_Chain_00"
+                },
+                {
+                    "Key": "ManagedBy",
+                    "Value": "terraform"
+                }
+            ],
+            "VpcId": "vpc-REDACTED",
+            "SecurityGroupArn": "arn:aws:ec2:us-east-2:ACCOUNT_ID:security-group/sg-REDACTED",
+            "OwnerId": "ACCOUNT_ID",
+            "GroupName": "Corp-Internal-SG",
+            "Description": "Managed by Terraform",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "Description": "Allow all internal VPC traffic (AD, SIEM agents, attacks)",
+                            "CidrIp": "10.0.0.0/16"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ]
+        },
+        {
+            "GroupId": "sg-REDACTED",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "cylon-lab"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "Vuln-SG"
+                }
+            ],
+            "VpcId": "vpc-REDACTED",
+            "SecurityGroupArn": "arn:aws:ec2:us-east-2:ACCOUNT_ID:security-group/sg-REDACTED",
+            "OwnerId": "ACCOUNT_ID",
+            "GroupName": "Vuln-SG",
+            "Description": "Vulnerable zone (10.0.5.0/24): deliberately vulnerable lab servers",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "Description": "Whole lab VPC",
+                            "CidrIp": "10.0.0.0/16"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ]
+        },
+        {
+            "GroupId": "sg-REDACTED",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Name",
+                    "Value": "Mgmt-SG"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "cylon-lab"
+                }
+            ],
+            "VpcId": "vpc-REDACTED",
+            "SecurityGroupArn": "arn:aws:ec2:us-east-2:ACCOUNT_ID:security-group/sg-REDACTED",
+            "OwnerId": "ACCOUNT_ID",
+            "GroupName": "Mgmt-SG",
+            "Description": "Management zone (10.0.6.0/24): log collection, EDR, packet sensor",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 514,
+                    "ToPort": 514,
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "Description": "Syslog",
+                            "CidrIp": "10.0.0.0/16"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 8000,
+                    "ToPort": 8000,
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "Description": "Velociraptor clients",
+                            "CidrIp": "10.0.0.0/16"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 1514,
+                    "ToPort": 1515,
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "Description": "Wazuh agents",
+                            "CidrIp": "10.0.0.0/16"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "udp",
+                    "FromPort": 4789,
+                    "ToPort": 4789,
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "Description": "VXLAN traffic mirroring to packet sensor",
+                            "CidrIp": "10.0.0.0/16"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 5515,
+                    "ToPort": 5515,
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "Description": "Windows event forwarder",
+                            "CidrIp": "10.0.0.0/16"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "udp",
+                    "FromPort": 514,
+                    "ToPort": 514,
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "Description": "Syslog",
+                            "CidrIp": "10.0.0.0/16"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ]
+        },
+        {
+            "GroupId": "sg-REDACTED",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Name",
+                    "Value": "CYLON01-SG"
+                },
+                {
+                    "Key": "ManagedBy",
+                    "Value": "Claude"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "Cylon"
+                }
+            ],
+            "VpcId": "vpc-REDACTED",
+            "SecurityGroupArn": "arn:aws:ec2:us-east-2:ACCOUNT_ID:security-group/sg-REDACTED",
+            "OwnerId": "ACCOUNT_ID",
+            "GroupName": "CYLON01-SG",
+            "Description": "Cylon SIEM: syslog and Windows event logs from lab machines only; no web access",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 514,
+                    "ToPort": 514,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Corp-Internal lab machines",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        },
+                        {
+                            "Description": "Attacker lab machines",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 5515,
+                    "ToPort": 5515,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Corp-Internal lab machines",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        },
+                        {
+                            "Description": "Attacker lab machines",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "udp",
+                    "FromPort": 514,
+                    "ToPort": 514,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Corp-Internal lab machines",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        },
+                        {
+                            "Description": "Attacker lab machines",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ]
+        },
+        {
+            "GroupId": "sg-REDACTED",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Name",
+                    "Value": "DMZ-SG"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "cylon-lab"
+                }
+            ],
+            "VpcId": "vpc-REDACTED",
+            "SecurityGroupArn": "arn:aws:ec2:us-east-2:ACCOUNT_ID:security-group/sg-REDACTED",
+            "OwnerId": "ACCOUNT_ID",
+            "GroupName": "DMZ-SG",
+            "Description": "DMZ zone (10.0.4.0/24): web servers reachable on 80/443",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 80,
+                    "ToPort": 80,
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "Description": "HTTP from the VPC",
+                            "CidrIp": "10.0.0.0/16"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Management zone",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 443,
+                    "ToPort": 443,
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "Description": "HTTPS from the VPC",
+                            "CidrIp": "10.0.0.0/16"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ]
+        },
+        {
+            "GroupId": "sg-REDACTED",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "cylon-lab"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "Servers-SG"
+                }
+            ],
+            "VpcId": "vpc-REDACTED",
+            "SecurityGroupArn": "arn:aws:ec2:us-east-2:ACCOUNT_ID:security-group/sg-REDACTED",
+            "OwnerId": "ACCOUNT_ID",
+            "GroupName": "Servers-SG",
+            "Description": "Servers zone (10.0.2.0/24): AD, file, SQL, web servers",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 80,
+                    "ToPort": 80,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Workstations: HTTP",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 1433,
+                    "ToPort": 1433,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Workstations: SQL Server",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        },
+                        {
+                            "Description": "DMZ: SQL Server",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "udp",
+                    "FromPort": 464,
+                    "ToPort": 464,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Workstations: Kerberos password",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 464,
+                    "ToPort": 464,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Workstations: Kerberos password",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 49152,
+                    "ToPort": 65535,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Workstations: RPC dynamic",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "udp",
+                    "FromPort": 389,
+                    "ToPort": 389,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Workstations: LDAP",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        },
+                        {
+                            "Description": "DMZ: LDAP",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "udp",
+                    "FromPort": 53,
+                    "ToPort": 53,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Workstations: DNS",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        },
+                        {
+                            "Description": "DMZ: DNS",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 389,
+                    "ToPort": 389,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Workstations: LDAP",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        },
+                        {
+                            "Description": "DMZ: LDAP",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 3389,
+                    "ToPort": 3389,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Workstations: RDP",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 443,
+                    "ToPort": 443,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Workstations: HTTPS",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 445,
+                    "ToPort": 445,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Workstations: SMB",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 5985,
+                    "ToPort": 5986,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Workstations: WinRM",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 3268,
+                    "ToPort": 3269,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Workstations: Global catalog",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 88,
+                    "ToPort": 88,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Workstations: Kerberos",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        },
+                        {
+                            "Description": "DMZ: Kerberos",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 137,
+                    "ToPort": 139,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Workstations: NetBIOS",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Servers to servers",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        },
+                        {
+                            "Description": "Management zone",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        },
+                        {
+                            "Description": "Attacker (intruder inside)",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "udp",
+                    "FromPort": 137,
+                    "ToPort": 139,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Workstations: NetBIOS",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 135,
+                    "ToPort": 135,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Workstations: RPC endpoint mapper",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 636,
+                    "ToPort": 636,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Workstations: LDAPS",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 53,
+                    "ToPort": 53,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Workstations: DNS",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        },
+                        {
+                            "Description": "DMZ: DNS",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "udp",
+                    "FromPort": 88,
+                    "ToPort": 88,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Workstations: Kerberos",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        },
+                        {
+                            "Description": "DMZ: Kerberos",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ]
+        },
+        {
+            "GroupId": "sg-REDACTED",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "ManagedBy",
+                    "Value": "terraform"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "00_Kill_Chain_00"
+                }
+            ],
+            "VpcId": "vpc-REDACTED",
+            "SecurityGroupArn": "arn:aws:ec2:us-east-2:ACCOUNT_ID:security-group/sg-REDACTED",
+            "OwnerId": "ACCOUNT_ID",
+            "GroupName": "Attacker-SG",
+            "Description": "Managed by Terraform",
+            "IpPermissions": []
+        },
+        {
+            "GroupId": "sg-REDACTED",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Name",
+                    "Value": "Workstations-SG"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "cylon-lab"
+                }
+            ],
+            "VpcId": "vpc-REDACTED",
+            "SecurityGroupArn": "arn:aws:ec2:us-east-2:ACCOUNT_ID:security-group/sg-REDACTED",
+            "OwnerId": "ACCOUNT_ID",
+            "GroupName": "Workstations-SG",
+            "Description": "Workstations zone (10.0.3.0/24): staff PCs",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Workstations to workstations",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        },
+                        {
+                            "Description": "Management zone",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        },
+                        {
+                            "Description": "Attacker (intruder inside)",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 445,
+                    "ToPort": 445,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Servers: SMB",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 3389,
+                    "ToPort": 3389,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Servers: RDP",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 5985,
+                    "ToPort": 5986,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Servers: WinRM",
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ]
+        },
+        {
+            "GroupId": "sg-REDACTED",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "VpcId": "vpc-REDACTED",
+            "SecurityGroupArn": "arn:aws:ec2:us-east-2:ACCOUNT_ID:security-group/sg-REDACTED",
+            "OwnerId": "ACCOUNT_ID",
+            "GroupName": "default",
+            "Description": "default VPC security group",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [
+                        {
+                            "UserId": "ACCOUNT_ID",
+                            "GroupId": "sg-REDACTED"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ]
+        }
+    ]
+}

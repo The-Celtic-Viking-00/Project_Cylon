@@ -1,0 +1,11 @@
+# /etc/logrotate.d/velociraptor-cylon on SIEM01: Custom.Cylon.Rows output, 14 days.
+# copytruncate: Velociraptor keeps the file open (write_jsonl append), so it is emptied in place.
+/var/lib/velociraptor-cylon/rows.json {
+    daily
+    rotate 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+}

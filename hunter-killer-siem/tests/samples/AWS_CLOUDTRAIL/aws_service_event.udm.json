@@ -1,0 +1,41 @@
+[
+  {
+    "metadata": {
+      "event_type": "USER_RESOURCE_ACCESS",
+      "event_timestamp": "2026-12-10T03:45:00Z",
+      "log_type": "AWS_CLOUDTRAIL",
+      "vendor_name": "AMAZON",
+      "product_name": "AWS CloudTrail",
+      "product_event_type": "AssumeRole",
+      "product_log_id": "aaaaaaaa-bbbb-cccc-dddd-000000000018"
+    },
+    "principal": {
+      "application": "ec2.amazonaws.com",
+      "hostname": "ec2.amazonaws.com"
+    },
+    "target": {
+      "application": "sts.amazonaws.com",
+      "location": {
+        "name": "us-east-1"
+      }
+    },
+    "network": {
+      "http": {
+        "user_agent": "ec2.amazonaws.com"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "additional": {
+      "recipientAccountId": "111122223333",
+      "readOnly": "true",
+      "eventType": "AwsApiCall",
+      "requestParameters": "{\"roleArn\":\"arn:aws:iam::111122223333:role/WebServerRole\",\"roleSessionName\":\"i-REDACTED\"}"
+    }
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEID00000001",
+        "arn": "arn:aws:iam::111122223333:user/alice-admin",
+        "accountId": "111122223333",
+        "accessKeyId": "AKIAEXAMPLEKEY000001",
+        "userName": "alice-admin"
+      },
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.10",
+      "userAgent": "aws-cli/2.15.0 Python/3.11.6 Darwin/23.1 exe/x86_64",
+      "responseElements": null,
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "111122223333",
+      "eventCategory": "Management",
+      "eventID": "aaaaaaaa-bbbb-cccc-dddd-000000000023",
+      "eventTime": "2026-12-10T03:49:30Z",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "DeleteFunction20150331",
+      "requestParameters": {
+        "functionName": "example-function"
+      }
+    }
+  ]
+}

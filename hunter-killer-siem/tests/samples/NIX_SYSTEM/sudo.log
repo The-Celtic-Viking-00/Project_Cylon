@@ -1,0 +1,4 @@
+Dec  9 22:40:00 web1 sudo:      don : TTY=pts/0 ; PWD=/home/don ; USER=root ; COMMAND=/usr/bin/apt update
+Dec  9 22:40:00 web1 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by don(uid=1000)
+Dec  9 22:41:00 web1 sudo:      don : 3 incorrect password attempts ; TTY=pts/0 ; PWD=/home/don ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow
+Dec  9 22:42:00 web1 sudo:    guest : user NOT in sudoers ; TTY=pts/1 ; PWD=/home/guest ; USER=root ; COMMAND=/bin/bash

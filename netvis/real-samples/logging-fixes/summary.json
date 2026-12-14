@@ -1,0 +1,70 @@
+{
+ "Security 4625": {
+  "parsed": 3,
+  "event_type USER_LOGIN": 3
+ },
+ "Security 4720": {
+  "parsed": 1,
+  "event_type USER_CREATION": 1
+ },
+ "Security 4722": {
+  "parsed": 1,
+  "event_type USER_CHANGE_PERMISSIONS": 1
+ },
+ "Security 4726": {
+  "parsed": 1,
+  "event_type USER_DELETION": 1
+ },
+ "Security 4728": {
+  "parsed": 1,
+  "event_type GROUP_MODIFICATION": 1
+ },
+ "Security 4729": {
+  "parsed": 1,
+  "event_type GROUP_MODIFICATION": 1
+ },
+ "Security 4732": {
+  "parsed": 1,
+  "event_type GROUP_MODIFICATION": 1
+ },
+ "Security 4733": {
+  "parsed": 1,
+  "event_type GROUP_MODIFICATION": 1
+ },
+ "Security 4738": {
+  "parsed": 1,
+  "event_type USER_CHANGE_PERMISSIONS": 1
+ },
+ "Security 5140": {
+  "parsed": 7,
+  "event_type USER_RESOURCE_ACCESS": 7
+ },
+ "Security 5145": {
+  "parsed": 5,
+  "event_type USER_RESOURCE_ACCESS": 5
+ },
+ "Sysmon 10": {
+  "parsed": 2,
+  "event_type PROCESS_OPEN": 2
+ },
+ "auditd CYLON01": {
+  "parsed": 2165,
+  "event_type SERVICE_STOP": 10,
+  "event_type PROCESS_LAUNCH": 580,
+  "event_type GENERIC_EVENT": 1246,
+  "generic": 1246,
+  "event_type PROCESS_UNCATEGORIZED": 320,
+  "event_type SERVICE_START": 9
+ },
+ "auditd SIEM01": {
+  "parsed": 466,
+  "event_type GENERIC_EVENT": 276,
+  "generic": 276,
+  "event_type STATUS_STARTUP": 1,
+  "event_type PROCESS_UNCATEGORIZED": 68,
+  "event_type PROCESS_LAUNCH": 105,
+  "event_type SETTING_MODIFICATION": 13,
+  "event_type SERVICE_START": 2,
+  "event_type SERVICE_STOP": 1
+ }
+}

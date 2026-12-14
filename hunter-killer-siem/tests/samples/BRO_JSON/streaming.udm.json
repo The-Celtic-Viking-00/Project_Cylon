@@ -1,0 +1,304 @@
+[
+  {
+    "metadata": {
+      "event_type": "NETWORK_DNS",
+      "event_timestamp": "2026-12-13T17:43:10.250000Z",
+      "log_type": "BRO_JSON",
+      "vendor_name": "Zeek",
+      "product_name": "Zeek",
+      "product_event_type": "dns",
+      "description": "{\"_path\":\"dns\",\"_write_ts\":\"2026-12-13T17:43:10.251Z\",\"ts\":1797183790.25,\"uid\":\"C9yX1kq2lF0aN3vB7e\",\"id.orig_h\":\"10.0.2.30\",\"id.orig_p\":40112,\"id.resp_h\":\"10.0.0.2\",\"id.resp_p\":53,\"proto\":\"udp\",\"trans_id\":4242,\"rtt\":0.0011,\"query\":\"updates.example.org\",\"qclass\":1,\"qclass_name\":\"C_INTERNET\",\"qtype\":1,\"qtype_name\":\"A\",\"rcode\":0,\"rcode_name\":\"NOERROR\",\"AA\":false,\"TC\":false,\"RD\":true,\"RA\":true,\"Z\":0,\"answers\":[\"203.0.113.80\"],\"TTLs\":[300.0],\"rejected\":false}"
+    },
+    "principal": {
+      "ip": [
+        "10.0.2.30"
+      ],
+      "port": 40112
+    },
+    "target": {
+      "ip": [
+        "10.0.0.2"
+      ],
+      "port": 53
+    },
+    "network": {
+      "ip_protocol": "UDP",
+      "session_id": "C9yX1kq2lF0aN3vB7e",
+      "dns": {
+        "questions": [
+          {
+            "name": "updates.example.org",
+            "type": 1
+          }
+        ],
+        "answers": [
+          {
+            "data": "203.0.113.80"
+          }
+        ],
+        "response_code": 0
+      }
+    },
+    "additional": {
+      "_write_ts": "2026-12-13T17:43:10.251Z",
+      "trans_id": "4242",
+      "rtt": "0.0011",
+      "qclass": "1",
+      "qclass_name": "C_INTERNET",
+      "qtype_name": "A",
+      "rcode_name": "NOERROR",
+      "AA": "false",
+      "TC": "false",
+      "RD": "true",
+      "RA": "true",
+      "Z": "0",
+      "answers": "[\"203.0.113.80\"]",
+      "TTLs": "[300.0]",
+      "rejected": "false"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_HTTP",
+      "event_timestamp": "2026-12-13T17:44:01.750000Z",
+      "log_type": "BRO_JSON",
+      "vendor_name": "Zeek",
+      "product_name": "Zeek",
+      "product_event_type": "http",
+      "description": "{\"_path\":\"http\",\"ts\":1797183841.75,\"uid\":\"CHt1Jq9Lm2Np4Rs6Tu\",\"id.orig_h\":\"10.0.1.10\",\"id.orig_p\":52011,\"id.resp_h\":\"10.0.2.30\",\"id.resp_p\":80,\"trans_depth\":1,\"method\":\"GET\",\"host\":\"10.0.2.30\",\"uri\":\"/index.php?id=1%27%20OR%201=1--\",\"version\":\"1.1\",\"user_agent\":\"sqlmap/1.8.2#stable (https://sqlmap.org)\",\"request_body_len\":0,\"response_body_len\":512,\"status_code\":500,\"status_msg\":\"Internal Server Error\",\"tags\":[],\"resp_mime_types\":[\"text/html\"]}"
+    },
+    "principal": {
+      "ip": [
+        "10.0.1.10"
+      ],
+      "port": 52011
+    },
+    "target": {
+      "ip": [
+        "10.0.2.30"
+      ],
+      "port": 80,
+      "hostname": "10.0.2.30",
+      "url": "/index.php?id=1%27%20OR%201=1--"
+    },
+    "network": {
+      "session_id": "CHt1Jq9Lm2Np4Rs6Tu",
+      "http": {
+        "method": "GET",
+        "user_agent": "sqlmap/1.8.2#stable (https://sqlmap.org)",
+        "response_code": 500
+      }
+    },
+    "additional": {
+      "trans_depth": "1",
+      "version": "1.1",
+      "request_body_len": "0",
+      "response_body_len": "512",
+      "status_msg": "Internal Server Error",
+      "tags": "[]",
+      "resp_mime_types": "[\"text/html\"]"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_CONNECTION",
+      "event_timestamp": "2026-12-13T17:46:30Z",
+      "log_type": "BRO_JSON",
+      "vendor_name": "Zeek",
+      "product_name": "Zeek",
+      "product_event_type": "ssl",
+      "description": "{\"_path\":\"ssl\",\"ts\":1797183990.0,\"uid\":\"CHz8tq1nVb3sW0pK2a\",\"id.orig_h\":\"10.0.2.30\",\"id.orig_p\":48210,\"id.resp_h\":\"198.51.100.66\",\"id.resp_p\":443,\"version\":\"TLSv13\",\"cipher\":\"TLS_AES_128_GCM_SHA256\",\"curve\":\"x25519\",\"server_name\":\"c2.example.net\",\"resumed\":false,\"established\":true,\"ssl_history\":\"CsiI\",\"ja3\":\"e7d705a3286e19ea42f587b344ee6865\",\"ja3s\":\"f4febc55ea12b31ae17cfb7e614afda8\"}"
+    },
+    "principal": {
+      "ip": [
+        "10.0.2.30"
+      ],
+      "port": 48210
+    },
+    "target": {
+      "ip": [
+        "198.51.100.66"
+      ],
+      "port": 443
+    },
+    "network": {
+      "session_id": "CHz8tq1nVb3sW0pK2a",
+      "tls": {
+        "version": "TLSv13",
+        "client": {
+          "server_name": "c2.example.net",
+          "ja3": "e7d705a3286e19ea42f587b344ee6865"
+        },
+        "server": {
+          "ja3s": "f4febc55ea12b31ae17cfb7e614afda8"
+        }
+      }
+    },
+    "additional": {
+      "cipher": "TLS_AES_128_GCM_SHA256",
+      "curve": "x25519",
+      "resumed": "false",
+      "established": "true",
+      "ssl_history": "CsiI"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_CONNECTION",
+      "event_timestamp": "2026-12-13T17:41:09.551000Z",
+      "log_type": "BRO_JSON",
+      "vendor_name": "Zeek",
+      "product_name": "Zeek",
+      "product_event_type": "ssh",
+      "description": "{\"_path\":\"ssh\",\"ts\":1797183669.551,\"uid\":\"CsWbRg3xKtCvd4Fqj5\",\"id.orig_h\":\"10.0.1.10\",\"id.orig_p\":51544,\"id.resp_h\":\"10.0.2.30\",\"id.resp_p\":22,\"version\":2,\"auth_success\":false,\"auth_attempts\":6,\"direction\":\"INBOUND\",\"client\":\"SSH-2.0-libssh2_1.11.0\",\"server\":\"SSH-2.0-OpenSSH_9.6p1\",\"cipher_alg\":\"aes256-gcm@openssh.com\",\"community_id\":\"1:Xn3Jd2c8vZr1Q0b8mUe0aYv3k1s=\"}"
+    },
+    "principal": {
+      "ip": [
+        "10.0.1.10"
+      ],
+      "port": 51544
+    },
+    "target": {
+      "ip": [
+        "10.0.2.30"
+      ],
+      "port": 22
+    },
+    "network": {
+      "application_protocol": "SSH",
+      "session_id": "CsWbRg3xKtCvd4Fqj5",
+      "community_id": "1:Xn3Jd2c8vZr1Q0b8mUe0aYv3k1s="
+    },
+    "security_result": [
+      {
+        "action": [
+          "BLOCK"
+        ]
+      }
+    ],
+    "additional": {
+      "version": "2",
+      "auth_attempts": "6",
+      "direction": "INBOUND",
+      "client": "SSH-2.0-libssh2_1.11.0",
+      "server": "SSH-2.0-OpenSSH_9.6p1",
+      "cipher_alg": "aes256-gcm@openssh.com"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-13T17:45:00Z",
+      "log_type": "BRO_JSON",
+      "vendor_name": "Zeek",
+      "product_name": "Zeek",
+      "product_event_type": "notice",
+      "description": "{\"_path\":\"notice\",\"ts\":1797183900.0,\"note\":\"Scan::Port_Scan\",\"msg\":\"10.0.1.10 scanned at least 15 unique ports of host 10.0.2.20 in 0m2s\",\"sub\":\"local\",\"src\":\"10.0.1.10\",\"dst\":\"10.0.2.20\",\"p\":445,\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0,\"_node_name\":\"lnx01-zeek\"}"
+    },
+    "principal": {
+      "ip": [
+        "10.0.1.10"
+      ]
+    },
+    "target": {
+      "ip": [
+        "10.0.2.20"
+      ],
+      "port": 445
+    },
+    "observer": {
+      "hostname": "lnx01-zeek"
+    },
+    "security_result": [
+      {
+        "rule_name": "Scan::Port_Scan",
+        "summary": "10.0.1.10 scanned at least 15 unique ports of host 10.0.2.20 in 0m2s",
+        "description": "local"
+      }
+    ],
+    "additional": {
+      "actions": "[\"Notice::ACTION_LOG\"]",
+      "suppress_for": "3600.0"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-13T17:40:58.500000Z",
+      "log_type": "BRO_JSON",
+      "vendor_name": "Zeek",
+      "product_name": "Zeek",
+      "product_event_type": "weird",
+      "description": "{\"_path\":\"weird\",\"ts\":1797183658.5,\"uid\":\"CWd3Fg5Hj7Kl9Zx1Cv\",\"id.orig_h\":\"10.0.1.10\",\"id.orig_p\":4444,\"id.resp_h\":\"10.0.2.30\",\"id.resp_p\":22,\"name\":\"bad_TCP_checksum\",\"notice\":false,\"peer\":\"zeek\",\"source\":\"TCP\"}"
+    },
+    "principal": {
+      "ip": [
+        "10.0.1.10"
+      ],
+      "port": 4444
+    },
+    "target": {
+      "ip": [
+        "10.0.2.30"
+      ],
+      "port": 22
+    },
+    "network": {
+      "session_id": "CWd3Fg5Hj7Kl9Zx1Cv"
+    },
+    "additional": {
+      "name": "bad_TCP_checksum",
+      "notice": "false",
+      "peer": "zeek",
+      "source": "TCP"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-13T17:46:30Z",
+      "log_type": "BRO_JSON",
+      "vendor_name": "Zeek",
+      "product_name": "Zeek",
+      "description": "{\"_path\":\"Bad Path!\",\"ts\":1797183990.0,\"id.orig_h\":\"10.0.1.10\",\"id.resp_h\":\"10.0.2.30\"}"
+    },
+    "principal": {
+      "ip": [
+        "10.0.1.10"
+      ]
+    },
+    "target": {
+      "ip": [
+        "10.0.2.30"
+      ]
+    },
+    "additional": {
+      "_path": "Bad Path!"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-13T17:46:35Z",
+      "log_type": "BRO_JSON",
+      "vendor_name": "Zeek",
+      "product_name": "Zeek",
+      "product_event_type": "notice",
+      "description": "{\"_path\":\"notice\",\"ts\":1797183995.0,\"note\":\"Scan::Address_Scan\",\"msg\":\"10.0.1.10 scanned at least 25 unique hosts on port 22/tcp in 0m4s\",\"src\":\"10.0.1.10\",\"dst\":\"not-an-address\"}"
+    },
+    "principal": {
+      "ip": [
+        "10.0.1.10"
+      ]
+    },
+    "security_result": [
+      {
+        "rule_name": "Scan::Address_Scan",
+        "summary": "10.0.1.10 scanned at least 25 unique hosts on port 22/tcp in 0m4s"
+      }
+    ],
+    "additional": {
+      "dst": "not-an-address"
+    }
+  }
+]

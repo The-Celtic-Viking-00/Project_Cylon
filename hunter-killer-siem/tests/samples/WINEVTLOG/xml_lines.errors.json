@@ -1,0 +1,14 @@
+[
+  [
+    4,
+    "line is not well-formed XML: no element found: line 1, column 109"
+  ],
+  [
+    5,
+    "XML with a DTD or entities is refused (they can expand without end)"
+  ],
+  [
+    6,
+    "'TargetUserName' is given twice"
+  ]
+]

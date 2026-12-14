@@ -1,0 +1,200 @@
+== by payload kind ==
+### sysmon-linux XML
+<14>2026-12-13T02:27:02.156760+00:00 ip-10-0-2-30 sysmon: <Event><System><Provider Name="Linux-Sysmon" Guid="{ff032593-a8d3-4f13-b0d6-01fc615a0f97}"/><EventID>11</EventID><Version>2</Version><Level>4</Level><Task>11</Task><Opcode>0</Opcode><Keywords>0x8000000000000000</Keywords><TimeCreated SystemTime="2026-12-13T02:27:02.156430000Z"/><EventRecordID>74128</EventRecordID><Correlation/><Execution ProcessID="769" ThreadID="769"/><Channel>Linux-Sysmon/Operational</Channel><Computer>ip-10-0-2-30</Computer><Security UserId="0"/></System><EventData><Data Name="RuleName">-</Data><Data Name="UtcTime">2026-12-13 02:27:02.161</Data><Data Name="ProcessGuid">{ec2e93c7-fd9d-6b1d-b4a3-4b0000000000}</Data><Data Name="ProcessId">764</Data><Data Name="Image">/var/ossec/bin/wazuh-agentd</Data><Data Name="TargetFilename">/var/ossec/var/run/wazuh-agentd.state.temp</Data><Data Name="CreationUtcTime">2026-12-13 02:27:02.161</Data><Data Name="User">wazuh</Data></EventData></Event>
+
+### velociraptor
+<30>2026-12-13T02:27:00.664863+00:00 ip-10-0-2-50 velociraptor[446]: [DEBUG] 2026-12-13T02:27:00Z Received a post of length 851 from 10.0.2.20:49694 (C.6bc2fc9d7fa0da00)
+
+### auditd / augenrules / audisp
+<29>1 2026-12-13T07:40:28.575203+00:00 kali auditd 715 - -  No plugins found, not dispatching events
+
+### kernel audit
+<6>1 2026-12-13T07:40:28.579618+00:00 kali kernel - - -  audit: initializing netlink subsys (disabled)
+
+### cron
+<86>2026-12-13T03:10:01.250136+00:00 ip-10-0-2-60 CRON[27904]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+
+### systemd
+<30>2026-12-13T02:21:16.427337+00:00 ip-10-0-2-30 systemd[1]: Starting Cleanup of Temporary Directories...
+
+### systemd-logind
+<38>2026-12-13T02:36:10.405262+00:00 ip-10-0-1-10 systemd-logind[473]: Power key pressed.
+
+### sshd
+<38>2026-12-13T02:36:10.507348+00:00 ip-10-0-1-10 sshd[955]: Received signal 15; terminating.
+
+### sudo
+<85>2026-12-13T02:09:58.411140+00:00 ip-10-0-2-60 sudo:     root : PWD=REDACTED ; USER=cylon ; COMMAND=/opt/cylon/feeder.sh backfill 30
+
+### docker/containerd
+<30>2026-12-13T02:36:10.486148+00:00 ip-10-0-1-10 dockerd[910]: time="2026-12-13T02:36:10.480884659Z" level=info msg="Processing signal 'terminated'"
+
+### opensearch
+<30>1 2026-12-13T07:39:01.266655+00:00 ip-10-0-2-50 opensearch-dashboards 449 - -  {"type":"log","@timestamp":"2026-12-13T07:39:01Z","tags":["error","opensearch","data"],"pid":449,"message":"[ResponseError]: Response Error"}
+
+== one line per program ==
+### (systemd)
+<86>1 2026-12-13T07:40:34.456411+00:00 kali (systemd) - - -  pam_unix(systemd-user:session): session opened for user root(uid=0) by root(uid=0)
+
+### (udev-worker)
+<28>1 2026-12-13T07:40:28.575014+00:00 kali (udev-worker) 673 - -  eth0: Could not set WakeOnLan to off, ignoring: Operation not supported
+
+### 50-motd-news
+<30>2026-12-13T02:15:49.212482+00:00 ip-10-0-2-50 50-motd-news[3372]:  * Ubuntu Pro delivers the most comprehensive open source security and
+
+### CRON
+<86>2026-12-13T03:10:01.250136+00:00 ip-10-0-2-60 CRON[27904]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+
+### acpid
+<30>1 2026-12-13T07:38:14.151228+00:00 ip-10-0-2-50 acpid - - -  starting up with netlink and the input layer
+
+### amazon-ssm-agent
+<30>2026-12-13T02:27:36.752656+00:00 kali amazon-ssm-agent[827]: 2026-12-13 02:27:36.7521 INFO [CredentialRefresher] Next credential rotation will be in 10.999855032433333 minutes
+
+### amazon-ssm-agent.amazon-ssm-agen
+<30>2026-12-13T02:27:23.973893+00:00 ip-10-0-2-30 amazon-ssm-agent.amazon-ssm-agen 2026-12-13 02:27:23.9734 INFO [CredentialRefresher] Next credential rotation will be in 9.0000171417 minutes
+
+### amazon-ssm-agent.amazon-ssm-agent
+<30>1 2026-12-13T07:42:17.088664+00:00 ip-10-0-2-50 amazon-ssm-agent.amazon-ssm-agent 442 - -  2026-12-13 07:42:17.0864 INFO [CredentialRefresher] Next credential rotation will be in 26.000599570966667 minutes
+
+### apparmor.systemd
+<30>1 2026-12-13T07:38:14.150844+00:00 ip-10-0-2-50 apparmor.systemd 305 - -  Restarting AppArmor
+
+### apport
+<30>2026-12-13T02:36:10.668000+00:00 ip-10-0-2-30 apport[1983]:  * Stopping automatic crash report generation: apport
+
+### auditd
+<29>1 2026-12-13T07:40:28.575203+00:00 kali auditd 715 - -  No plugins found, not dispatching events
+
+### augenrules
+<30>1 2026-12-13T07:40:28.575223+00:00 kali augenrules 719 - -  /usr/sbin/augenrules: No change
+
+### blkdeactivate
+<30>2026-12-13T02:36:10.599455+00:00 ip-10-0-2-30 blkdeactivate[1981]: Deactivating block devices:
+
+### chronyd
+<30>2026-12-13T02:36:10.463095+00:00 ip-10-0-1-10 chronyd[580]: chronyd exiting
+
+### cloud-init
+<30>1 2026-12-13T07:40:28.577455+00:00 kali cloud-init 749 - -  Cloud-init v. 25.3 running 'init-local' at Sun, 13 Dec 2026 07:38:17 +0000. Up 7.23 seconds.
+
+### containerd
+<30>1 2026-12-13T07:38:18.019879+00:00 ip-10-0-1-10 containerd 477 - -  time="2026-12-13T07:38:18.018474354Z" level=info msg="starting containerd" revision= version=2.2.1
+
+### cron
+<78>1 2026-12-13T07:38:14.151225+00:00 ip-10-0-2-50 cron 428 - -  (CRON) INFO (pidfile fd = 3)
+
+### dbus-daemon
+<30>1 2026-12-13T07:40:28.579511+00:00 kali dbus-daemon 827 - -  [system] AppArmor D-Bus mediation is enabled
+
+### dhclient
+<30>1 2026-12-13T07:38:14.150919+00:00 ip-10-0-2-50 dhclient 350 - -  Internet Systems Consortium DHCP Client 4.4.1
+
+### dhcpcd
+<30>1 2026-12-13T07:40:28.577460+00:00 kali dhcpcd 753 - -  dhcpcd-10.3.0 starting
+
+### dockerd
+<30>2026-12-13T02:36:10.486148+00:00 ip-10-0-1-10 dockerd[910]: time="2026-12-13T02:36:10.480884659Z" level=info msg="Processing signal 'terminated'"
+
+### env
+<30>2026-12-13T02:36:10.799252+00:00 kali env[2369]: Killing wazuh-modulesd...
+
+### hibinit-agent
+<14>1 2026-12-13T07:38:17.531770+00:00 ip-10-0-2-50 hibinit-agent - - -  Effective config: {'log_to_syslog': True, 'log_to_stderr': True, 'mkswap': 'mkswap {swapfile}', 'swapon': 'swapon {swapfile}', 'swapoff': 'swapoff {swapfile}', 'touch_swap': False, 'grub_update': True, 'swap_percentage': 100, 'swap_mb': 4000, 'state_dir': '/var/lib/hibinit-agent'}
+
+### kernel
+<5>1 2026-12-13T07:40:28.579293+00:00 kali kernel - - -  Linux version 6.18.12+kali-cloud-amd64 (devel@kali.org) (x86_64-linux-gnu-gcc-15 (Debian 15.2.0-13) 15.2.0, GNU ld (GNU Binutils for Debian) 2.46) #1 SMP PREEMPT_DYNAMIC Kali 6.18.12-1kali1 (2026-02-25)
+
+### login
+<86>2026-12-13T02:36:10.605100+00:00 kali login: pam_unix(login:session): session closed for user root
+
+### lxd.activate
+<30>1 2026-12-13T07:38:16.525834+00:00 ip-10-0-2-50 lxd.activate 443 - -  => Starting LXD activation
+
+### multipath
+<28>1 2026-12-13T07:38:14.150753+00:00 ip-10-0-2-50 multipath - - -  nvme0n1: uid = uuid.d0f457dc-d4fe-55b5-a7e2-d97bd3ee3382 (sysfs)
+
+### multipathd
+<30>1 2026-12-13T07:38:14.150714+00:00 ip-10-0-2-50 multipathd 208 - -  --------start up--------
+
+### networkd-dispatcher
+<30>1 2026-12-13T07:38:14.479110+00:00 ip-10-0-2-50 networkd-dispatcher 439 - -  No valid path found for iwconfig
+
+### opensearch-dashboards
+<30>1 2026-12-13T07:39:01.266655+00:00 ip-10-0-2-50 opensearch-dashboards 449 - -  {"type":"log","@timestamp":"2026-12-13T07:39:01Z","tags":["error","opensearch","data"],"pid":449,"message":"[ResponseError]: Response Error"}
+
+### polkitd
+<30>1 2026-12-13T07:40:28.805262+00:00 kali polkitd 895 - -  Started polkitd version 126
+
+### python3
+<30>1 2026-12-13T07:38:20.610753+00:00 ip-10-0-1-10 python3 452 - -  2026-12-13 07:38:20 INFO     Using main config from conf/local.yml server.py:275
+
+### root
+<37>2026-12-13T02:12:10.363087+00:00 ip-10-0-2-50 root: cylon-forwarding-test from ip-10-0-2-50
+
+### rsyslogd
+<46>2026-12-13T02:12:10.346489+00:00 ip-10-0-2-50 rsyslogd: [origin software="rsyslogd" swVersion="8.2112.0" x-pid="438" x-info="https://www.rsyslog.com"] rsyslogd was HUPed
+
+### sh
+<30>1 2026-12-13T07:40:28.577908+00:00 kali sh 791 - -  Completed socket interaction for boot stage network
+
+### sm-notify
+<29>1 2026-12-13T07:40:28.579341+00:00 kali sm-notify 824 - -  Version 2.8.5 starting
+
+### snapd
+<30>2026-12-13T02:36:10.485429+00:00 ip-10-0-1-10 snapd[471]: main.go:201: Exiting on terminated signal.
+
+### snapd-apparmor
+<30>1 2026-12-13T07:38:14.151006+00:00 ip-10-0-2-50 snapd-apparmor 334 - -  main.go:145: Loading profiles [/var/lib/snapd/apparmor/profiles/snap-confine.snapd.28332 /var/lib/snapd/apparmor/profiles/snap-update-ns.amazon-ssm-agent /var/lib/snapd/apparmor/profiles/snap-update-ns.lxd /var/lib/snapd/apparmor/profiles/snap.amazon-ssm-agent.amazon-ssm-agent /var/lib/snapd/apparmor/profiles/snap.amazon-ssm-agent.ssm-cli /var/lib/snapd/apparmor/profiles/snap.lxd.activate /var/lib/snapd/apparmor/profiles/snap.lxd.benchmark /var/lib/snapd/apparmor/profiles/snap.lxd.buginfo /var/lib/snapd/apparmor/profiles/snap.lxd.check-kernel /var/lib/snapd/apparmor/profiles/snap.lxd.daemon /var/lib/snapd/apparmor/profiles/snap.lxd.hook.configure /var/lib/snapd/apparmor/profiles/snap.lxd.hook.install /var/lib/snapd/apparmor/profiles/snap.lxd.hook.remove /var/lib/snapd/apparmor/profiles/snap.lxd.lxc /var/lib/snapd/apparmor/profiles/snap.lxd.lxc-to-lxd /var/lib/snapd/apparmor/profiles/snap.lxd.lxd /var/lib/snapd/apparmor/profiles/snap.lxd.migrate /var/lib/snapd/apparmor/profiles/snap.lxd.user-daemon]
+
+### sshd
+<38>2026-12-13T02:36:10.507348+00:00 ip-10-0-1-10 sshd[955]: Received signal 15; terminating.
+
+### sshd-cylon-test
+<30>1 2026-12-13T07:35:41.113395+00:00 ip-10-0-2-60 sshd-cylon-test - - [timeQuality tzKnown="1" isSynced="1" syncAccuracy="5483"] cylon-5424-test relay udp 5424 in
+
+### sudo
+<85>2026-12-13T02:09:58.411140+00:00 ip-10-0-2-60 sudo:     root : PWD=REDACTED ; USER=cylon ; COMMAND=/opt/cylon/feeder.sh backfill 30
+
+### sysmon
+<14>2026-12-13T02:27:02.156760+00:00 ip-10-0-2-30 sysmon: <Event><System><Provider Name="Linux-Sysmon" Guid="{ff032593-a8d3-4f13-b0d6-01fc615a0f97}"/><EventID>11</EventID><Version>2</Version><Level>4</Level><Task>11</Task><Opcode>0</Opcode><Keywords>0x8000000000000000</Keywords><TimeCreated SystemTime="2026-12-13T02:27:02.156430000Z"/><EventRecordID>74128</EventRecordID><Correlation/><Execution ProcessID="769" ThreadID="769"/><Channel>Linux-Sysmon/Operational</Channel><Computer>ip-10-0-2-30</Computer><Security UserId="0"/></System><EventData><Data Name="RuleName">-</Data><Data Name="UtcTime">2026-12-13 02:27:02.161</Data><Data Name="ProcessGuid">{ec2e93c7-fd9d-6b1d-b4a3-4b0000000000}</Data><Data Name="ProcessId">764</Data><Data Name="Image">/var/ossec/bin/wazuh-agentd</Data><Data Name="TargetFilename">/var/ossec/var/run/wazuh-agentd.state.temp</Data><Data Name="CreationUtcTime">2026-12-13 02:27:02.161</Data><Data Name="User">wazuh</Data></EventData></Event>
+
+### systemd
+<30>2026-12-13T02:21:16.427337+00:00 ip-10-0-2-30 systemd[1]: Starting Cleanup of Temporary Directories...
+
+### systemd-entrypoint
+<30>1 2026-12-13T07:38:21.989300+00:00 ip-10-0-2-50 systemd-entrypoint 450 - -  WARNING: A terminally deprecated method in java.lang.System has been called
+
+### systemd-fsck
+<30>1 2026-12-13T07:40:28.575064+00:00 kali systemd-fsck 696 - -  fsck.fat 4.2 (2021-01-31)
+
+### systemd-growfs
+<30>1 2026-12-13T07:40:28.574882+00:00 kali systemd-growfs 640 - -  Successfully resized "/" to 29.8G bytes (3584 bytes lost due to blocksize).
+
+### systemd-hostnamed
+<30>1 2026-12-13T07:40:28.852015+00:00 kali systemd-hostnamed 878 - -  Hostname set to <kali> (static)
+
+### systemd-logind
+<38>2026-12-13T02:36:10.405262+00:00 ip-10-0-1-10 systemd-logind[473]: Power key pressed.
+
+### systemd-modules-load
+<30>1 2026-12-13T07:38:14.150404+00:00 ip-10-0-2-50 systemd-modules-load 183 - -  Inserted module 'nf_conntrack'
+
+### systemd-networkd
+<30>1 2026-12-13T07:40:28.577600+00:00 kali systemd-networkd 783 - -  lo: Link UP
+
+### systemd-resolved
+<30>1 2026-12-13T07:40:28.574959+00:00 kali systemd-resolved 650 - -  Positive Trust Anchors:
+
+### systemd-timesyncd
+<78>1 2026-12-13T07:40:28.575152+00:00 kali systemd-timesyncd 651 - -  Network configuration changed, trying to establish connection.
+
+### systemd-tmpfiles
+<29>2026-12-13T02:21:24.402003+00:00 kali systemd-tmpfiles[2308]: /usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.
+
+### systemd-udevd
+<30>1 2026-12-13T07:40:28.574948+00:00 kali systemd-udevd 654 - -  Using default interface naming scheme 'v259'.
+
+### velociraptor
+<30>2026-12-13T02:27:00.664863+00:00 ip-10-0-2-50 velociraptor[446]: [DEBUG] 2026-12-13T02:27:00Z Received a post of length 851 from 10.0.2.20:49694 (C.6bc2fc9d7fa0da00)
+

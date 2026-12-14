@@ -1,0 +1,90 @@
+[
+  {
+    "metadata": {
+      "event_type": "SERVICE_START",
+      "event_timestamp": "2026-12-10T04:10:00Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Service Control Manager",
+      "product_event_type": "7036",
+      "product_log_id": "3401",
+      "description": "The Windows Update service entered the running state."
+    },
+    "principal": {
+      "hostname": "WS1.lab.example"
+    },
+    "additional": {
+      "Channel": "System",
+      "param2": "running"
+    },
+    "target": {
+      "application": "Windows Update"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SERVICE_START",
+      "event_timestamp": "2026-12-10T04:11:00Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Service Control Manager",
+      "product_event_type": "7036",
+      "product_log_id": "3402",
+      "description": "The Windows Update service entered the running state."
+    },
+    "principal": {
+      "hostname": "WS1.lab.example"
+    },
+    "additional": {
+      "Channel": "System",
+      "param2": "running"
+    },
+    "target": {
+      "application": "Windows Update"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SERVICE_START",
+      "event_timestamp": "2026-12-10T04:12:00.123456Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Service Control Manager",
+      "product_event_type": "7036",
+      "product_log_id": "3403",
+      "description": "The Windows Update service entered the running state."
+    },
+    "principal": {
+      "hostname": "WS1.lab.example"
+    },
+    "additional": {
+      "Channel": "System",
+      "param2": "running"
+    },
+    "target": {
+      "application": "Windows Update"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SERVICE_START",
+      "event_timestamp": "2026-12-10T04:13:30.500000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Service Control Manager",
+      "product_event_type": "7036",
+      "product_log_id": "3404",
+      "description": "The Windows Update service entered the running state."
+    },
+    "principal": {
+      "hostname": "WS1.lab.example"
+    },
+    "additional": {
+      "Channel": "System",
+      "param2": "running"
+    },
+    "target": {
+      "application": "Windows Update"
+    }
+  }
+]

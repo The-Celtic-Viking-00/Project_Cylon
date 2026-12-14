@@ -1,0 +1,2 @@
+2026-12-09T22:30:00.000000+00:00 web1 sshd[4400]: Accepted publickey for don from 2001:db8::5 port 40040 ssh2
+Dec  9 22:31:00 web1 sshd[4410]: Connection closed by 2001:db8::5 port 40041 [preauth]

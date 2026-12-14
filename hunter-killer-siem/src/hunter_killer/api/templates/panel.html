@@ -1,0 +1,12 @@
+{# The search page's side panel (Block 9.3): one event, or why it can't be shown. HTMX swaps
+   this into #panel. Close asks for an empty file, which empties the panel (style.css hides it). #}
+{% from "_event.html" import event_detail with context %}
+<div class="panel-head">
+<h2>{% if message %}Event{% else %}{{ event.metadata.event_type.value }} <span class="when">{{ event.metadata.event_timestamp|utc }}</span>{% endif %}</h2>
+<button type="button" class="close" hx-get="/static/blank.html" hx-target="#panel" hx-swap="innerHTML" aria-label="Close the event panel">&times;</button>
+</div>
+{% if message %}
+<div class="error" role="alert"><p>{{ message|printable }}</p></div>
+{% else %}
+{{ event_detail(True) }}
+{% endif %}

@@ -1,0 +1,4 @@
+Dec  9 06:25:01 web1 CRON[3301]: (root) CMD (test -x /usr/sbin/anacron || run-parts --report /etc/cron.daily)
+Dec  9 07:00:00 web1 systemd-logind[512]: Removed session 6.
+Dec  9 07:05:13 web1 kernel: [ 3601.120000] eth0: renamed from veth1a2b3c
+Dec  9 07:06:00 web1 /usr/sbin/cron[88]: (CRON) INFO (Running @reboot jobs)

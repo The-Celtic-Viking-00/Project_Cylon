@@ -1,0 +1,49 @@
+// UDM Search grammar (Phase 4, Block 4.2). Rules: docs/udm-subset.md, "UDM Search grammar this
+// SIEM implements". Read by search/parse.py with lark's LALR parser.
+//
+// How to read it: `name: a b` means "a name is an a followed by a b"; `|` means "or"; `?` after
+// a part means "optional"; `+` means "one or more". A rule starting with `?` is dropped from the
+// tree when it has only one child, so `a = 1` alone is just a comparison, not an expr around it.
+
+?start: expr
+
+// AND and OR each get their own rule, and neither can contain the other without brackets.
+// So `a AND b OR c` can't be built from these rules at all: it is refused, never guessed.
+?expr: unary
+     | and_expr
+     | or_expr
+and_expr: unary (AND unary)+
+or_expr: unary (OR unary)+
+
+// NOT binds tightest: `NOT a = 1 AND b = 2` is `(NOT a = 1) AND b = 2`.
+?unary: NOT unary -> not_
+      | atom
+?atom: comparison
+     | "(" expr ")"
+
+comparison: PATH key? OP value
+key: "[" STRING "]"
+value: STRING          -> text
+     | NUMBER          -> number
+     | REGEX NOCASE?   -> regex
+
+// --- terminals (the "words" the text is cut into) ---
+// A keyword must be a whole word, so "notes" and "android" stay field names. The `.2` gives the
+// keywords priority over PATH, which would also match the letters "and".
+AND.2: /(?i:and)(?![A-Za-z0-9_.])/
+OR.2: /(?i:or)(?![A-Za-z0-9_.])/
+NOT.2: /(?i:not)(?![A-Za-z0-9_.])/
+NOCASE.2: /(?i:nocase)(?![A-Za-z0-9_.])/
+
+// A dotted path such as principal.user.userid, written without spaces.
+PATH: /[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*/
+OP: "!=" | "<=" | ">=" | "=" | "<" | ">"
+// Double quotes only. Inside: any character except a quote, a backslash or a line end, or one of
+// the two escapes \" and \\.
+STRING: /"([^"\\\n]|\\["\\])*"/
+NUMBER: /[0-9]+/
+// Between slashes: anything except a slash or a line end; a backslash keeps the next character
+// (so \/ is a slash inside the pattern, and \d stays \d for the regex engine).
+REGEX: /\/([^\/\\\n]|\\[^\n])+\//
+
+%ignore /[ \t\r\n]+/

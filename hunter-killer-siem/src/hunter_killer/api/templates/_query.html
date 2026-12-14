@@ -1,0 +1,5 @@
+{# The query box, as a macro so the search page and an HTMX reply write it the same way (Block 9.2).
+   oob=True marks it hx-swap-oob: HTMX swaps it in for the box with the same id, out of band. #}
+{% macro query_box(query, oob=False) %}
+<textarea id="query" name="query" form="search-form" rows="3" maxlength="10000" spellcheck="false" placeholder='principal.ip = "203.0.113.5" AND metadata.event_type = "USER_LOGIN"'{% if oob %} hx-swap-oob="true"{% endif %}>{{ query }}</textarea>
+{% endmacro %}

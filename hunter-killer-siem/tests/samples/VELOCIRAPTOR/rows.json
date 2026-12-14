@@ -1,0 +1,10 @@
+{"Artifact":"Windows.System.Pslist","ClientId":"C.4f2a9c1e7b3d5a60","Fqdn":"WS01","FlowId":"F.CTJ3K5L7M9","_ts":1797183600,"CreateTime":"2026-12-13T09:12:44Z","Pid":4120,"Ppid":3880,"TokenIsElevated":true,"Name":"rundll32.exe","CommandLine":"rundll32.exe C:\\Users\\Public\\x.dll,Start","Exe":"C:\\Windows\\System32\\rundll32.exe","TokenInfo":{"IsElevated":true,"User":"S-1-5-21-111122223-3333-1104"},"Hash":{"MD5":"5d41402abc4b2a76b9719d911017c592","SHA1":"aaf4c61ddcc5e8a2dabede0f3b482cd9aea9434d","SHA256":"2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"},"Authenticode":{"Trusted":"untrusted"},"Username":"CORP\\jdoe","WorkingSetSize":12582912}
+{"Artifact":"Windows.Network.Netstat","ClientId":"C.4f2a9c1e7b3d5a60","Fqdn":"WS01","_ts":1797183601,"Pid":4120,"Name":"rundll32.exe","Family":"IPv4","Type":"TCP","Laddr.IP":"10.0.2.40","Laddr.Port":49833,"Raddr.IP":"10.0.1.10","Raddr.Port":4444}
+{"Artifact":"Linux.Network.Netstat/TCP6","Fqdn":"lnx01","Timestamp":"2026-12-13T17:40:02Z","Type":"TCP6","inode":"23451","State":"Listen","uid":0,"ProcessInfo":{"Name":"sshd","Pid":812},"LocalAddr":"::","LocalPort":22,"RemoteAddr":"::","RemotePort":0}
+{"Artifact":"Windows.Detection.Autoruns","ClientId":"C.4f2a9c1e7b3d5a60","Fqdn":"WS01","FlowId":"F.CTJ4M6N8P0","Category":"Logon","Entry":"Updater","Launch String":"C:\\Users\\Public\\updater.exe","Enabled":"enabled"}
+{"Artifact":"Linux.Sys.Pslist","Fqdn":"lnx01","_ts":1797183605.5,"Pid":"812","Ppid":1,"Name":"sshd","Exe":"/usr/sbin/sshd","CommandLine":"","Username":"root","Hash":{"SHA256":7}}
+{"Fqdn":"WS01","Pid":1}
+{"Artifact":"Windows.System.Pslist","_ts":"soon"}
+Velociraptor server starting
+[{"Artifact":"Windows.System.Pslist"}]
+{"Artifact":"Windows.System.Pslist","Fqdn":"WS01","_ts":1797183610,"Pid":4120,"Name":"rundll32.exe","cylon_time_source":"received"}

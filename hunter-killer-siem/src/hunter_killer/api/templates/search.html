@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_query.html" import query_box %}
+{% block bar_label %}<label for="query" class="bar-label">UDM Search</label>{% endblock %}
+{% block main %}
+<h1 class="sr-only">UDM Search</h1>
+<form method="post" action="/search" hx-post="/search" hx-target="#results" hx-swap="innerHTML" hx-disabled-elt="find button" id="search-form" class="search-form">
+{{ query_box(query) }}
+<div class="when">
+<fieldset class="ranges">
+<legend>Time range (UTC)</legend>
+{# Pill buttons: each is a real radio input inside its label, so the keyboard and a page without
+   style still work; style.css hides the dot and colours the label of the checked one. #}
+{% for value, label, _ in ranges %}
+<label class="pill"><input type="radio" name="range" value="{{ value }}"{% if value == range %} checked{% endif %}> <span>{{ label }}</span></label>
+{% endfor %}
+<label class="pill"><input type="radio" name="range" value="custom"{% if range == "custom" %} checked{% endif %}> <span>Custom</span></label>
+<label class="custom">start <input type="datetime-local" name="start" step="1" value="{{ start_text }}"></label>
+<label class="custom">end <input type="datetime-local" name="end" step="1" value="{{ end_text }}"></label>
+</fieldset>
+<button type="submit" class="primary">Search</button>
+</div>
+</form>
+<section id="results" aria-live="polite">
+{% if outcome %}{% include "results.html" %}{% endif %}
+</section>
+{% endblock %}

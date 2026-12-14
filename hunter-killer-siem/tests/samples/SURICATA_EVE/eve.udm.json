@@ -1,0 +1,416 @@
+[
+  {
+    "metadata": {
+      "event_type": "NETWORK_CONNECTION",
+      "event_timestamp": "2026-12-13T17:41:02.118204Z",
+      "log_type": "SURICATA_EVE",
+      "vendor_name": "OISF",
+      "product_name": "Suricata",
+      "product_event_type": "alert",
+      "description": "{\"timestamp\":\"2026-12-13T17:41:02.118204+0000\",\"flow_id\":1123581321345589,\"in_iface\":\"ens5\",\"event_type\":\"alert\",\"src_ip\":\"10.0.1.10\",\"src_port\":51544,\"dest_ip\":\"10.0.2.30\",\"dest_port\":22,\"proto\":\"TCP\",\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:Xn3Jd2c8vZr1Q0b8mUe0aYv3k1s=\",\"alert\":{\"action\":\"allowed\",\"gid\":1,\"signature_id\":2001219,\"rev\":20,\"signature\":\"ET SCAN Potential SSH Scan\",\"category\":\"Attempted Information Leak\",\"severity\":2,\"metadata\":{\"created_at\":[\"2010_07_30\"],\"updated_at\":[\"2019_07_26\"]}},\"app_proto\":\"ssh\",\"direction\":\"to_server\",\"flow\":{\"pkts_toserver\":3,\"pkts_toclient\":2,\"bytes_toserver\":206,\"bytes_toclient\":140,\"start\":\"2026-12-13T17:41:02.114017+0000\",\"src_ip\":\"10.0.1.10\",\"dest_ip\":\"10.0.2.30\",\"src_port\":51544,\"dest_port\":22}}"
+    },
+    "principal": {
+      "ip": [
+        "10.0.1.10"
+      ],
+      "port": 51544
+    },
+    "target": {
+      "ip": [
+        "10.0.2.30"
+      ],
+      "port": 22
+    },
+    "network": {
+      "ip_protocol": "TCP",
+      "application_protocol": "SSH",
+      "sent_bytes": 206,
+      "received_bytes": 140,
+      "sent_packets": 3,
+      "received_packets": 2,
+      "session_id": "1123581321345589",
+      "community_id": "1:Xn3Jd2c8vZr1Q0b8mUe0aYv3k1s="
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ],
+        "severity": "MEDIUM",
+        "summary": "ET SCAN Potential SSH Scan",
+        "rule_name": "ET SCAN Potential SSH Scan",
+        "rule_id": "2001219",
+        "category_details": [
+          "Attempted Information Leak"
+        ]
+      }
+    ],
+    "additional": {
+      "in_iface": "ens5",
+      "pkt_src": "wire/pcap",
+      "alert.gid": "1",
+      "alert.rev": "20",
+      "alert.metadata.created_at": "[\"2010_07_30\"]",
+      "alert.metadata.updated_at": "[\"2019_07_26\"]",
+      "direction": "to_server",
+      "flow.start": "2026-12-13T17:41:02.114017+0000",
+      "flow.src_ip": "10.0.1.10",
+      "flow.dest_ip": "10.0.2.30",
+      "flow.src_port": "51544",
+      "flow.dest_port": "22"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_CONNECTION",
+      "event_timestamp": "2026-12-13T17:42:05.002311Z",
+      "log_type": "SURICATA_EVE",
+      "vendor_name": "OISF",
+      "product_name": "Suricata",
+      "product_event_type": "flow",
+      "description": "{\"timestamp\":\"2026-12-13T17:42:05.002311+0000\",\"flow_id\":1123581321345589,\"in_iface\":\"ens5\",\"event_type\":\"flow\",\"src_ip\":\"10.0.1.10\",\"src_port\":51544,\"dest_ip\":\"10.0.2.30\",\"dest_port\":22,\"proto\":\"TCP\",\"app_proto\":\"ssh\",\"community_id\":\"1:Xn3Jd2c8vZr1Q0b8mUe0aYv3k1s=\",\"flow\":{\"pkts_toserver\":14,\"pkts_toclient\":12,\"bytes_toserver\":2958,\"bytes_toclient\":3870,\"start\":\"2026-12-13T17:41:02.114017+0000\",\"end\":\"2026-12-13T17:41:09.551840+0000\",\"age\":7,\"state\":\"closed\",\"reason\":\"timeout\",\"alerted\":true},\"tcp\":{\"tcp_flags\":\"1b\",\"syn\":true,\"fin\":true,\"state\":\"closed\"}}"
+    },
+    "principal": {
+      "ip": [
+        "10.0.1.10"
+      ],
+      "port": 51544
+    },
+    "target": {
+      "ip": [
+        "10.0.2.30"
+      ],
+      "port": 22
+    },
+    "network": {
+      "ip_protocol": "TCP",
+      "application_protocol": "SSH",
+      "sent_bytes": 2958,
+      "received_bytes": 3870,
+      "sent_packets": 14,
+      "received_packets": 12,
+      "session_id": "1123581321345589",
+      "community_id": "1:Xn3Jd2c8vZr1Q0b8mUe0aYv3k1s="
+    },
+    "additional": {
+      "in_iface": "ens5",
+      "flow.start": "2026-12-13T17:41:02.114017+0000",
+      "flow.end": "2026-12-13T17:41:09.551840+0000",
+      "flow.age": "7",
+      "flow.state": "closed",
+      "flow.reason": "timeout",
+      "flow.alerted": "true",
+      "tcp.tcp_flags": "1b",
+      "tcp.syn": "true",
+      "tcp.fin": "true",
+      "tcp.state": "closed"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_DNS",
+      "event_timestamp": "2026-12-13T17:43:10.410005Z",
+      "log_type": "SURICATA_EVE",
+      "vendor_name": "OISF",
+      "product_name": "Suricata",
+      "product_event_type": "dns",
+      "description": "{\"timestamp\":\"2026-12-13T17:43:10.410005+0000\",\"flow_id\":998877665544,\"in_iface\":\"ens5\",\"event_type\":\"dns\",\"src_ip\":\"10.0.2.30\",\"src_port\":40112,\"dest_ip\":\"10.0.0.2\",\"dest_port\":53,\"proto\":\"UDP\",\"community_id\":\"1:5mT0b3s9q1kYk2X0pQw8eR4tY7u=\",\"dns\":{\"type\":\"query\",\"id\":4321,\"rrname\":\"updates.example.org\",\"rrtype\":\"A\",\"tx_id\":0,\"opcode\":0}}"
+    },
+    "principal": {
+      "ip": [
+        "10.0.2.30"
+      ],
+      "port": 40112
+    },
+    "target": {
+      "ip": [
+        "10.0.0.2"
+      ],
+      "port": 53
+    },
+    "network": {
+      "ip_protocol": "UDP",
+      "session_id": "998877665544",
+      "community_id": "1:5mT0b3s9q1kYk2X0pQw8eR4tY7u=",
+      "dns": {
+        "questions": [
+          {
+            "name": "updates.example.org",
+            "type": 1
+          }
+        ]
+      }
+    },
+    "additional": {
+      "in_iface": "ens5",
+      "dns.type": "query",
+      "dns.id": "4321",
+      "dns.tx_id": "0",
+      "dns.opcode": "0"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_DNS",
+      "event_timestamp": "2026-12-13T17:43:10.411220Z",
+      "log_type": "SURICATA_EVE",
+      "vendor_name": "OISF",
+      "product_name": "Suricata",
+      "product_event_type": "dns",
+      "description": "{\"timestamp\":\"2026-12-13T17:43:10.411220+0000\",\"flow_id\":998877665544,\"in_iface\":\"ens5\",\"event_type\":\"dns\",\"src_ip\":\"10.0.0.2\",\"src_port\":53,\"dest_ip\":\"10.0.2.30\",\"dest_port\":40112,\"proto\":\"UDP\",\"community_id\":\"1:5mT0b3s9q1kYk2X0pQw8eR4tY7u=\",\"dns\":{\"version\":2,\"type\":\"answer\",\"id\":4321,\"flags\":\"8180\",\"qr\":true,\"rd\":true,\"ra\":true,\"rrname\":\"updates.example.org\",\"rrtype\":\"A\",\"rcode\":\"NOERROR\",\"answers\":[{\"rrname\":\"updates.example.org\",\"rrtype\":\"CNAME\",\"ttl\":300,\"rdata\":\"cdn.example.net\"},{\"rrname\":\"cdn.example.net\",\"rrtype\":\"A\",\"ttl\":60,\"rdata\":\"203.0.113.80\"}],\"grouped\":{\"CNAME\":[\"cdn.example.net\"],\"A\":[\"203.0.113.80\"]}}}"
+    },
+    "principal": {
+      "ip": [
+        "10.0.0.2"
+      ],
+      "port": 53
+    },
+    "target": {
+      "ip": [
+        "10.0.2.30"
+      ],
+      "port": 40112
+    },
+    "network": {
+      "ip_protocol": "UDP",
+      "session_id": "998877665544",
+      "community_id": "1:5mT0b3s9q1kYk2X0pQw8eR4tY7u=",
+      "dns": {
+        "questions": [
+          {
+            "name": "updates.example.org",
+            "type": 1
+          }
+        ],
+        "answers": [
+          {
+            "data": "cdn.example.net",
+            "type": 5
+          },
+          {
+            "data": "203.0.113.80",
+            "type": 1
+          }
+        ],
+        "response_code": 0
+      }
+    },
+    "additional": {
+      "in_iface": "ens5",
+      "dns.version": "2",
+      "dns.type": "answer",
+      "dns.id": "4321",
+      "dns.flags": "8180",
+      "dns.qr": "true",
+      "dns.rd": "true",
+      "dns.ra": "true",
+      "dns.answers": "[{\"rrname\":\"updates.example.org\",\"rrtype\":\"CNAME\",\"ttl\":300,\"rdata\":\"cdn.example.net\"},{\"rrname\":\"cdn.example.net\",\"rrtype\":\"A\",\"ttl\":60,\"rdata\":\"203.0.113.80\"}]",
+      "dns.grouped.CNAME": "[\"cdn.example.net\"]",
+      "dns.grouped.A": "[\"203.0.113.80\"]"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_DNS",
+      "event_timestamp": "2026-12-13T17:43:12.000100Z",
+      "log_type": "SURICATA_EVE",
+      "vendor_name": "OISF",
+      "product_name": "Suricata",
+      "product_event_type": "dns",
+      "description": "{\"timestamp\":\"2026-12-13T17:43:12.000100+0000\",\"flow_id\":445566778899,\"event_type\":\"dns\",\"src_ip\":\"10.0.1.10\",\"src_port\":53001,\"dest_ip\":\"10.0.0.2\",\"dest_port\":53,\"proto\":\"UDP\",\"dns\":{\"version\":3,\"type\":\"request\",\"id\":777,\"queries\":[{\"rrname\":\"c2.example.com\",\"rrtype\":\"TXT\"},{\"rrname\":\"c2.example.com\",\"rrtype\":\"NULL\"}]}}"
+    },
+    "principal": {
+      "ip": [
+        "10.0.1.10"
+      ],
+      "port": 53001
+    },
+    "target": {
+      "ip": [
+        "10.0.0.2"
+      ],
+      "port": 53
+    },
+    "network": {
+      "ip_protocol": "UDP",
+      "session_id": "445566778899",
+      "dns": {
+        "questions": [
+          {
+            "name": "c2.example.com",
+            "type": 16
+          },
+          {
+            "name": "c2.example.com"
+          }
+        ]
+      }
+    },
+    "additional": {
+      "dns.version": "3",
+      "dns.type": "request",
+      "dns.id": "777",
+      "dns.queries": "[{\"rrname\":\"c2.example.com\",\"rrtype\":\"TXT\"},{\"rrname\":\"c2.example.com\",\"rrtype\":\"NULL\"}]"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_HTTP",
+      "event_timestamp": "2026-12-13T17:44:20.731562Z",
+      "log_type": "SURICATA_EVE",
+      "vendor_name": "OISF",
+      "product_name": "Suricata",
+      "product_event_type": "http",
+      "description": "{\"timestamp\":\"2026-12-13T17:44:20.731562+0000\",\"flow_id\":556677889900,\"in_iface\":\"ens5\",\"event_type\":\"http\",\"src_ip\":\"10.0.1.10\",\"src_port\":43870,\"dest_ip\":\"10.0.2.30\",\"dest_port\":80,\"proto\":\"TCP\",\"tx_id\":0,\"community_id\":\"1:q2W3e4R5t6Y7u8I9o0PaSdFgHjk=\",\"http\":{\"hostname\":\"lnx01.lab.internal\",\"url\":\"/admin/login.php?user=admin'--\",\"http_user_agent\":\"sqlmap/1.8#stable (https://sqlmap.org)\",\"http_content_type\":\"text/html\",\"http_refer\":\"http://lnx01.lab.internal/\",\"http_method\":\"GET\",\"protocol\":\"HTTP/1.1\",\"status\":404,\"length\":275}}"
+    },
+    "principal": {
+      "ip": [
+        "10.0.1.10"
+      ],
+      "port": 43870
+    },
+    "target": {
+      "ip": [
+        "10.0.2.30"
+      ],
+      "port": 80,
+      "hostname": "lnx01.lab.internal",
+      "url": "/admin/login.php?user=admin'--"
+    },
+    "network": {
+      "ip_protocol": "TCP",
+      "session_id": "556677889900",
+      "community_id": "1:q2W3e4R5t6Y7u8I9o0PaSdFgHjk=",
+      "http": {
+        "method": "GET",
+        "user_agent": "sqlmap/1.8#stable (https://sqlmap.org)",
+        "referral_url": "http://lnx01.lab.internal/",
+        "response_code": 404
+      }
+    },
+    "additional": {
+      "in_iface": "ens5",
+      "tx_id": "0",
+      "http.http_content_type": "text/html",
+      "http.protocol": "HTTP/1.1",
+      "http.length": "275"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_CONNECTION",
+      "event_timestamp": "2026-12-13T17:45:01.000321Z",
+      "log_type": "SURICATA_EVE",
+      "vendor_name": "OISF",
+      "product_name": "Suricata",
+      "product_event_type": "tls",
+      "description": "{\"timestamp\":\"2026-12-13T17:45:01.000321+0000\",\"flow_id\":667788990011,\"in_iface\":\"ens5\",\"event_type\":\"tls\",\"src_ip\":\"10.0.2.30\",\"src_port\":50822,\"dest_ip\":\"198.51.100.44\",\"dest_port\":443,\"proto\":\"TCP\",\"community_id\":\"1:AbCdEfGhIjKlMnOpQrStUvWxYz0=\",\"tls\":{\"subject\":\"CN=update.example-cdn.net\",\"issuerdn\":\"C=US, O=Let's Encrypt, CN=R11\",\"serial\":\"04:A1:9F:22\",\"sni\":\"update.example-cdn.net\",\"version\":\"TLS 1.2\",\"notbefore\":\"2026-11-01T00:00:00\",\"ja3\":{\"hash\":\"e7d705a3286e19ea42f587b344ee6865\",\"string\":\"771,4865-4866,0-23,29-23,0\"},\"ja3s\":{\"hash\":\"eb1d94daa7e0344597e756a1fb6e7054\",\"string\":\"771,49199,65281-0\"}}}"
+    },
+    "principal": {
+      "ip": [
+        "10.0.2.30"
+      ],
+      "port": 50822
+    },
+    "target": {
+      "ip": [
+        "198.51.100.44"
+      ],
+      "port": 443
+    },
+    "network": {
+      "ip_protocol": "TCP",
+      "session_id": "667788990011",
+      "community_id": "1:AbCdEfGhIjKlMnOpQrStUvWxYz0=",
+      "tls": {
+        "version": "TLS 1.2",
+        "client": {
+          "server_name": "update.example-cdn.net",
+          "ja3": "e7d705a3286e19ea42f587b344ee6865"
+        },
+        "server": {
+          "ja3s": "eb1d94daa7e0344597e756a1fb6e7054",
+          "certificate": {
+            "subject": "CN=update.example-cdn.net",
+            "issuer": "C=US, O=Let's Encrypt, CN=R11"
+          }
+        }
+      }
+    },
+    "additional": {
+      "in_iface": "ens5",
+      "tls.serial": "04:A1:9F:22",
+      "tls.notbefore": "2026-11-01T00:00:00",
+      "tls.ja3.string": "771,4865-4866,0-23,29-23,0",
+      "tls.ja3s.string": "771,49199,65281-0"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-13T17:46:00.500000Z",
+      "log_type": "SURICATA_EVE",
+      "vendor_name": "OISF",
+      "product_name": "Suricata",
+      "product_event_type": "anomaly",
+      "description": "{\"timestamp\":\"2026-12-13T17:46:00.500000+0000\",\"flow_id\":778899001122,\"in_iface\":\"ens5\",\"event_type\":\"anomaly\",\"src_ip\":\"10.0.1.10\",\"src_port\":0,\"dest_ip\":\"10.0.2.30\",\"dest_port\":0,\"proto\":\"UDP\",\"anomaly\":{\"type\":\"decode\",\"event\":\"decoder.udp.pkt_too_small\"}}"
+    },
+    "principal": {
+      "ip": [
+        "10.0.1.10"
+      ],
+      "port": 0
+    },
+    "target": {
+      "ip": [
+        "10.0.2.30"
+      ],
+      "port": 0
+    },
+    "network": {
+      "ip_protocol": "UDP",
+      "session_id": "778899001122"
+    },
+    "additional": {
+      "in_iface": "ens5",
+      "anomaly.type": "decode",
+      "anomaly.event": "decoder.udp.pkt_too_small"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_CONNECTION",
+      "event_timestamp": "2026-12-13T17:41:09.551000Z",
+      "log_type": "SURICATA_EVE",
+      "vendor_name": "OISF",
+      "product_name": "Suricata",
+      "product_event_type": "ssh",
+      "description": "{\"timestamp\":\"2026-12-13T17:41:09.551000+0000\",\"flow_id\":1123581321345589,\"event_type\":\"ssh\",\"host\":\"lnx01-sensor\",\"src_ip\":\"10.0.1.10\",\"src_port\":51544,\"dest_ip\":\"10.0.2.30\",\"dest_port\":22,\"proto\":\"TCP\",\"ssh\":{\"client\":{\"proto_version\":\"2.0\",\"software_version\":\"libssh2_1.11.0\"},\"server\":{\"proto_version\":\"2.0\",\"software_version\":\"OpenSSH_9.6p1\"}}}"
+    },
+    "principal": {
+      "ip": [
+        "10.0.1.10"
+      ],
+      "port": 51544
+    },
+    "target": {
+      "ip": [
+        "10.0.2.30"
+      ],
+      "port": 22
+    },
+    "observer": {
+      "hostname": "lnx01-sensor"
+    },
+    "network": {
+      "ip_protocol": "TCP",
+      "session_id": "1123581321345589"
+    },
+    "additional": {
+      "ssh.client.proto_version": "2.0",
+      "ssh.client.software_version": "libssh2_1.11.0",
+      "ssh.server.proto_version": "2.0",
+      "ssh.server.software_version": "OpenSSH_9.6p1"
+    }
+  }
+]

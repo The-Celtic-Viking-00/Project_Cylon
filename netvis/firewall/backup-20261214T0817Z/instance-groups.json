@@ -1,0 +1,86 @@
+[
+    {
+        "id": "i-REDACTED",
+        "name": "ATK01-RedTeam",
+        "state": "stopped",
+        "ip": "10.0.1.10",
+        "groups": [
+            {
+                "GroupId": "sg-REDACTED",
+                "GroupName": "Attacker-SG"
+            }
+        ]
+    },
+    {
+        "id": "i-REDACTED",
+        "name": "WS01-Windows-ART",
+        "state": "stopped",
+        "ip": "10.0.2.20",
+        "groups": [
+            {
+                "GroupId": "sg-REDACTED",
+                "GroupName": "Corp-Internal-SG"
+            }
+        ]
+    },
+    {
+        "id": "i-REDACTED",
+        "name": "CYLON01-SIEM",
+        "state": "stopped",
+        "ip": "10.0.2.60",
+        "groups": [
+            {
+                "GroupId": "sg-REDACTED",
+                "GroupName": "CYLON01-SG"
+            }
+        ]
+    },
+    {
+        "id": "i-REDACTED",
+        "name": "LNX01-Linux-Target",
+        "state": "stopped",
+        "ip": "10.0.2.30",
+        "groups": [
+            {
+                "GroupId": "sg-REDACTED",
+                "GroupName": "Corp-Internal-SG"
+            }
+        ]
+    },
+    {
+        "id": "i-REDACTED",
+        "name": "DC01-Windows-AD",
+        "state": "stopped",
+        "ip": "10.0.2.10",
+        "groups": [
+            {
+                "GroupId": "sg-REDACTED",
+                "GroupName": "Corp-Internal-SG"
+            }
+        ]
+    },
+    {
+        "id": "i-REDACTED",
+        "name": "SIEM01-Wazuh",
+        "state": "stopped",
+        "ip": "10.0.2.50",
+        "groups": [
+            {
+                "GroupId": "sg-REDACTED",
+                "GroupName": "Corp-Internal-SG"
+            }
+        ]
+    },
+    {
+        "id": "i-REDACTED",
+        "name": "KALI01-Kali",
+        "state": "stopped",
+        "ip": "10.0.1.20",
+        "groups": [
+            {
+                "GroupId": "sg-REDACTED",
+                "GroupName": "Attacker-SG"
+            }
+        ]
+    }
+]

@@ -1,0 +1,8 @@
+#Sender: 10.0.1.10
+#Computer: DC01
+#Sender: 10.0.1.10
+#Fields: date time action protocol src-ip dst-ip src-port dst-port size tcpflags tcpsyn tcpack tcpwin icmptype icmpcode info path pid
+#Sender: 10.0.1.10
+2026-12-13 09:20:01 ALLOW TCP 10.0.2.20 198.51.100.66 49711 443 0 - - - - - - - SEND 4120
+#Sender: 10.0.1.10
+2026-12-13 09:20:02 DROP TCP 10.0.1.10 10.0.2.20 50110 3389 52 S 77 0 64240 - - - RECEIVE 0

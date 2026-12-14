@@ -1,0 +1,2 @@
+Dec  9 22:25:00 web1 sshd[4300]: Accepted publickey for don from 198.51.100.7 port 40030 ssh2: ED25519 SHA256:AAAAexampleKeyFingerprint000000000000000000
+Dec  9 22:26:00 web1 sshd[4310]: Failed publickey for git from 198.51.100.7 port 40031 ssh2: RSA SHA256:BBBBexampleKeyFingerprint000000000000000000

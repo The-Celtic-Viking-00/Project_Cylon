@@ -1,0 +1,361 @@
+[
+  {
+    "metadata": {
+      "event_type": "PROCESS_LAUNCH",
+      "event_timestamp": "2026-12-13T02:27:28.485009Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Microsoft",
+      "product_name": "Linux-Sysmon",
+      "product_event_type": "1",
+      "product_log_id": "2945",
+      "description": "<14>2026-12-13T02:27:28.485097+00:00 kali sysmon: <Event><System><Provider Name=\"Linux-Sysmon\" Guid=\"{ff032593-a8d3-4f13-b0d6-01fc615a0f97}\"/><EventID>1</EventID><Version>5</Version><Level>4</Level><Task>1</Task><Opcode>0</Opcode><Keywords>0x8000000000000000</Keywords><TimeCreated SystemTime=\"2026-12-13T02:27:28.485009000Z\"/><EventRecordID>2945</EventRecordID><Correlation/><Execution ProcessID=\"1057\" ThreadID=\"1057\"/><Channel>Linux-Sysmon/Operational</Channel><Computer>kali</Computer><Security UserId=\"0\"/></System><EventData><Data Name=\"RuleName\">-</Data><Data Name=\"UtcTime\">2026-12-13 02:27:28.493</Data><Data Name=\"ProcessGuid\">{ec2e6a9f-0290-6b1e-1182-a8e19a550000}</Data><Data Name=\"ProcessId\">2332</Data><Data Name=\"Image\">/usr/lib/systemd/systemd-userwork</Data><Data Name=\"FileVersion\">-</Data><Data Name=\"Description\">-</Data><Data Name=\"Product\">-</Data><Data Name=\"Company\">-</Data><Data Name=\"OriginalFileName\">-</Data><Data Name=\"CommandLine\">/usr/lib/systemd/systemd-userwork xxxxxxxxxxxxxxxx</Data><Data Name=\"CurrentDirectory\">/</Data><Data Name=\"User\">root</Data><Data Name=\"LogonGuid\">{ec2e6a9f-0000-0000-0000-000000000000}</Data><Data Name=\"LogonId\">0</Data><Data Name=\"TerminalSessionId\">4294967295</Data><Data Name=\"IntegrityLevel\">no level</Data><Data Name=\"Hashes\">SHA256=f568df6cd2b0be21289274ed5c37953c3252befd1f7981753c12ce50ee4018f6</Data><Data Name=\"ParentProcessGuid\">{00000000-0000-0000-0000-000000000000}</Data><Data Name=\"ParentProcessId\">651</Data><Data Name=\"ParentImage\">-</Data><Data Name=\"ParentCommandLine\">-</Data><Data Name=\"ParentUser\">-</Data></EventData></Event>"
+    },
+    "principal": {
+      "hostname": "kali",
+      "user": {
+        "userid": "root"
+      },
+      "process": {
+        "pid": "651"
+      }
+    },
+    "target": {
+      "process": {
+        "pid": "2332",
+        "command_line": "/usr/lib/systemd/systemd-userwork xxxxxxxxxxxxxxxx",
+        "file": {
+          "full_path": "/usr/lib/systemd/systemd-userwork",
+          "sha256": "f568df6cd2b0be21289274ed5c37953c3252befd1f7981753c12ce50ee4018f6"
+        },
+        "product_specific_process_id": "SYSMON:{ec2e6a9f-0290-6b1e-1182-a8e19a550000}"
+      }
+    },
+    "additional": {
+      "Channel": "Linux-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "1057",
+      "ThreadID": "1057",
+      "ProviderGuid": "{ff032593-a8d3-4f13-b0d6-01fc615a0f97}",
+      "Task": "1",
+      "Version": "5",
+      "UserID": "0",
+      "UtcTime": "2026-12-13 02:27:28.493",
+      "syslog_host": "kali",
+      "syslog_time": "2026-12-13T02:27:28.485097+00:00",
+      "syslog_facility": "user",
+      "syslog_severity": "info",
+      "CurrentDirectory": "/",
+      "LogonGuid": "{ec2e6a9f-0000-0000-0000-000000000000}",
+      "LogonId": "0",
+      "TerminalSessionId": "4294967295",
+      "IntegrityLevel": "no level"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_CONNECTION",
+      "event_timestamp": "2026-12-13T02:27:47.213120Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Microsoft",
+      "product_name": "Linux-Sysmon",
+      "product_event_type": "3",
+      "product_log_id": "74140",
+      "description": "<14>2026-12-13T02:27:47.213237+00:00 ip-10-0-2-30 sysmon: <Event><System><Provider Name=\"Linux-Sysmon\" Guid=\"{ff032593-a8d3-4f13-b0d6-01fc615a0f97}\"/><EventID>3</EventID><Version>5</Version><Level>4</Level><Task>3</Task><Opcode>0</Opcode><Keywords>0x8000000000000000</Keywords><TimeCreated SystemTime=\"2026-12-13T02:27:47.213120000Z\"/><EventRecordID>74140</EventRecordID><Correlation/><Execution ProcessID=\"769\" ThreadID=\"769\"/><Channel>Linux-Sysmon/Operational</Channel><Computer>ip-10-0-2-30</Computer><Security UserId=\"0\"/></System><EventData><Data Name=\"RuleName\">-</Data><Data Name=\"UtcTime\">2026-12-13 02:27:47.218</Data><Data Name=\"ProcessGuid\">{ec2e93c7-fda1-6b1d-914b-d7a8c47d0000}</Data><Data Name=\"ProcessId\">1024</Data><Data Name=\"Image\">/snap/amazon-ssm-agent/13349/ssm-agent-worker</Data><Data Name=\"User\">root</Data><Data Name=\"Protocol\">tcp</Data><Data Name=\"Initiated\">true</Data><Data Name=\"SourceIsIpv6\">false</Data><Data Name=\"SourceIp\">10.0.2.30</Data><Data Name=\"SourceHostname\">-</Data><Data Name=\"SourcePort\">54826</Data><Data Name=\"SourcePortName\">-</Data><Data Name=\"DestinationIsIpv6\">false</Data><Data Name=\"DestinationIp\">169.254.169.254</Data><Data Name=\"DestinationHostname\">-</Data><Data Name=\"DestinationPort\">80</Data><Data Name=\"DestinationPortName\">-</Data></EventData></Event>"
+    },
+    "principal": {
+      "hostname": "ip-10-0-2-30",
+      "ip": [
+        "10.0.2.30"
+      ],
+      "port": 54826,
+      "user": {
+        "userid": "root"
+      },
+      "process": {
+        "pid": "1024",
+        "file": {
+          "full_path": "/snap/amazon-ssm-agent/13349/ssm-agent-worker"
+        },
+        "product_specific_process_id": "SYSMON:{ec2e93c7-fda1-6b1d-914b-d7a8c47d0000}"
+      }
+    },
+    "target": {
+      "ip": [
+        "169.254.169.254"
+      ],
+      "port": 80
+    },
+    "network": {
+      "ip_protocol": "TCP",
+      "direction": "OUTBOUND"
+    },
+    "additional": {
+      "Channel": "Linux-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "769",
+      "ThreadID": "769",
+      "ProviderGuid": "{ff032593-a8d3-4f13-b0d6-01fc615a0f97}",
+      "Task": "3",
+      "Version": "5",
+      "UserID": "0",
+      "UtcTime": "2026-12-13 02:27:47.218",
+      "syslog_host": "ip-10-0-2-30",
+      "syslog_time": "2026-12-13T02:27:47.213237+00:00",
+      "syslog_facility": "user",
+      "syslog_severity": "info",
+      "SourceIsIpv6": "false",
+      "DestinationIsIpv6": "false"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "STATUS_UPDATE",
+      "event_timestamp": "2026-12-13T02:36:10.652415Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Microsoft",
+      "product_name": "Linux-Sysmon",
+      "product_event_type": "4",
+      "product_log_id": "74317",
+      "description": "<14>2026-12-13T02:36:10.668907+00:00 ip-10-0-2-30 sysmon: <Event><System><Provider Name=\"Linux-Sysmon\" Guid=\"{ff032593-a8d3-4f13-b0d6-01fc615a0f97}\"/><EventID>4</EventID><Version>3</Version><Level>4</Level><Task>4</Task><Opcode>0</Opcode><Keywords>0x8000000000000000</Keywords><TimeCreated SystemTime=\"2026-12-13T02:36:10.652415000Z\"/><EventRecordID>74317</EventRecordID><Correlation/><Execution ProcessID=\"769\" ThreadID=\"769\"/><Channel>Linux-Sysmon/Operational</Channel><Computer>ip-10-0-2-30</Computer><Security UserId=\"0\"/></System><EventData><Data Name=\"UtcTime\">2026-12-13 02:36:10.652</Data><Data Name=\"State\">Stopped</Data><Data Name=\"Version\">1.6.0</Data><Data Name=\"SchemaVersion\">4.90</Data></EventData></Event>"
+    },
+    "principal": {
+      "hostname": "ip-10-0-2-30"
+    },
+    "additional": {
+      "Channel": "Linux-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "769",
+      "ThreadID": "769",
+      "ProviderGuid": "{ff032593-a8d3-4f13-b0d6-01fc615a0f97}",
+      "Task": "4",
+      "Version": "3",
+      "UserID": "0",
+      "UtcTime": "2026-12-13 02:36:10.652",
+      "syslog_host": "ip-10-0-2-30",
+      "syslog_time": "2026-12-13T02:36:10.668907+00:00",
+      "syslog_facility": "user",
+      "syslog_severity": "info",
+      "State": "Stopped",
+      "SchemaVersion": "4.90",
+      "EventData.Version": "1.6.0"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "PROCESS_TERMINATION",
+      "event_timestamp": "2026-12-13T02:27:28.484002Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Microsoft",
+      "product_name": "Linux-Sysmon",
+      "product_event_type": "5",
+      "product_log_id": "2942",
+      "description": "<14>2026-12-13T02:27:28.484270+00:00 kali sysmon: <Event><System><Provider Name=\"Linux-Sysmon\" Guid=\"{ff032593-a8d3-4f13-b0d6-01fc615a0f97}\"/><EventID>5</EventID><Version>3</Version><Level>4</Level><Task>5</Task><Opcode>0</Opcode><Keywords>0x8000000000000000</Keywords><TimeCreated SystemTime=\"2026-12-13T02:27:28.484002000Z\"/><EventRecordID>2942</EventRecordID><Correlation/><Execution ProcessID=\"1057\" ThreadID=\"1057\"/><Channel>Linux-Sysmon/Operational</Channel><Computer>kali</Computer><Security UserId=\"0\"/></System><EventData><Data Name=\"RuleName\">-</Data><Data Name=\"UtcTime\">2026-12-13 02:27:28.492</Data><Data Name=\"ProcessGuid\">{ec2e6a9f-0151-6b1e-1132-8ee005560000}</Data><Data Name=\"ProcessId\">2315</Data><Data Name=\"Image\">/usr/lib/systemd/systemd-userwork</Data><Data Name=\"User\">root</Data></EventData></Event>"
+    },
+    "principal": {
+      "hostname": "kali",
+      "user": {
+        "userid": "root"
+      }
+    },
+    "target": {
+      "process": {
+        "pid": "2315",
+        "file": {
+          "full_path": "/usr/lib/systemd/systemd-userwork"
+        },
+        "product_specific_process_id": "SYSMON:{ec2e6a9f-0151-6b1e-1132-8ee005560000}"
+      }
+    },
+    "additional": {
+      "Channel": "Linux-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "1057",
+      "ThreadID": "1057",
+      "ProviderGuid": "{ff032593-a8d3-4f13-b0d6-01fc615a0f97}",
+      "Task": "5",
+      "Version": "3",
+      "UserID": "0",
+      "UtcTime": "2026-12-13 02:27:28.492",
+      "syslog_host": "kali",
+      "syslog_time": "2026-12-13T02:27:28.484270+00:00",
+      "syslog_facility": "user",
+      "syslog_severity": "info"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "FILE_CREATION",
+      "event_timestamp": "2026-12-13T02:27:02.156430Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Microsoft",
+      "product_name": "Linux-Sysmon",
+      "product_event_type": "11",
+      "product_log_id": "74128",
+      "description": "<14>2026-12-13T02:27:02.156760+00:00 ip-10-0-2-30 sysmon: <Event><System><Provider Name=\"Linux-Sysmon\" Guid=\"{ff032593-a8d3-4f13-b0d6-01fc615a0f97}\"/><EventID>11</EventID><Version>2</Version><Level>4</Level><Task>11</Task><Opcode>0</Opcode><Keywords>0x8000000000000000</Keywords><TimeCreated SystemTime=\"2026-12-13T02:27:02.156430000Z\"/><EventRecordID>74128</EventRecordID><Correlation/><Execution ProcessID=\"769\" ThreadID=\"769\"/><Channel>Linux-Sysmon/Operational</Channel><Computer>ip-10-0-2-30</Computer><Security UserId=\"0\"/></System><EventData><Data Name=\"RuleName\">-</Data><Data Name=\"UtcTime\">2026-12-13 02:27:02.161</Data><Data Name=\"ProcessGuid\">{ec2e93c7-fd9d-6b1d-b4a3-4b0000000000}</Data><Data Name=\"ProcessId\">764</Data><Data Name=\"Image\">/var/ossec/bin/wazuh-agentd</Data><Data Name=\"TargetFilename\">/var/ossec/var/run/wazuh-agentd.state.temp</Data><Data Name=\"CreationUtcTime\">2026-12-13 02:27:02.161</Data><Data Name=\"User\">wazuh</Data></EventData></Event>"
+    },
+    "principal": {
+      "hostname": "ip-10-0-2-30",
+      "user": {
+        "userid": "wazuh"
+      },
+      "process": {
+        "pid": "764",
+        "file": {
+          "full_path": "/var/ossec/bin/wazuh-agentd"
+        },
+        "product_specific_process_id": "SYSMON:{ec2e93c7-fd9d-6b1d-b4a3-4b0000000000}"
+      }
+    },
+    "target": {
+      "file": {
+        "full_path": "/var/ossec/var/run/wazuh-agentd.state.temp"
+      }
+    },
+    "additional": {
+      "Channel": "Linux-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "769",
+      "ThreadID": "769",
+      "ProviderGuid": "{ff032593-a8d3-4f13-b0d6-01fc615a0f97}",
+      "Task": "11",
+      "Version": "2",
+      "UserID": "0",
+      "UtcTime": "2026-12-13 02:27:02.161",
+      "syslog_host": "ip-10-0-2-30",
+      "syslog_time": "2026-12-13T02:27:02.156760+00:00",
+      "syslog_facility": "user",
+      "syslog_severity": "info",
+      "CreationUtcTime": "2026-12-13 02:27:02.161"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "SETTING_MODIFICATION",
+      "event_timestamp": "2026-12-13T07:40:30.032000Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Microsoft",
+      "product_name": "Linux-Sysmon",
+      "product_event_type": "16",
+      "product_log_id": "3132",
+      "description": "<14>1 2026-12-13T07:40:30.034079+00:00 kali sysmon - - -  <Event><System><Provider Name=\"Linux-Sysmon\" Guid=\"{ff032593-a8d3-4f13-b0d6-01fc615a0f97}\"/><EventID>16</EventID><Version>3</Version><Level>4</Level><Task>16</Task><Opcode>0</Opcode><Keywords>0x8000000000000000</Keywords><TimeCreated SystemTime=\"2026-12-13T07:40:30.032000000Z\"/><EventRecordID>3132</EventRecordID><Correlation/><Execution ProcessID=\"1027\" ThreadID=\"1027\"/><Channel>Linux-Sysmon/Operational</Channel><Computer>kali</Computer><Security UserId=\"0\"/></System><EventData><Data Name=\"UtcTime\">2026-12-13 07:40:30.031</Data><Data Name=\"Configuration\">/root/sysmon-config.xml</Data><Data Name=\"ConfigurationFileHash\">SHA256=1fca5d8ac418dab243bc9d6deaa43451b8929ed427a59d7eac246cf9424f5f49</Data></EventData></Event>"
+    },
+    "principal": {
+      "hostname": "kali"
+    },
+    "additional": {
+      "Channel": "Linux-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "1027",
+      "ThreadID": "1027",
+      "ProviderGuid": "{ff032593-a8d3-4f13-b0d6-01fc615a0f97}",
+      "Task": "16",
+      "Version": "3",
+      "UserID": "0",
+      "UtcTime": "2026-12-13 07:40:30.031",
+      "syslog_host": "kali",
+      "syslog_time": "2026-12-13T07:40:30.034079+00:00",
+      "syslog_facility": "user",
+      "syslog_severity": "info",
+      "Configuration": "/root/sysmon-config.xml",
+      "ConfigurationFileHash": "SHA256=1fca5d8ac418dab243bc9d6deaa43451b8929ed427a59d7eac246cf9424f5f49"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "PROCESS_TERMINATION",
+      "event_timestamp": "2026-12-13T03:09:59.999999Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Microsoft",
+      "product_name": "Linux-Sysmon",
+      "product_event_type": "5",
+      "product_log_id": "3000",
+      "description": "<14>2026-12-13T03:10:00.000001+00:00 ip-10-0-2-40 sysmon[769]: <Event><System><Provider Name=\"Linux-Sysmon\" Guid=\"{ff032593-a8d3-4f13-b0d6-01fc615a0f97}\"/><EventID>5</EventID><Version>3</Version><Level>4</Level><Task>5</Task><Opcode>0</Opcode><Keywords>0x8000000000000000</Keywords><TimeCreated SystemTime=\"2026-12-13T03:09:59.999999999Z\"/><EventRecordID>3000</EventRecordID><Correlation/><Execution ProcessID=\"1057\" ThreadID=\"1057\"/><Channel>Linux-Sysmon/Operational</Channel><Security UserId=\"0\"/></System><EventData><Data Name=\"RuleName\">-</Data><Data Name=\"UtcTime\">2026-12-13 03:09:59.999</Data><Data Name=\"ProcessGuid\">{ec2e6a9f-0151-6b1e-1132-8ee005560000}</Data><Data Name=\"ProcessId\">2315</Data><Data Name=\"Image\">/usr/lib/systemd/systemd-userwork</Data><Data Name=\"User\">root</Data></EventData></Event>"
+    },
+    "principal": {
+      "hostname": "ip-10-0-2-40",
+      "user": {
+        "userid": "root"
+      }
+    },
+    "target": {
+      "process": {
+        "pid": "2315",
+        "file": {
+          "full_path": "/usr/lib/systemd/systemd-userwork"
+        },
+        "product_specific_process_id": "SYSMON:{ec2e6a9f-0151-6b1e-1132-8ee005560000}"
+      }
+    },
+    "additional": {
+      "Channel": "Linux-Sysmon/Operational",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "1057",
+      "ThreadID": "1057",
+      "ProviderGuid": "{ff032593-a8d3-4f13-b0d6-01fc615a0f97}",
+      "Task": "5",
+      "Version": "3",
+      "UserID": "0",
+      "UtcTime": "2026-12-13 03:09:59.999",
+      "syslog_host": "ip-10-0-2-40",
+      "syslog_time": "2026-12-13T03:10:00.000001+00:00",
+      "syslog_facility": "user",
+      "syslog_severity": "info",
+      "syslog_pid": "769"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-13T03:11:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sysmon",
+      "product_event_type": "generic",
+      "description": "<14>2026-12-13T03:11:00+00:00 ip-10-0-2-40 sysmon[769]: Sysmon v1.3.3 starting"
+    },
+    "principal": {
+      "hostname": "ip-10-0-2-40",
+      "application": "sysmon",
+      "process": {
+        "pid": "769"
+      }
+    },
+    "additional": {
+      "syslog_facility": "user",
+      "syslog_severity": "info"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-13T03:13:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "sysmon",
+      "product_event_type": "generic",
+      "description": "<14>2026-12-13T03:13:00+00:00 ip-10-0-2-40 sysmon: <!DOCTYPE Event [<!ENTITY a \"aaaa\">]><Event>&a;</Event>"
+    },
+    "principal": {
+      "hostname": "ip-10-0-2-40",
+      "application": "sysmon"
+    },
+    "additional": {
+      "syslog_facility": "user",
+      "syslog_severity": "info"
+    }
+  }
+]

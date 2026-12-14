@@ -1,0 +1,329 @@
+{
+    "RouteTables": [
+        {
+            "Associations": [
+                {
+                    "Main": true,
+                    "RouteTableAssociationId": "rtbassoc-REDACTED",
+                    "RouteTableId": "rtb-REDACTED",
+                    "AssociationState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "PropagatingVgws": [],
+            "RouteTableId": "rtb-REDACTED",
+            "Routes": [
+                {
+                    "DestinationCidrBlock": "10.0.0.0/16",
+                    "GatewayId": "local",
+                    "Origin": "CreateRouteTable",
+                    "State": "active"
+                }
+            ],
+            "Tags": [],
+            "VpcId": "vpc-REDACTED",
+            "OwnerId": "ACCOUNT_ID"
+        },
+        {
+            "Associations": [
+                {
+                    "Main": false,
+                    "RouteTableAssociationId": "rtbassoc-REDACTED",
+                    "RouteTableId": "rtb-REDACTED",
+                    "SubnetId": "subnet-REDACTED",
+                    "AssociationState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "PropagatingVgws": [],
+            "RouteTableId": "rtb-REDACTED",
+            "Routes": [
+                {
+                    "DestinationCidrBlock": "10.0.0.0/16",
+                    "GatewayId": "local",
+                    "Origin": "CreateRouteTable",
+                    "State": "active"
+                },
+                {
+                    "DestinationCidrBlock": "0.0.0.0/0",
+                    "NatGatewayId": "nat-REDACTED",
+                    "Origin": "CreateRoute",
+                    "State": "active"
+                },
+                {
+                    "DestinationPrefixListId": "pl-7ba54012",
+                    "GatewayId": "vpce-REDACTED",
+                    "Origin": "CreateRoute",
+                    "State": "active"
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Zone",
+                    "Value": "Workstations"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "Corp-Workstations-RT"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "cylon-lab"
+                }
+            ],
+            "VpcId": "vpc-REDACTED",
+            "OwnerId": "ACCOUNT_ID"
+        },
+        {
+            "Associations": [
+                {
+                    "Main": false,
+                    "RouteTableAssociationId": "rtbassoc-REDACTED",
+                    "RouteTableId": "rtb-REDACTED",
+                    "SubnetId": "subnet-REDACTED",
+                    "AssociationState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "PropagatingVgws": [],
+            "RouteTableId": "rtb-REDACTED",
+            "Routes": [
+                {
+                    "DestinationCidrBlock": "10.0.0.0/16",
+                    "GatewayId": "local",
+                    "Origin": "CreateRouteTable",
+                    "State": "active"
+                },
+                {
+                    "DestinationCidrBlock": "0.0.0.0/0",
+                    "NatGatewayId": "nat-REDACTED",
+                    "Origin": "CreateRoute",
+                    "State": "active"
+                },
+                {
+                    "DestinationPrefixListId": "pl-7ba54012",
+                    "GatewayId": "vpce-REDACTED",
+                    "Origin": "CreateRoute",
+                    "State": "active"
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "cylon-lab"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "Corp-DMZ-RT"
+                },
+                {
+                    "Key": "Zone",
+                    "Value": "DMZ"
+                }
+            ],
+            "VpcId": "vpc-REDACTED",
+            "OwnerId": "ACCOUNT_ID"
+        },
+        {
+            "Associations": [
+                {
+                    "Main": false,
+                    "RouteTableAssociationId": "rtbassoc-REDACTED",
+                    "RouteTableId": "rtb-REDACTED",
+                    "SubnetId": "subnet-REDACTED",
+                    "AssociationState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "PropagatingVgws": [],
+            "RouteTableId": "rtb-REDACTED",
+            "Routes": [
+                {
+                    "DestinationCidrBlock": "10.0.0.0/16",
+                    "GatewayId": "local",
+                    "Origin": "CreateRouteTable",
+                    "State": "active"
+                },
+                {
+                    "DestinationCidrBlock": "0.0.0.0/0",
+                    "NatGatewayId": "nat-REDACTED",
+                    "Origin": "CreateRoute",
+                    "State": "active"
+                },
+                {
+                    "DestinationPrefixListId": "pl-7ba54012",
+                    "GatewayId": "vpce-REDACTED",
+                    "Origin": "CreateRoute",
+                    "State": "active"
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Name",
+                    "Value": "Corp-Vuln-RT"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "cylon-lab"
+                },
+                {
+                    "Key": "Zone",
+                    "Value": "Vulnerable"
+                }
+            ],
+            "VpcId": "vpc-REDACTED",
+            "OwnerId": "ACCOUNT_ID"
+        },
+        {
+            "Associations": [
+                {
+                    "Main": false,
+                    "RouteTableAssociationId": "rtbassoc-REDACTED",
+                    "RouteTableId": "rtb-REDACTED",
+                    "SubnetId": "subnet-REDACTED",
+                    "AssociationState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "PropagatingVgws": [],
+            "RouteTableId": "rtb-REDACTED",
+            "Routes": [
+                {
+                    "DestinationCidrBlock": "10.0.0.0/16",
+                    "GatewayId": "local",
+                    "Origin": "CreateRouteTable",
+                    "State": "active"
+                },
+                {
+                    "DestinationCidrBlock": "0.0.0.0/0",
+                    "GatewayId": "igw-REDACTED",
+                    "Origin": "CreateRoute",
+                    "State": "active"
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "ManagedBy",
+                    "Value": "terraform"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "00_Kill_Chain_00"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "Public-RT"
+                }
+            ],
+            "VpcId": "vpc-REDACTED",
+            "OwnerId": "ACCOUNT_ID"
+        },
+        {
+            "Associations": [
+                {
+                    "Main": false,
+                    "RouteTableAssociationId": "rtbassoc-REDACTED",
+                    "RouteTableId": "rtb-REDACTED",
+                    "SubnetId": "subnet-REDACTED",
+                    "AssociationState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "PropagatingVgws": [],
+            "RouteTableId": "rtb-REDACTED",
+            "Routes": [
+                {
+                    "DestinationCidrBlock": "10.0.0.0/16",
+                    "GatewayId": "local",
+                    "Origin": "CreateRouteTable",
+                    "State": "active"
+                },
+                {
+                    "DestinationCidrBlock": "0.0.0.0/0",
+                    "NatGatewayId": "nat-REDACTED",
+                    "Origin": "CreateRoute",
+                    "State": "active"
+                },
+                {
+                    "DestinationPrefixListId": "pl-7ba54012",
+                    "GatewayId": "vpce-REDACTED",
+                    "Origin": "CreateRoute",
+                    "State": "active"
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "00_Kill_Chain_00"
+                },
+                {
+                    "Key": "ManagedBy",
+                    "Value": "terraform"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "Private-RT"
+                }
+            ],
+            "VpcId": "vpc-REDACTED",
+            "OwnerId": "ACCOUNT_ID"
+        },
+        {
+            "Associations": [
+                {
+                    "Main": false,
+                    "RouteTableAssociationId": "rtbassoc-REDACTED",
+                    "RouteTableId": "rtb-REDACTED",
+                    "SubnetId": "subnet-REDACTED",
+                    "AssociationState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "PropagatingVgws": [],
+            "RouteTableId": "rtb-REDACTED",
+            "Routes": [
+                {
+                    "DestinationCidrBlock": "10.0.0.0/16",
+                    "GatewayId": "local",
+                    "Origin": "CreateRouteTable",
+                    "State": "active"
+                },
+                {
+                    "DestinationCidrBlock": "0.0.0.0/0",
+                    "NatGatewayId": "nat-REDACTED",
+                    "Origin": "CreateRoute",
+                    "State": "active"
+                },
+                {
+                    "DestinationPrefixListId": "pl-7ba54012",
+                    "GatewayId": "vpce-REDACTED",
+                    "Origin": "CreateRoute",
+                    "State": "active"
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Zone",
+                    "Value": "Management"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "cylon-lab"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "Corp-Mgmt-RT"
+                }
+            ],
+            "VpcId": "vpc-REDACTED",
+            "OwnerId": "ACCOUNT_ID"
+        }
+    ]
+}

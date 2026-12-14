@@ -1,0 +1,8 @@
+# /etc/rsyslog.d/40-cylon-audit.conf on ATK01, LNX01, KALI01.
+# auditd's syslog plugin (/etc/audit/plugins.d/syslog.conf: active = yes, args = LOG_INFO LOG_LOCAL6)
+# writes every audit record to facility local6. Send those to Cylon only, with their own disk-backed queue,
+# and stop, so they are not also copied into /var/log/syslog (audit.log already holds them).
+local6.* action(type="omfwd" target="10.0.2.60" port="514" protocol="tcp" template="RSYSLOG_SyslogProtocol23Format"
+     queue.type="LinkedList" queue.filename="cylon_audit" queue.maxDiskSpace="500m" queue.saveOnShutdown="on"
+     action.resumeRetryCount="-1" action.resumeInterval="10")
+& stop

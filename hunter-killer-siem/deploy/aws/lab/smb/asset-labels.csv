@@ -1,0 +1,34 @@
+ip,hostname,owner,role,criticality
+# Cylon lab asset list (Phase 13, Block 13.8). Point HK_ASSETS_CSV at this file on CYLON01.
+# The header line above must be first; every line that starts with # below is a note and is skipped.
+# Phase 8's loader (src/hunter_killer/enrich/assets.py) matches an event's noun by hostname first,
+# then by IP, and adds an `asset` group: role -> asset.category, owner + criticality -> labels.
+# Matching is by IP first and foremost (every host's private IP is fixed); the hostname column is
+# the name as Cylon sees it where we know it (the Windows FQDNs are confirmed from real events) and
+# a convenience label otherwise. "zone" is not a Phase 8 column, so each host's zone is shown as a
+# section note, not as a cell.
+#
+# --- Public-Attacker zone (10.0.1.0/24) -- red team; not assets we defend ---
+10.0.1.10,ip-10-0-1-10,Don,red team (attacker),low
+10.0.1.20,ip-10-0-1-20,Don,red team (Kali),low
+#
+# --- Private-Corp / server zone (10.0.2.0/24) ---
+10.0.2.10,EC2AMAZ-VAFPAEE.lab.local,Don,domain controller (lab.local),critical
+10.0.2.20,WS01.lab.local,Don,workstation (domain-joined),medium
+10.0.2.30,ip-10-0-2-30,Don,linux target and host IDS sensor,medium
+10.0.2.40,FS01.lab.local,Don,file server,high
+10.0.2.41,SQL01.lab.local,Don,database server (SQL Server),high
+10.0.2.50,ip-10-0-2-50,Don,Wazuh and Velociraptor server,high
+10.0.2.60,ip-10-0-2-60,Don,SIEM (Cylon),critical
+#
+# --- Corp-Workstations zone (10.0.3.0/24) ---
+10.0.3.20,WS02.lab.local,Don,workstation,medium
+#
+# --- Corp-DMZ zone (10.0.4.0/24) ---
+10.0.4.10,web01,Don,web server (nginx intranet),high
+#
+# --- Corp-Vuln zone (10.0.5.0/24) -- deliberately vulnerable; no NAT route ---
+10.0.5.10,ip-10-0-5-10,Don,vulnerable server (CVE lab targets),high
+#
+# --- Corp-Mgmt zone (10.0.6.0/24) ---
+10.0.6.10,ip-10-0-6-10,Don,network sensor (Zeek and Suricata),high

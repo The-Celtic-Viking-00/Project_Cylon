@@ -1,0 +1,789 @@
+[
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-13T02:06:32.906652Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": ".NET Runtime",
+      "product_event_type": "1000",
+      "product_log_id": "18890"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local"
+    },
+    "additional": {
+      "Channel": "Application",
+      "Keywords": "0x80000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "0",
+      "Task": "0",
+      "ThreadID": "0",
+      "Version": "0",
+      "Data": "[\"Velociraptor startup ARGV: [\\\"C:\\\\\\\\Program Files\\\\\\\\Velociraptor\\\\\\\\Velociraptor.exe\\\",\\\"service\\\",\\\"run\\\"]\\n\"]"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-13T02:06:22.487983Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-EventSystem",
+      "product_event_type": "4625",
+      "product_log_id": "18888"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE"
+    },
+    "additional": {
+      "Channel": "Application",
+      "Keywords": "0x80000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "0",
+      "Task": "0",
+      "ThreadID": "0",
+      "Version": "0",
+      "param1": "86400",
+      "param2": "SuppressDuplicateDuration",
+      "param3": "Software\\Microsoft\\EventSystem\\EventLog",
+      "ProviderGuid": "{899daace-4868-4295-afcd-9eb8fb497561}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-13T02:13:29.136154Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-LoadPerf",
+      "product_event_type": "1000",
+      "product_log_id": "18928"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local",
+      "user": {
+        "windows_sid": "S-1-5-18"
+      }
+    },
+    "additional": {
+      "Channel": "Application",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "6092",
+      "Task": "0",
+      "ThreadID": "5856",
+      "Version": "0",
+      "UserID": "S-1-5-18",
+      "param1": "WmiApRpl",
+      "param2": "WmiApRpl",
+      "binaryDataSize": "16",
+      "binaryData": "C85600006E570000C95600006F570000",
+      "ProviderGuid": "{122ee297-bb47-41ae-b265-1ca8d1886d40}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-13T02:06:32.972921Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Velociraptor",
+      "product_event_type": "1",
+      "product_log_id": "18892"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local"
+    },
+    "additional": {
+      "Channel": "Application",
+      "Keywords": "0x80000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "0",
+      "Task": "0",
+      "ThreadID": "0",
+      "Version": "0",
+      "Data": "[\"Starting service Velociraptor\"]"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-13T02:07:01.721928Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-DNS-Server-Service",
+      "product_event_type": "769",
+      "product_log_id": "32"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local",
+      "user": {
+        "windows_sid": "S-1-5-18"
+      }
+    },
+    "additional": {
+      "Channel": "DNS Server",
+      "Keywords": "0x8000000000000010",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "3060",
+      "Task": "0",
+      "ThreadID": "3088",
+      "Version": "0",
+      "UserID": "S-1-5-18",
+      "param1": "_msdcs.lab.local",
+      "param2": "NULL",
+      "param3": "EC2AMAZ-VAFPAEE.lab.local",
+      "VirtualizationID": ".",
+      "ProviderGuid": "{71a551f5-c893-4849-886b-b5ec8502641e}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-13T02:21:32.658485Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-ActiveDirectory_DomainService",
+      "product_event_type": "1869",
+      "product_log_id": "145"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local",
+      "user": {
+        "windows_sid": "S-1-5-7"
+      }
+    },
+    "additional": {
+      "Channel": "Directory Service",
+      "Keywords": "0x8080000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "652",
+      "Task": "18",
+      "ThreadID": "828",
+      "Version": "0",
+      "UserID": "S-1-5-7",
+      "Data": "[\"\\\\\\\\EC2AMAZ-VAFPAEE.lab.local\",\"Default-First-Site-Name\"]",
+      "ProviderGuid": "{0e8478c5-3605-4e8c-8497-1e730c959516}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-13T02:21:32.752231Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "NTDS ISAM",
+      "product_event_type": "700",
+      "product_log_id": "143"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local"
+    },
+    "additional": {
+      "Channel": "Directory Service",
+      "Keywords": "0x80000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "0",
+      "Task": "10",
+      "ThreadID": "0",
+      "Version": "0",
+      "Data": "[\"NTDS\",\"652,D,0\",\"NTDSA: \",\"C:\\\\Windows\\\\NTDS\\\\ntds.dit\"]"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "NETWORK_DNS",
+      "event_timestamp": "2026-12-13T02:06:22.512276Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-DNS-Client",
+      "product_event_type": "1014",
+      "product_log_id": "156498"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local"
+    },
+    "network": {
+      "dns": {
+        "questions": [
+          {
+            "name": "_ldap._tcp.dc._msdcs.lab.local."
+          }
+        ]
+      }
+    },
+    "additional": {
+      "Channel": "System",
+      "Keywords": "0x4000000010000000",
+      "Level": "3",
+      "Opcode": "0",
+      "ProcessID": "1040",
+      "Task": "1014",
+      "ThreadID": "1312",
+      "Version": "0",
+      "UserID": "S-1-5-20",
+      "AddressLength": "128",
+      "Address": "17000000",
+      "ProviderGuid": "{1c95126e-7eea-49a9-a3fe-a378b03ddb4d}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-13T02:14:54.126707Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-DistributedCOM",
+      "product_event_type": "10016",
+      "product_log_id": "156023"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "user": {
+        "windows_sid": "S-1-5-20"
+      }
+    },
+    "additional": {
+      "Channel": "System",
+      "Keywords": "0x8080000000000000",
+      "Level": "3",
+      "Opcode": "0",
+      "ProcessID": "884",
+      "Task": "0",
+      "ThreadID": "2036",
+      "Version": "0",
+      "ActivityID": "{7ae2a2de-1c7d-4be5-8443-7c5f17b28a9c}",
+      "UserID": "S-1-5-20",
+      "param1": "application-specific",
+      "param2": "Local",
+      "param3": "Activation",
+      "param4": "{9EA82395-E31B-41CA-8DF7-EC1CEE7194DF}",
+      "param5": "{2ED83BAA-B2FD-43B1-99BF-E6149C622692}",
+      "param6": "NT AUTHORITY",
+      "param7": "NETWORK SERVICE",
+      "param8": "S-1-5-20",
+      "param9": "LocalHost (Using LRPC)",
+      "param10": "Unavailable",
+      "param11": "Unavailable",
+      "ProviderGuid": "{1B562E86-B7AA-4131-BADC-B6F3A001407E}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-13T02:06:20.060118Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Directory-Services-SAM",
+      "product_event_type": "16962",
+      "product_log_id": "156454"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local",
+      "user": {
+        "windows_sid": "S-1-5-18"
+      }
+    },
+    "additional": {
+      "Channel": "System",
+      "Keywords": "0x8000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "652",
+      "Task": "0",
+      "ThreadID": "656",
+      "Version": "0",
+      "ActivityID": "{89a65b8a-8aa6-0001-f75b-a689a68add01}",
+      "UserID": "S-1-5-18",
+      "ProviderGuid": "{0d4fdc09-8c27-494a-bda0-505e4fd8adae}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-13T02:07:45.573617Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-WindowsUpdateClient",
+      "product_event_type": "19",
+      "product_log_id": "156586"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local",
+      "user": {
+        "windows_sid": "S-1-5-18"
+      }
+    },
+    "additional": {
+      "Channel": "System",
+      "Keywords": "0x8000000000000018",
+      "Level": "4",
+      "Opcode": "13",
+      "ProcessID": "3104",
+      "Task": "1",
+      "ThreadID": "2952",
+      "Version": "1",
+      "UserID": "S-1-5-18",
+      "updateTitle": "Security Intelligence Update for Microsoft Defender Antivirus - KB2267602 (Version 1.465.69.0) - Current Channel (Broad)",
+      "updateGuid": "{37433a34-e18c-4202-bc3c-79b0bd262bf7}",
+      "updateRevisionNumber": "200",
+      "serviceGuid": "{9482f4b4-e343-43b6-b170-9a65bc822c77}",
+      "ProviderGuid": "{945a8954-c147-4acd-923f-40c45405a658}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_UNCATEGORIZED",
+      "event_timestamp": "2026-12-13T02:06:21.995069Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TerminalServices-LocalSessionManager",
+      "product_event_type": "32",
+      "product_log_id": "3352"
+    },
+    "target": {
+      "hostname": "EC2AMAZ-VAFPAEE.lab.local"
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+      "Keywords": "0x1000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "968",
+      "Task": "0",
+      "ThreadID": "984",
+      "Version": "0",
+      "UserID": "S-1-5-18",
+      "messageName": "RDSAppXPlugin",
+      "ProviderGuid": "{5d896912-022d-40aa-a3a8-4fa5515c76d7}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-13T04:00:00.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TerminalServices-RemoteConnectionManager",
+      "product_event_type": "1149",
+      "product_log_id": "501"
+    },
+    "principal": {
+      "ip": [
+        "10.0.2.50"
+      ]
+    },
+    "target": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "LAB",
+      "user": {
+        "userid": "jdoe"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "REMOTE_INTERACTIVE"
+        ]
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TerminalServices-RemoteConnectionManager/Operational",
+      "Keywords": "0x2000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "1100",
+      "Task": "0",
+      "ThreadID": "984",
+      "Version": "0",
+      "UserID": "S-1-5-20",
+      "ProviderGuid": "{c76baa63-ae81-421c-b425-340b4b24157f}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-13T04:00:02.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TerminalServices-LocalSessionManager",
+      "product_event_type": "21",
+      "product_log_id": "3401"
+    },
+    "target": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "LAB",
+      "user": {
+        "userid": "jdoe"
+      }
+    },
+    "principal": {
+      "ip": [
+        "10.0.2.50"
+      ]
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "REMOTE_INTERACTIVE"
+        ]
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+      "Keywords": "0x1000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "968",
+      "Task": "0",
+      "ThreadID": "984",
+      "Version": "0",
+      "UserID": "S-1-5-18",
+      "SessionID": "2",
+      "ProviderGuid": "{5d896912-022d-40aa-a3a8-4fa5515c76d7}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_UNCATEGORIZED",
+      "event_timestamp": "2026-12-13T04:00:02.200000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TerminalServices-LocalSessionManager",
+      "product_event_type": "22",
+      "product_log_id": "3402"
+    },
+    "target": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "LAB",
+      "user": {
+        "userid": "jdoe"
+      }
+    },
+    "principal": {
+      "ip": [
+        "10.0.2.50"
+      ]
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+      "Keywords": "0x1000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "968",
+      "Task": "0",
+      "ThreadID": "984",
+      "Version": "0",
+      "UserID": "S-1-5-18",
+      "SessionID": "2",
+      "ProviderGuid": "{5d896912-022d-40aa-a3a8-4fa5515c76d7}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGOUT",
+      "event_timestamp": "2026-12-13T04:20:00.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TerminalServices-LocalSessionManager",
+      "product_event_type": "24",
+      "product_log_id": "3403"
+    },
+    "target": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "LAB",
+      "user": {
+        "userid": "jdoe"
+      }
+    },
+    "principal": {
+      "ip": [
+        "10.0.2.50"
+      ]
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+      "Keywords": "0x1000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "968",
+      "Task": "0",
+      "ThreadID": "984",
+      "Version": "0",
+      "UserID": "S-1-5-18",
+      "SessionID": "2",
+      "ProviderGuid": "{5d896912-022d-40aa-a3a8-4fa5515c76d7}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_UNCATEGORIZED",
+      "event_timestamp": "2026-12-13T04:20:00.200000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TerminalServices-LocalSessionManager",
+      "product_event_type": "39",
+      "product_log_id": "3404"
+    },
+    "target": {
+      "hostname": "EC2AMAZ-MHT49LP"
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+      "Keywords": "0x1000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "968",
+      "Task": "0",
+      "ThreadID": "984",
+      "Version": "0",
+      "UserID": "S-1-5-18",
+      "TargetSession": "2",
+      "Source": "0",
+      "ProviderGuid": "{5d896912-022d-40aa-a3a8-4fa5515c76d7}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_UNCATEGORIZED",
+      "event_timestamp": "2026-12-13T04:20:00.300000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TerminalServices-LocalSessionManager",
+      "product_event_type": "40",
+      "product_log_id": "3405"
+    },
+    "target": {
+      "hostname": "EC2AMAZ-MHT49LP"
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+      "Keywords": "0x1000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "968",
+      "Task": "0",
+      "ThreadID": "984",
+      "Version": "0",
+      "UserID": "S-1-5-18",
+      "Session": "2",
+      "Reason": "0",
+      "ProviderGuid": "{5d896912-022d-40aa-a3a8-4fa5515c76d7}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-13T04:25:00.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TerminalServices-LocalSessionManager",
+      "product_event_type": "25",
+      "product_log_id": "3406"
+    },
+    "target": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "LAB",
+      "user": {
+        "userid": "jdoe"
+      }
+    },
+    "principal": {
+      "ip": [
+        "10.0.2.50"
+      ]
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "REMOTE_INTERACTIVE"
+        ]
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+      "Keywords": "0x1000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "968",
+      "Task": "0",
+      "ThreadID": "984",
+      "Version": "0",
+      "UserID": "S-1-5-18",
+      "SessionID": "2",
+      "ProviderGuid": "{5d896912-022d-40aa-a3a8-4fa5515c76d7}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGOUT",
+      "event_timestamp": "2026-12-13T04:30:00.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TerminalServices-LocalSessionManager",
+      "product_event_type": "23",
+      "product_log_id": "3407"
+    },
+    "target": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "LAB",
+      "user": {
+        "userid": "jdoe"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+      "Keywords": "0x1000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "968",
+      "Task": "0",
+      "ThreadID": "984",
+      "Version": "0",
+      "UserID": "S-1-5-18",
+      "SessionID": "2",
+      "ProviderGuid": "{5d896912-022d-40aa-a3a8-4fa5515c76d7}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_UNCATEGORIZED",
+      "event_timestamp": "2026-12-13T04:31:00.100000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TerminalServices-LocalSessionManager",
+      "product_event_type": "41",
+      "product_log_id": "3408"
+    },
+    "target": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "EC2AMAZ-MHT49LP",
+      "user": {
+        "userid": "Administrator"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+      "Keywords": "0x1000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "968",
+      "Task": "0",
+      "ThreadID": "984",
+      "Version": "0",
+      "UserID": "S-1-5-18",
+      "SessionID": "1",
+      "ProviderGuid": "{5d896912-022d-40aa-a3a8-4fa5515c76d7}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-13T04:31:00.200000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TerminalServices-LocalSessionManager",
+      "product_event_type": "21",
+      "product_log_id": "3409"
+    },
+    "target": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "administrative_domain": "EC2AMAZ-MHT49LP",
+      "user": {
+        "userid": "Administrator"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "REMOTE_INTERACTIVE"
+        ]
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+      "Keywords": "0x1000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "968",
+      "Task": "0",
+      "ThreadID": "984",
+      "Version": "0",
+      "UserID": "S-1-5-18",
+      "SessionID": "1",
+      "Address": "LOCAL",
+      "ProviderGuid": "{5d896912-022d-40aa-a3a8-4fa5515c76d7}"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-13T04:31:00.300000Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-TerminalServices-LocalSessionManager",
+      "product_event_type": "42",
+      "product_log_id": "3410"
+    },
+    "principal": {
+      "hostname": "EC2AMAZ-MHT49LP",
+      "user": {
+        "windows_sid": "S-1-5-18"
+      }
+    },
+    "additional": {
+      "Channel": "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+      "Keywords": "0x1000000000000000",
+      "Level": "4",
+      "Opcode": "0",
+      "ProcessID": "968",
+      "Task": "0",
+      "ThreadID": "984",
+      "Version": "0",
+      "UserID": "S-1-5-18",
+      "User": "EC2AMAZ-MHT49LP\\Administrator",
+      "SessionID": "1",
+      "ProviderGuid": "{5d896912-022d-40aa-a3a8-4fa5515c76d7}"
+    }
+  }
+]

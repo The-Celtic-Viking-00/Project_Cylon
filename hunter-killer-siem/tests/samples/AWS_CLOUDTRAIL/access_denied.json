@@ -1,0 +1,33 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "awsRegion": "us-east-1",
+      "userAgent": "aws-cli/2.15.0 Python/3.11.6 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "Host": "s3.us-east-1.amazonaws.com"
+      },
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "111122223333",
+      "eventCategory": "Management",
+      "eventID": "aaaaaaaa-bbbb-cccc-dddd-000000000016",
+      "eventTime": "2026-12-10T03:56:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEID00000002",
+        "arn": "arn:aws:iam::111122223333:user/bob-dev",
+        "accountId": "111122223333",
+        "accessKeyId": "AKIAEXAMPLEKEY000002",
+        "userName": "bob-dev"
+      },
+      "sourceIPAddress": "198.51.100.40",
+      "errorCode": "AccessDenied",
+      "errorMessage": "Access Denied"
+    }
+  ]
+}

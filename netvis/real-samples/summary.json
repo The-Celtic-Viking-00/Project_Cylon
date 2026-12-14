@@ -1,0 +1,65 @@
+{
+ "velociraptor-rows (first run, Artifact = a column value)": {
+  "parsed": 5690,
+  "event_type GENERIC_EVENT": 5690,
+  "generic": 5690
+ },
+ "velociraptor-rows Linux.Network.Netstat/TCP4": {
+  "parsed": 167,
+  "event_type NETWORK_UNCATEGORIZED": 72,
+  "event_type NETWORK_CONNECTION": 95
+ },
+ "velociraptor-rows Linux.Network.Netstat/TCP6": {
+  "parsed": 20,
+  "event_type NETWORK_UNCATEGORIZED": 20
+ },
+ "velociraptor-rows Linux.Sys.Pslist": {
+  "parsed": 1075,
+  "event_type PROCESS_UNCATEGORIZED": 1075
+ },
+ "velociraptor-rows Windows.Network.NetstatEnriched/Netstat": {
+  "parsed": 15488,
+  "event_type NETWORK_UNCATEGORIZED": 15406,
+  "event_type NETWORK_CONNECTION": 82
+ },
+ "velociraptor-rows Windows.System.Pslist": {
+  "parsed": 466,
+  "event_type PROCESS_UNCATEGORIZED": 466
+ },
+ "zeek-conn": {
+  "parsed": 1436,
+  "event_type NETWORK_CONNECTION": 1436
+ },
+ "zeek-dns": {
+  "parsed": 50,
+  "event_type NETWORK_DNS": 47,
+  "event_type NETWORK_CONNECTION": 3
+ },
+ "zeek-http": {
+  "parsed": 63,
+  "event_type NETWORK_HTTP": 63
+ },
+ "zeek-notice": {
+  "parsed": 3,
+  "event_type GENERIC_EVENT": 3,
+  "generic": 3
+ },
+ "zeek-ssh": {
+  "parsed": 18,
+  "event_type NETWORK_CONNECTION": 18
+ },
+ "zeek-ssl": {
+  "parsed": 14,
+  "event_type NETWORK_CONNECTION": 14
+ },
+ "zeek-weird": {
+  "parsed": 55,
+  "event_type GENERIC_EVENT": 55,
+  "generic": 55
+ },
+ "zeekctl": {
+  "parsed": 14,
+  "event_type GENERIC_EVENT": 14,
+  "generic": 14
+ }
+}

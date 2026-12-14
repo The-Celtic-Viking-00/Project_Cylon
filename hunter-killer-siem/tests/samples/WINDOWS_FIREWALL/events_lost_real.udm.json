@@ -1,0 +1,12 @@
+[
+ {
+  "metadata": {"event_type": "GENERIC_EVENT", "event_timestamp": "2026-12-14T00:40:21Z", "log_type": "WINDOWS_FIREWALL", "vendor_name": "Microsoft", "product_name": "Windows Defender Firewall", "product_event_type": "INFO-EVENTS-LOST"},
+  "observer": {"hostname": "EC2AMAZ-VAFPAEE", "ip": ["10.0.2.10"]},
+  "additional": {"info": "68"}
+ },
+ {
+  "metadata": {"event_type": "GENERIC_EVENT", "event_timestamp": "2026-12-14T01:11:42Z", "log_type": "WINDOWS_FIREWALL", "vendor_name": "Microsoft", "product_name": "Windows Defender Firewall", "product_event_type": "INFO-EVENTS-LOST"},
+  "observer": {"hostname": "EC2AMAZ-VAFPAEE", "ip": ["10.0.2.10"]},
+  "additional": {"info": "13"}
+ }
+]

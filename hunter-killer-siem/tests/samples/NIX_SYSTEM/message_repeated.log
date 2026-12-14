@@ -1,0 +1,2 @@
+Dec  9 22:50:00 web1 sshd[4501]: message repeated 5 times: [ Failed password for root from 203.0.113.5 port 52144 ssh2]
+Dec  9 22:51:00 web1 kernel: message repeated 3 times: [ eth0: link down]

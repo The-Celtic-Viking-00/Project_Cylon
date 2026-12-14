@@ -1,0 +1,13 @@
+# /etc/audit/rules.d/05-cylon-quiet.rules on CYLON01 only (noise tuning, Don's card 2026-12-14).
+# Cylon's feeder (user cylon, every minute) runs small helper programs and the AWS CLI to copy logs in. Their
+# execve records were 34,000 rows a day of Cylon watching itself. These "never" rules skip only those programs,
+# only for user cylon. Shells and interpreters (bash, sh, python) are NOT skipped: a shell or script started as
+# cylon (say, after a break-in to `cylon serve`) is still recorded. The 05- name makes augenrules load these
+# before lab-exec.rules, because the first matching exit rule wins.
+# AWS_EXE is replaced at install time with `readlink -f "$(command -v aws)"` (the CLI's real path, which has its
+# version in it). Re-run the install step after an AWS CLI update.
+-a never,exit -F arch=b64 -S execve -F uid=cylon -F exe=/usr/bin/date
+-a never,exit -F arch=b64 -S execve -F uid=cylon -F exe=/usr/bin/seq
+-a never,exit -F arch=b64 -S execve -F uid=cylon -F exe=/usr/bin/find
+-a never,exit -F arch=b64 -S execve -F uid=cylon -F exe=/usr/bin/mv
+-a never,exit -F arch=b64 -S execve -F uid=cylon -F exe=AWS_EXE

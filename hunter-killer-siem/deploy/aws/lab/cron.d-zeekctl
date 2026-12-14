@@ -1,0 +1,2 @@
+# /etc/cron.d/zeekctl on LNX01: zeekctl's housekeeping (restarts a crashed Zeek, rotates and expires logs).
+*/5 * * * * root /opt/zeek/bin/zeekctl cron

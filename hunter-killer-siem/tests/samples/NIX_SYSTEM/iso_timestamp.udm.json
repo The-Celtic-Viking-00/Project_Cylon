@@ -1,0 +1,95 @@
+[
+  {
+    "metadata": {
+      "event_type": "SERVICE_START",
+      "event_timestamp": "2026-12-10T03:10:00.123456Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "systemd",
+      "product_event_type": "systemd_started",
+      "description": "2026-12-10T03:10:00.123456+00:00 web1 systemd[1]: Started Daily apt download activities."
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "systemd",
+      "process": {
+        "pid": "1"
+      }
+    },
+    "target": {
+      "application": "Daily apt download activities"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "PROCESS_LAUNCH",
+      "event_timestamp": "2026-12-10T03:11:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "CRON",
+      "product_event_type": "cron_command",
+      "description": "2026-12-10T03:11:00+00:00 web1 CRON[2201]: (root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)"
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "CRON",
+      "process": {
+        "pid": "2201"
+      }
+    },
+    "target": {
+      "user": {
+        "userid": "root"
+      },
+      "process": {
+        "command_line": "command -v debian-sa1 > /dev/null && debian-sa1 1 1"
+      }
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-10T09:12:00.123000Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "systemd-logind",
+      "product_event_type": "logind_new_session",
+      "description": "2026-12-10T03:12:00.123-06:00 web1 systemd-logind[512]: New session 7 of user don."
+    },
+    "target": {
+      "hostname": "web1",
+      "application": "systemd-logind",
+      "process": {
+        "pid": "512"
+      },
+      "user": {
+        "userid": "don"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "additional": {
+      "session_id": "7"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GENERIC_EVENT",
+      "event_timestamp": "2026-12-10T03:13:00Z",
+      "log_type": "NIX_SYSTEM",
+      "vendor_name": "Linux",
+      "product_name": "kernel",
+      "product_event_type": "generic",
+      "description": "2026-12-10T03:13:00Z web1 kernel: eth0: link up"
+    },
+    "principal": {
+      "hostname": "web1",
+      "application": "kernel"
+    }
+  }
+]

@@ -1,0 +1,130 @@
+[
+  {
+    "metadata": {
+      "event_type": "USER_LOGIN",
+      "event_timestamp": "2026-12-10T06:10:00Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Security-Auditing",
+      "product_event_type": "4624",
+      "product_log_id": "7101",
+      "description": "An account was successfully logged on."
+    },
+    "principal": {
+      "hostname": "WS2",
+      "ip": [
+        "192.0.2.15"
+      ],
+      "port": 49833
+    },
+    "target": {
+      "hostname": "DC1.lab.example",
+      "user": {
+        "userid": "carol"
+      },
+      "administrative_domain": "LAB"
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ],
+    "extensions": {
+      "auth": {
+        "type": "AUTHTYPE_UNSPECIFIED",
+        "mechanism": [
+          "REMOTE_INTERACTIVE"
+        ]
+      }
+    },
+    "additional": {
+      "Version": "0",
+      "Level": "0",
+      "Task": "12544",
+      "Opcode": "0",
+      "Keywords": "0x8020000000000000",
+      "ProcessID": "636",
+      "ThreadID": "712",
+      "Channel": "Security",
+      "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+      "LogonType": "10"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "USER_CREATION",
+      "event_timestamp": "2026-12-10T06:12:00Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Security-Auditing",
+      "product_event_type": "4720",
+      "product_log_id": "7102"
+    },
+    "principal": {
+      "hostname": "DC1.lab.example",
+      "user": {
+        "userid": "carol"
+      },
+      "administrative_domain": "LAB"
+    },
+    "target": {
+      "user": {
+        "userid": "svc-temp",
+        "windows_sid": "S-1-5-21-1111111111-2222222222-3333333333-1110"
+      },
+      "administrative_domain": "LAB"
+    },
+    "additional": {
+      "Version": "0",
+      "Level": "0",
+      "Task": "13824",
+      "Opcode": "0",
+      "Keywords": "0x8020000000000000",
+      "ProcessID": "636",
+      "ThreadID": "712",
+      "Channel": "Security",
+      "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+      "SamAccountName": "svc-temp",
+      "DisplayName": "%%1793"
+    }
+  },
+  {
+    "metadata": {
+      "event_type": "GROUP_MODIFICATION",
+      "event_timestamp": "2026-12-10T06:12:30Z",
+      "log_type": "WINEVTLOG",
+      "vendor_name": "Microsoft",
+      "product_name": "Microsoft-Windows-Security-Auditing",
+      "product_event_type": "4732",
+      "product_log_id": "7103"
+    },
+    "principal": {
+      "hostname": "DC1.lab.example",
+      "user": {
+        "userid": "carol"
+      }
+    },
+    "target": {
+      "user": {
+        "userid": "S-1-5-21-1111111111-2222222222-3333333333-1110",
+        "windows_sid": "S-1-5-21-1111111111-2222222222-3333333333-1110"
+      }
+    },
+    "additional": {
+      "Version": "0",
+      "Level": "0",
+      "Task": "13826",
+      "Opcode": "0",
+      "Keywords": "0x8020000000000000",
+      "ProcessID": "636",
+      "ThreadID": "712",
+      "Channel": "Security",
+      "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+      "group_name": "Administrators",
+      "TargetDomainName": "Builtin",
+      "TargetSid": "S-1-5-32-544"
+    }
+  }
+]

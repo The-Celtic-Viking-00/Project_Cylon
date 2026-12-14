@@ -1,0 +1,18 @@
+		<!--Cylon noise tuning (Don's card 2026-12-14): add these inside the existing ProcessCreate onmatch="exclude"
+		    group of \\lab.local\NETLOGON\Cylon\sysmonconfig.xml. Each one is a fixed program started by a fixed
+		    parent, by full path, so an attacker's own auditpol, net or route is still recorded.-->
+		<Rule groupRelation="and">
+			<!--Wazuh's policy checks read the audit policy every few minutes (782 a day on DC01 and WS01).-->
+			<ParentImage condition="is">C:\Program Files (x86)\ossec-agent\wazuh-agent.exe</ParentImage>
+			<Image condition="is">C:\Windows\SysWOW64\auditpol.exe</Image>
+		</Rule>
+		<Rule groupRelation="and">
+			<!--Wazuh's policy checks also run net.exe (266 a day).-->
+			<ParentImage condition="is">C:\Program Files (x86)\ossec-agent\wazuh-agent.exe</ParentImage>
+			<Image condition="is">C:\Windows\SysWOW64\net.exe</Image>
+		</Rule>
+		<Rule groupRelation="and">
+			<!--The AWS startup service sets routes to the metadata service (460 a day).-->
+			<ParentImage condition="is">C:\Program Files\Amazon\EC2Launch\EC2Launch.exe</ParentImage>
+			<Image condition="is">C:\Windows\System32\ROUTE.EXE</Image>
+		</Rule>

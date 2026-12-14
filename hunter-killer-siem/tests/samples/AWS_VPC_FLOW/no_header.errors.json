@@ -1,0 +1,6 @@
+[
+  [
+    0,
+    "the first line is not a VPC Flow header (unique field names made of a-z, 0-9 and -); the columns can't be named"
+  ]
+]

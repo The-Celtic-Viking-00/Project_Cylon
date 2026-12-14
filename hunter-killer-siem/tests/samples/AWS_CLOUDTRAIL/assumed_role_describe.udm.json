@@ -1,0 +1,49 @@
+[
+  {
+    "metadata": {
+      "event_type": "USER_RESOURCE_ACCESS",
+      "event_timestamp": "2026-12-10T03:55:12Z",
+      "log_type": "AWS_CLOUDTRAIL",
+      "vendor_name": "AMAZON",
+      "product_name": "AWS CloudTrail",
+      "product_event_type": "DescribeInstances",
+      "product_log_id": "aaaaaaaa-bbbb-cccc-dddd-000000000001"
+    },
+    "principal": {
+      "user": {
+        "userid": "OpsReadOnly"
+      },
+      "ip": [
+        "198.51.100.23"
+      ]
+    },
+    "additional": {
+      "userIdentity.arn": "arn:aws:sts::111122223333:assumed-role/OpsReadOnly/ops-session",
+      "session_name": "ops-session",
+      "userIdentity.accountId": "111122223333",
+      "userIdentity.accessKeyId": "ASIAEXAMPLEKEY000001",
+      "recipientAccountId": "111122223333",
+      "readOnly": "true",
+      "eventType": "AwsApiCall",
+      "requestParameters": "{\"filterSet\":{},\"instancesSet\":{}}"
+    },
+    "target": {
+      "application": "ec2.amazonaws.com",
+      "location": {
+        "name": "us-east-1"
+      }
+    },
+    "network": {
+      "http": {
+        "user_agent": "aws-cli/2.15.0 Python/3.11.6 Linux/6.1 exe/x86_64"
+      }
+    },
+    "security_result": [
+      {
+        "action": [
+          "ALLOW"
+        ]
+      }
+    ]
+  }
+]

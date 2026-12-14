@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{# One alert (Phase 5, Block 5.9; Phase 9, Block 9.4: the mockup's layout). Left: the open alerts.
+   Right: the alert, its rule, match values and outcomes as cards, the timeline, its events, the
+   rule's text and the detections. #}
+{% block main %}
+<aside class="alert-list" aria-labelledby="open-title">
+<h2 id="open-title">Open alerts</h2>
+{% if open_alerts %}
+<ul>
+{% for item in open_alerts %}
+<li><a href="/alerts/{{ item.alert_id }}"{% if item.alert_id == alert.alert_id %} aria-current="page"{% endif %}>
+<span class="chip {{ item.severity|severity_chip }}">{{ item.severity|visible }}</span> <span class="num">#{{ item.alert_id }}</span>
+<span class="rule">{{ item.rule_name|visible }}</span>
+<span class="meta">{% for name, found in item.match_values %}{{ name|visible }}={{ found|json }}{% if not loop.last %} {% endif %}{% endfor %} · {{ item.last_seen|utc }}</span>
+</a></li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="meta">No open alerts.</p>
+{% endif %}
+<p class="meta"><a href="/alerts">Every alert</a></p>
+</aside>
+<div class="alert-main">
+<p class="alert-head"><span class="chip {{ alert.severity|severity_chip }}">{{ alert.severity|visible }}</span> Alert #{{ alert.alert_id }} · <span class="status-{{ alert.status }}">{{ alert.status }}</span> · raised {{ alert.first_seen|utc }}{% if alert.closed_at %} · closed {{ alert.closed_at|utc }}{% endif %}</p>
+<h1>{{ alert.rule_name|visible }}</h1>
+{% if rule is none %}
+<p class="notice">The rule {{ alert.rule_name|visible }} does not load now (renamed, removed or broken; see Rules), so its description and text can't be shown.</p>
+{% else %}
+{% if rule.meta.description %}<p class="desc">{{ rule.meta.description|visible }}</p>{% endif %}
+{% if changed %}<p class="meta">The rule file has changed since some of these detections were made: the text below is today's.</p>{% endif %}
+{% endif %}
+{% if alert.status == "open" %}
+{# A plain form: works without JavaScript. The guard refuses it from any other site. #}
+<form method="post" action="/alerts/{{ alert.alert_id }}/close"><button type="submit">Close this alert</button> <span class="meta">Closing is final: a later detection opens a new alert.</span></form>
+{% endif %}
+<div class="cards">
+{% for name, found in alert.match_values %}
+<div class="card"><span class="k">${{ name|visible }}</span><span class="v">{{ found|json }}</span></div>
+{% endfor %}
+{% if latest %}
+{% for name, found in latest.outcomes.items() %}
+<div class="card outcome"><span class="k">${{ name|visible }}</span><span class="v">{{ found|json }}</span></div>
+{% endfor %}
+{% endif %}
+</div>
+<table class="fields">
+<tr><th>Events from</th><td>{{ alert.first_start|utc }} to {{ alert.last_end|utc }}</td></tr>
+<tr><th>First seen</th><td>{{ alert.first_seen|utc }}</td></tr>
+<tr><th>Last seen</th><td>{{ alert.last_seen|utc }}</td></tr>
+<tr><th>Detections</th><td>{{ alert.detection_count }}</td></tr>
+</table>
+<section class="timeline">
+<h2>Match window: {{ alert.first_start|utc }} to {{ alert.last_end|utc }}</h2>
+{% if dots %}
+{# Positions are SVG attributes, which the page's policy allows; colours are classes. #}
+<svg viewBox="0 0 1000 64" role="img" aria-label="{{ dots|length }} events across the match window" class="timeline-svg">
+<line x1="24" y1="32" x2="976" y2="32" class="axis"></line>
+{% for dot in dots %}
+<a href="/events/{{ dot.event_id }}"><circle cx="{{ dot.x }}" cy="32" r="7" class="{{ dot.css }}"><title>{{ dot.label|visible }}</title></circle></a>
+{% endfor %}
+</svg>
+<p class="legend"><span class="key dot-allow"></span> ALLOW <span class="key dot-block"></span> BLOCK <span class="key dot-other"></span> other</p>
+{% else %}
+<p class="meta">No stored event to draw.</p>
+{% endif %}
+</section>
+<section>
+<h2>Events in this alert</h2>
+{% if rows %}
+<table class="results">
+<thead><tr><th>Time (UTC)</th><th>Event type</th><th>Principal</th><th>target.user.userid</th><th>Action</th><th>product_event_type</th></tr></thead>
+<tbody>
+{% for row in rows %}
+<tr>
+<td class="time"><a href="/events/{{ row.event_id }}">{{ row.event.metadata.event_timestamp|utc }}</a></td>
+<td class="type">{{ row.event.metadata.event_type.value }}</td>
+<td class="noun">{% if row.principal.hostname is not none %}<div class="host">{{ row.principal.hostname|visible }}</div>{% endif %}{% for address in row.principal.addresses %}<div class="ip">{{ address.ip|visible }}{% if address.place %} <span class="geo">{{ address.place|visible }}</span>{% endif %}</div>{% endfor %}</td>
+<td class="noun">{% if row.target.user is not none %}<span class="user">{{ row.target.user|visible }}</span>{% endif %}</td>
+<td class="action">{% for action, chip in row.actions %}<span class="chip {{ chip }}">{{ action }}</span>{% endfor %}</td>
+<td class="log">{{ (row.event.metadata.product_event_type or "")|visible }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endif %}
+<p class="meta">Showing {{ rows|length }} of {{ events.stored }} stored event{{ "" if events.stored == 1 else "s" }}{% if events.unreadable %} ({{ events.unreadable }} can't be read by this version: reprocess their file){% endif %}{% if listed > events.stored %}; {{ listed - events.stored }} more listed but removed by retention{% endif %}.</p>
+</section>
+{% if rule_text is not none %}
+<section>
+<h2>Rule (YARA-L 2.0)</h2>
+<pre class="rule-text"><code>{{ rule_text }}</code></pre>
+</section>
+{% endif %}
+<section>
+<h2>Detections</h2>
+{% for detection in detections %}
+<section class="detection">
+<h3>{{ detection.window_start|utc }}{% if detection.window_end != detection.window_start %} to {{ detection.window_end|utc }}{% endif %}</h3>
+<p class="meta">{{ detection.event_count }} event{% if detection.event_count != 1 %}s{% endif %}{% if detection.event_ids|length < detection.event_count %} ({{ detection.event_ids|length }} listed){% endif %}. Rule version {{ detection.rule_version[:12] }}.</p>
+{% if detection.outcomes %}
+<table class="fields">
+{% for name, found in detection.outcomes.items() %}
+<tr><th>${{ name }}</th><td>{{ found|json }}</td></tr>
+{% endfor %}
+</table>
+{% endif %}
+<ul class="events">
+{% for event_id in detection.event_ids %}
+{# Retention removes events before detections: a gone event is named, not linked. #}
+{% if event_id in stored %}<li><a href="/events/{{ event_id }}">{{ event_id[:16] }}</a></li>
+{% else %}<li class="gone">{{ event_id[:16] }} <span class="meta">(no longer stored: removed by retention)</span></li>
+{% endif %}
+{% endfor %}
+</ul>
+</section>
+{% endfor %}
+</section>
+</div>
+{% endblock %}

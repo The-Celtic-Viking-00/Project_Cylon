@@ -1,0 +1,22 @@
+[
+  [
+    2,
+    "the row has 13 values; the header names 14 fields"
+  ],
+  [
+    3,
+    "start is not a whole number of seconds since 1970"
+  ],
+  [
+    4,
+    "event does not fit UDM: principal.ip.0: value is not a valid IPv4 or IPv6 address"
+  ],
+  [
+    5,
+    "event does not fit UDM: target.port: Input should be less than or equal to 65535"
+  ],
+  [
+    6,
+    "action is not ACCEPT, REJECT or -"
+  ]
+]

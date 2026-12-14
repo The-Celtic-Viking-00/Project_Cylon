@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Rules</h1>
+{% if missing %}
+<p class="count">No rules: {{ rules_dir|visible }} does not exist (HK_RULES_DIR).</p>
+{% else %}
+<p class="meta">From {{ rules_dir|visible }}. Times are UTC.</p>
+<table class="rules">
+<thead><tr><th>Rule</th><th>Severity</th><th>Shape</th><th>Description</th><th>Last run</th><th>Read up to</th><th>Error</th></tr></thead>
+<tbody>
+{% for rule in rules %}
+<tr>
+<td class="mono">{{ rule.name }}</td>
+<td><span class="chip {{ rule.severity|severity_chip }}">{{ rule.severity|visible }}</span></td>
+<td>{% if rule.window %}match {{ rule.match|join(", ") }} over {{ rule.window }}{% else %}single event{% endif %}</td>
+<td>{{ rule.description|visible }}</td>
+<td>{% if rule.last_run_at %}{{ rule.last_run_at }}{% else %}never{% endif %}</td>
+<td>{{ rule.last_ingested or "" }}</td>
+<td>{% if rule.last_error %}<span class="chip chip-block">error</span> {{ rule.last_error|visible }}{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% if errors %}
+<h2>Files that did not load</h2>
+<ul class="errors">
+{% for error in errors %}
+<li>{{ error.file|visible }}: {{ error.message|visible }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% endif %}
+{% endblock %}

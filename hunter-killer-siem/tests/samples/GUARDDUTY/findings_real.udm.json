@@ -1,0 +1,255 @@
+[
+ {
+  "metadata": {
+   "event_type": "NETWORK_DNS",
+   "event_timestamp": "2026-12-14T01:36:24Z",
+   "log_type": "GUARDDUTY",
+   "vendor_name": "AMAZON",
+   "product_name": "AWS GuardDuty",
+   "product_event_type": "Backdoor:EC2/C&CActivity.B!DNS"
+  },
+  "principal": {
+   "ip": [
+    "10.0.0.1",
+    "10.0.0.2",
+    "10.0.0.3",
+    "10.0.0.4"
+   ],
+   "resource": {
+    "name": "i-REDACTED",
+    "resource_type": "VIRTUAL_MACHINE"
+   }
+  },
+  "network": {
+   "ip_protocol": "UDP",
+   "application_protocol": "DNS",
+   "dns": {
+    "questions": [
+     {
+      "name": "GeneratedFindingDomainName"
+     }
+    ]
+   }
+  },
+  "security_result": [
+   {
+    "rule_name": "Backdoor:EC2/C&CActivity.B!DNS",
+    "rule_id": "0f85c568997a4e4295fd39e2546110b9",
+    "summary": "The EC2 instance i-REDACTED queried a known Command & Control server domain name.",
+    "description": "The EC2 instance i-REDACTED is querying a domain name associated with a known Command & Control server.",
+    "severity": "HIGH"
+   }
+  ],
+  "additional": {
+   "schemaVersion": "2.0",
+   "accountId": "ACCOUNT_ID",
+   "region": "us-east-2",
+   "partition": "aws",
+   "arn": "arn:aws:guardduty:us-east-2:ACCOUNT_ID:detector/GUARDDUTY_DETECTOR_ID/finding/0f85c568997a4e4295fd39e2546110b9",
+   "resource.resourceType": "Instance",
+   "resource.instanceDetails.instanceType": "c3.large",
+   "resource.instanceDetails.outpostArn": "arn:aws:outposts:us-west-2:123456789000:outpost/op-0fbc006e9abbc73c3",
+   "resource.instanceDetails.launchTime": "2017-12-19T01:37:35.000Z",
+   "resource.instanceDetails.productCodes": "[{\"productCodeId\":\"GeneratedFindingProductCodeId1\",\"productCodeType\":\"marketplace\"},{\"productCodeId\":\"GeneratedFindingProductCodeId2\",\"productCodeType\":\"marketplace\"},{\"productCodeId\":\"GeneratedFindingProductCodeId3\",\"productCodeType\":\"marketplace\"},{\"productCodeId\":\"GeneratedFindingProductCodeId4\",\"productCodeType\":\"marketplace\"},{\"productCodeId\":\"GeneratedFindingProductCodeId5\",\"productCodeType\":\"marketplace\"}]",
+   "resource.instanceDetails.iamInstanceProfile.arn": "arn:aws:iam::ACCOUNT_ID:instance-profile/generated",
+   "resource.instanceDetails.iamInstanceProfile.id": "GeneratedFindingInstanceProfileId",
+   "resource.instanceDetails.networkInterfaces": "[{\"ipv6Addresses\":[],\"networkInterfaceId\":\"eni-REDACTED\",\"privateDnsName\":\"GeneratedFindingPrivateDnsName1\",\"privateIpAddress\":\"10.0.0.1\",\"privateIpAddresses\":[{\"privateDnsName\":\"GeneratedFindingPrivateName1\",\"privateIpAddress\":\"10.0.0.1\"},{\"privateDnsName\":\"GeneratedFindingPrivateName2\",\"privateIpAddress\":\"10.0.0.2\"},{\"privateDnsName\":\"GeneratedFindingPrivateName3\",\"privateIpAddress\":\"10.0.0.3\"},{\"privateDnsName\":\"GeneratedFindingPrivateName4\",\"privateIpAddress\":\"10.0.0.4\"}],\"publicDnsName\":\"GeneratedFindingPublicDNSName1\",\"publicIp\":\"198.51.100.1\",\"securityGroups\":[{\"groupId\":\"GeneratedFindingSecurityId1\",\"groupName\":\"GeneratedFindingSecurityGroupName1\"},{\"groupId\":\"GeneratedFindingSecurityId2\",\"groupName\":\"GeneratedFindingSecurityGroupName2\"},{\"groupId\":\"GeneratedFindingSecurityId3\",\"groupName\":\"GeneratedFindingSecurityGroupName3\"},{\"groupId\":\"GeneratedFindingSecurityId4\",\"groupName\":\"GeneratedFindingSecurityGroupName4\"}],\"subnetId\":\"GeneratedFindingSubnetId1\",\"vpcId\":\"vpc-generatedvpcid1\"},{\"ipv6Addresses\":[],\"networkInterfaceId\":\"eni-REDACTED\",\"privateDnsName\":\"GeneratedFindingPrivateDnsName2\",\"privateIpAddress\":\"10.0.0.2\",\"privateIpAddresses\":[{\"privateDnsName\":\"GeneratedFindingPrivateName1\",\"privateIpAddress\":\"10.0.0.1\"},{\"privateDnsName\":\"GeneratedFindingPrivateName2\",\"privateIpAddress\":\"10.0.0.2\"},{\"privateDnsName\":\"GeneratedFindingPrivateName3\",\"privateIpAddress\":\"10.0.0.3\"},{\"privateDnsName\":\"GeneratedFindingPrivateName4\",\"privateIpAddress\":\"10.0.0.4\"}],\"publicDnsName\":\"GeneratedFindingPublicDNSName2\",\"publicIp\":\"198.51.100.2\",\"securityGroups\":[{\"groupId\":\"GeneratedFindingSecurityId1\",\"groupName\":\"GeneratedFindingSecurityGroupName1\"},{\"groupId\":\"GeneratedFindingSecurityId2\",\"groupName\":\"GeneratedFindingSecurityGroupName2\"},{\"groupId\":\"GeneratedFindingSecurityId3\",\"groupName\":\"GeneratedFindingSecurityGroupName3\"},{\"groupId\":\"GeneratedFindingSecurityId4\",\"groupName\":\"GeneratedFindingSecurityGroupName4\"}],\"subnetId\":\"GeneratedFindingSubnetId2\",\"vpcId\":\"vpc-generatedvpcid2\"},{\"ipv6Addresses\":[],\"networkInterfaceId\":\"eni-REDACTED\",\"privateDnsName\":\"GeneratedFindingPrivateDnsName3\",\"privateIpAddress\":\"10.0.0.3\",\"privateIpAddresses\":[{\"privateDnsName\":\"GeneratedFindingPrivateName1\",\"privateIpAddress\":\"10.0.0.1\"},{\"privateDnsName\":\"GeneratedFindingPrivateName2\",\"privateIpAddress\":\"10.0.0.2\"},{\"privateDnsName\":\"GeneratedFindingPrivateName3\",\"privateIpAddress\":\"10.0.0.3\"},{\"privateDnsName\":\"GeneratedFindingPrivateName4\",\"privateIpAddress\":\"10.0.0.4\"}],\"publicDnsName\":\"GeneratedFindingPublicDNSName3\",\"publicIp\":\"198.51.100.3\",\"securityGroups\":[{\"groupId\":\"GeneratedFindingSecurityId1\",\"groupName\":\"GeneratedFindingSecurityGroupName1\"},{\"groupId\":\"GeneratedFindingSecurityId2\",\"groupName\":\"GeneratedFindingSecurityGroupName2\"},{\"groupId\":\"GeneratedFindingSecurityId3\",\"groupName\":\"GeneratedFindingSecurityGroupName3\"},{\"groupId\":\"GeneratedFindingSecurityId4\",\"groupName\":\"GeneratedFindingSecurityGroupName4\"}],\"subnetId\":\"GeneratedFindingSubnetId3\",\"vpcId\":\"vpc-generatedvpcid3\"},{\"ipv6Addresses\":[],\"networkInterfaceId\":\"eni-REDACTED\",\"privateDnsName\":\"GeneratedFindingPrivateDnsName4\",\"privateIpAddress\":\"10.0.0.4\",\"privateIpAddresses\":[{\"privateDnsName\":\"GeneratedFindingPrivateName1\",\"privateIpAddress\":\"10.0.0.1\"},{\"privateDnsName\":\"GeneratedFindingPrivateName2\",\"privateIpAddress\":\"10.0.0.2\"},{\"privateDnsName\":\"GeneratedFindingPrivateName3\",\"privateIpAddress\":\"10.0.0.3\"},{\"privateDnsName\":\"GeneratedFindingPrivateName4\",\"privateIpAddress\":\"10.0.0.4\"}],\"publicDnsName\":\"GeneratedFindingPublicDNSName4\",\"publicIp\":\"198.51.100.4\",\"securityGroups\":[{\"groupId\":\"GeneratedFindingSecurityId1\",\"groupName\":\"GeneratedFindingSecurityGroupName1\"},{\"groupId\":\"GeneratedFindingSecurityId2\",\"groupName\":\"GeneratedFindingSecurityGroupName2\"},{\"groupId\":\"GeneratedFindingSecurityId3\",\"groupName\":\"GeneratedFindingSecurityGroupName3\"},{\"groupId\":\"GeneratedFindingSecurityId4\",\"groupName\":\"GeneratedFindingSecurityGroupName4\"}],\"subnetId\":\"GeneratedFindingSubnetId4\",\"vpcId\":\"vpc-generatedvpcid4\"}]",
+   "resource.instanceDetails.tags": "[{\"key\":\"GeneratedFindingInstaceTag1\",\"value\":\"GeneratedFindingInstaceValue1\"},{\"key\":\"GeneratedFindingInstaceTag2\",\"value\":\"GeneratedFindingInstaceTagValue2\"},{\"key\":\"GeneratedFindingInstaceTag3\",\"value\":\"GeneratedFindingInstaceTagValue3\"},{\"key\":\"GeneratedFindingInstaceTag4\",\"value\":\"GeneratedFindingInstaceTagValue4\"},{\"key\":\"GeneratedFindingInstaceTag5\",\"value\":\"GeneratedFindingInstaceTagValue5\"},{\"key\":\"GeneratedFindingInstaceTag6\",\"value\":\"GeneratedFindingInstaceTagValue6\"},{\"key\":\"GeneratedFindingInstaceTag7\",\"value\":\"GeneratedFindingInstaceTagValue7\"},{\"key\":\"GeneratedFindingInstaceTag8\",\"value\":\"GeneratedFindingInstaceTagValue8\"},{\"key\":\"GeneratedFindingInstaceTag9\",\"value\":\"GeneratedFindingInstaceTagValue9\"}]",
+   "resource.instanceDetails.instanceState": "running",
+   "resource.instanceDetails.availabilityZone": "generated-az-1a",
+   "resource.instanceDetails.imageId": "ami-99999999",
+   "resource.instanceDetails.imageDescription": "GeneratedFindingInstaceImageDescription",
+   "service.serviceName": "guardduty",
+   "service.detectorId": "GUARDDUTY_DETECTOR_ID",
+   "service.featureName": "DnsQueryLogs",
+   "service.action.actionType": "DNS_REQUEST",
+   "service.action.dnsRequestAction.blocked": "false",
+   "service.action.dnsRequestAction.domainWithSuffix": "GeneratedFindingSLDwithTLD",
+   "service.resourceRole": "TARGET",
+   "service.additionalInfo.threatListName": "GeneratedFindingThreatListName",
+   "service.additionalInfo.sample": "true",
+   "service.additionalInfo.value": "{\"threatListName\":\"GeneratedFindingThreatListName\",\"sample\":true}",
+   "service.additionalInfo.type": "default",
+   "service.evidence.threatIntelligenceDetails": "[{\"threatListName\":\"GeneratedFindingThreatListName1\",\"threatNames\":[\"GeneratedFindingThreatName1\",\"GeneratedFindingThreatName2\",\"GeneratedFindingThreatName3\",\"GeneratedFindingThreatName4\"]},{\"threatListName\":\"GeneratedFindingThreatListName2\",\"threatNames\":[\"GeneratedFindingThreatName1\",\"GeneratedFindingThreatName2\",\"GeneratedFindingThreatName3\",\"GeneratedFindingThreatName4\"]},{\"threatListName\":\"GeneratedFindingThreatListName3\",\"threatNames\":[\"GeneratedFindingThreatName1\",\"GeneratedFindingThreatName2\",\"GeneratedFindingThreatName3\",\"GeneratedFindingThreatName4\"]},{\"threatListName\":\"GeneratedFindingThreatListName4\",\"threatNames\":[\"GeneratedFindingThreatName1\",\"GeneratedFindingThreatName2\",\"GeneratedFindingThreatName3\",\"GeneratedFindingThreatName4\"]}]",
+   "service.eventFirstSeen": "2026-12-14T00:25:16.000Z",
+   "service.archived": "false",
+   "service.count": "2",
+   "severity": "8",
+   "createdAt": "2026-12-14T00:25:16.080Z",
+   "updatedAt": "2026-12-14T01:36:24.169Z"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "NETWORK_CONNECTION",
+   "event_timestamp": "2026-12-14T01:36:24Z",
+   "log_type": "GUARDDUTY",
+   "vendor_name": "AMAZON",
+   "product_name": "AWS GuardDuty",
+   "product_event_type": "UnauthorizedAccess:EC2/SSHBruteForce"
+  },
+  "principal": {
+   "ip": [
+    "198.51.100.0"
+   ],
+   "port": 32794
+  },
+  "target": {
+   "ip": [
+    "10.0.0.23",
+    "10.0.0.1",
+    "10.0.0.2",
+    "10.0.0.3",
+    "10.0.0.4"
+   ],
+   "port": 22,
+   "resource": {
+    "name": "i-REDACTED",
+    "resource_type": "VIRTUAL_MACHINE"
+   }
+  },
+  "network": {
+   "ip_protocol": "TCP",
+   "direction": "INBOUND"
+  },
+  "security_result": [
+   {
+    "rule_name": "UnauthorizedAccess:EC2/SSHBruteForce",
+    "rule_id": "36d4bce1aef34241910ed37eb11b94e5",
+    "summary": "An EC2 instance was involved in SSH brute force attacks.",
+    "description": "An EC2 instance has been involved in SSH brute force attacks.",
+    "severity": "LOW"
+   }
+  ],
+  "additional": {
+   "schemaVersion": "2.0",
+   "accountId": "ACCOUNT_ID",
+   "region": "us-east-2",
+   "partition": "aws",
+   "arn": "arn:aws:guardduty:us-east-2:ACCOUNT_ID:detector/GUARDDUTY_DETECTOR_ID/finding/36d4bce1aef34241910ed37eb11b94e5",
+   "resource.resourceType": "Instance",
+   "resource.instanceDetails.instanceType": "m3.xlarge",
+   "resource.instanceDetails.outpostArn": "arn:aws:outposts:us-west-2:123456789000:outpost/op-0fbc006e9abbc73c3",
+   "resource.instanceDetails.launchTime": "2016-08-02T02:05:06.000Z",
+   "resource.instanceDetails.productCodes": "[{\"productCodeId\":\"GeneratedFindingProductCodeId1\",\"productCodeType\":\"marketplace\"},{\"productCodeId\":\"GeneratedFindingProductCodeId2\",\"productCodeType\":\"marketplace\"},{\"productCodeId\":\"GeneratedFindingProductCodeId3\",\"productCodeType\":\"marketplace\"},{\"productCodeId\":\"GeneratedFindingProductCodeId4\",\"productCodeType\":\"marketplace\"},{\"productCodeId\":\"GeneratedFindingProductCodeId5\",\"productCodeType\":\"marketplace\"}]",
+   "resource.instanceDetails.iamInstanceProfile.arn": "arn:aws:iam::ACCOUNT_ID:instance-profile/generated",
+   "resource.instanceDetails.iamInstanceProfile.id": "GeneratedFindingInstanceProfileId",
+   "resource.instanceDetails.networkInterfaces": "[{\"ipv6Addresses\":[],\"networkInterfaceId\":\"eni-REDACTED\",\"privateDnsName\":\"GeneratedFindingPrivateDnsName1\",\"privateIpAddress\":\"10.0.0.1\",\"privateIpAddresses\":[{\"privateDnsName\":\"GeneratedFindingPrivateName1\",\"privateIpAddress\":\"10.0.0.1\"},{\"privateDnsName\":\"GeneratedFindingPrivateName2\",\"privateIpAddress\":\"10.0.0.2\"},{\"privateDnsName\":\"GeneratedFindingPrivateName3\",\"privateIpAddress\":\"10.0.0.3\"},{\"privateDnsName\":\"GeneratedFindingPrivateName4\",\"privateIpAddress\":\"10.0.0.4\"}],\"publicDnsName\":\"GeneratedFindingPublicDNSName1\",\"publicIp\":\"198.51.100.1\",\"securityGroups\":[{\"groupId\":\"GeneratedFindingSecurityId1\",\"groupName\":\"GeneratedFindingSecurityGroupName1\"},{\"groupId\":\"GeneratedFindingSecurityId2\",\"groupName\":\"GeneratedFindingSecurityGroupName2\"},{\"groupId\":\"GeneratedFindingSecurityId3\",\"groupName\":\"GeneratedFindingSecurityGroupName3\"},{\"groupId\":\"GeneratedFindingSecurityId4\",\"groupName\":\"GeneratedFindingSecurityGroupName4\"}],\"subnetId\":\"GeneratedFindingSubnetId1\",\"vpcId\":\"vpc-generatedvpcid1\"},{\"ipv6Addresses\":[],\"networkInterfaceId\":\"eni-REDACTED\",\"privateDnsName\":\"GeneratedFindingPrivateDnsName2\",\"privateIpAddress\":\"10.0.0.2\",\"privateIpAddresses\":[{\"privateDnsName\":\"GeneratedFindingPrivateName1\",\"privateIpAddress\":\"10.0.0.1\"},{\"privateDnsName\":\"GeneratedFindingPrivateName2\",\"privateIpAddress\":\"10.0.0.2\"},{\"privateDnsName\":\"GeneratedFindingPrivateName3\",\"privateIpAddress\":\"10.0.0.3\"},{\"privateDnsName\":\"GeneratedFindingPrivateName4\",\"privateIpAddress\":\"10.0.0.4\"}],\"publicDnsName\":\"GeneratedFindingPublicDNSName2\",\"publicIp\":\"198.51.100.2\",\"securityGroups\":[{\"groupId\":\"GeneratedFindingSecurityId1\",\"groupName\":\"GeneratedFindingSecurityGroupName1\"},{\"groupId\":\"GeneratedFindingSecurityId2\",\"groupName\":\"GeneratedFindingSecurityGroupName2\"},{\"groupId\":\"GeneratedFindingSecurityId3\",\"groupName\":\"GeneratedFindingSecurityGroupName3\"},{\"groupId\":\"GeneratedFindingSecurityId4\",\"groupName\":\"GeneratedFindingSecurityGroupName4\"}],\"subnetId\":\"GeneratedFindingSubnetId2\",\"vpcId\":\"vpc-generatedvpcid2\"},{\"ipv6Addresses\":[],\"networkInterfaceId\":\"eni-REDACTED\",\"privateDnsName\":\"GeneratedFindingPrivateDnsName3\",\"privateIpAddress\":\"10.0.0.3\",\"privateIpAddresses\":[{\"privateDnsName\":\"GeneratedFindingPrivateName1\",\"privateIpAddress\":\"10.0.0.1\"},{\"privateDnsName\":\"GeneratedFindingPrivateName2\",\"privateIpAddress\":\"10.0.0.2\"},{\"privateDnsName\":\"GeneratedFindingPrivateName3\",\"privateIpAddress\":\"10.0.0.3\"},{\"privateDnsName\":\"GeneratedFindingPrivateName4\",\"privateIpAddress\":\"10.0.0.4\"}],\"publicDnsName\":\"GeneratedFindingPublicDNSName3\",\"publicIp\":\"198.51.100.3\",\"securityGroups\":[{\"groupId\":\"GeneratedFindingSecurityId1\",\"groupName\":\"GeneratedFindingSecurityGroupName1\"},{\"groupId\":\"GeneratedFindingSecurityId2\",\"groupName\":\"GeneratedFindingSecurityGroupName2\"},{\"groupId\":\"GeneratedFindingSecurityId3\",\"groupName\":\"GeneratedFindingSecurityGroupName3\"},{\"groupId\":\"GeneratedFindingSecurityId4\",\"groupName\":\"GeneratedFindingSecurityGroupName4\"}],\"subnetId\":\"GeneratedFindingSubnetId3\",\"vpcId\":\"vpc-generatedvpcid3\"},{\"ipv6Addresses\":[],\"networkInterfaceId\":\"eni-REDACTED\",\"privateDnsName\":\"GeneratedFindingPrivateDnsName4\",\"privateIpAddress\":\"10.0.0.4\",\"privateIpAddresses\":[{\"privateDnsName\":\"GeneratedFindingPrivateName1\",\"privateIpAddress\":\"10.0.0.1\"},{\"privateDnsName\":\"GeneratedFindingPrivateName2\",\"privateIpAddress\":\"10.0.0.2\"},{\"privateDnsName\":\"GeneratedFindingPrivateName3\",\"privateIpAddress\":\"10.0.0.3\"},{\"privateDnsName\":\"GeneratedFindingPrivateName4\",\"privateIpAddress\":\"10.0.0.4\"}],\"publicDnsName\":\"GeneratedFindingPublicDNSName4\",\"publicIp\":\"198.51.100.4\",\"securityGroups\":[{\"groupId\":\"GeneratedFindingSecurityId1\",\"groupName\":\"GeneratedFindingSecurityGroupName1\"},{\"groupId\":\"GeneratedFindingSecurityId2\",\"groupName\":\"GeneratedFindingSecurityGroupName2\"},{\"groupId\":\"GeneratedFindingSecurityId3\",\"groupName\":\"GeneratedFindingSecurityGroupName3\"},{\"groupId\":\"GeneratedFindingSecurityId4\",\"groupName\":\"GeneratedFindingSecurityGroupName4\"}],\"subnetId\":\"GeneratedFindingSubnetId4\",\"vpcId\":\"vpc-generatedvpcid4\"}]",
+   "resource.instanceDetails.tags": "[{\"key\":\"GeneratedFindingInstanceTag1\",\"value\":\"GeneratedFindingInstanceValue1\"},{\"key\":\"GeneratedFindingInstanceTag2\",\"value\":\"GeneratedFindingInstanceTagValue2\"},{\"key\":\"GeneratedFindingInstanceTag3\",\"value\":\"GeneratedFindingInstanceTagValue3\"},{\"key\":\"GeneratedFindingInstanceTag4\",\"value\":\"GeneratedFindingInstanceTagValue4\"},{\"key\":\"GeneratedFindingInstanceTag5\",\"value\":\"GeneratedFindingInstanceTagValue5\"},{\"key\":\"GeneratedFindingInstanceTag6\",\"value\":\"GeneratedFindingInstanceTagValue6\"},{\"key\":\"GeneratedFindingInstanceTag7\",\"value\":\"GeneratedFindingInstanceTagValue7\"},{\"key\":\"GeneratedFindingInstanceTag8\",\"value\":\"GeneratedFindingInstanceTagValue8\"},{\"key\":\"GeneratedFindingInstanceTag9\",\"value\":\"GeneratedFindingInstanceTagValue9\"}]",
+   "resource.instanceDetails.instanceState": "running",
+   "resource.instanceDetails.availabilityZone": "generated-az-1a",
+   "resource.instanceDetails.imageId": "ami-99999999",
+   "resource.instanceDetails.imageDescription": "GeneratedFindingInstanceImageDescription",
+   "service.serviceName": "guardduty",
+   "service.detectorId": "GUARDDUTY_DETECTOR_ID",
+   "service.featureName": "VpcFlowLogs",
+   "service.action.actionType": "NETWORK_CONNECTION",
+   "service.action.networkConnectionAction.localIpDetails.ipAddressV6": "1234:5678:90ab:cdef:1234:5678:90ab:cde1",
+   "service.action.networkConnectionAction.remoteIpDetails.organization.asn": "-1",
+   "service.action.networkConnectionAction.remoteIpDetails.organization.asnOrg": "GeneratedFindingASNOrg",
+   "service.action.networkConnectionAction.remoteIpDetails.organization.isp": "GeneratedFindingISP",
+   "service.action.networkConnectionAction.remoteIpDetails.organization.org": "GeneratedFindingORG",
+   "service.action.networkConnectionAction.remoteIpDetails.country.countryName": "GeneratedFindingCountryName",
+   "service.action.networkConnectionAction.remoteIpDetails.city.cityName": "GeneratedFindingCityName",
+   "service.action.networkConnectionAction.remoteIpDetails.geoLocation.lat": "0",
+   "service.action.networkConnectionAction.remoteIpDetails.geoLocation.lon": "0",
+   "service.action.networkConnectionAction.remoteIpDetails.ipAddressV6": "1234:5678:90ab:cdef:1234:5678:90ab:cde0",
+   "service.action.networkConnectionAction.remotePortDetails.portName": "Unknown",
+   "service.action.networkConnectionAction.localPortDetails.portName": "SSH",
+   "service.action.networkConnectionAction.localNetworkInterface": "eni-REDACTED",
+   "service.action.networkConnectionAction.blocked": "false",
+   "service.resourceRole": "TARGET",
+   "service.additionalInfo.sample": "true",
+   "service.additionalInfo.value": "{\"sample\":true}",
+   "service.additionalInfo.type": "default",
+   "service.eventFirstSeen": "2026-12-14T00:25:16.000Z",
+   "service.archived": "false",
+   "service.count": "2",
+   "severity": "2",
+   "createdAt": "2026-12-14T00:25:16.106Z",
+   "updatedAt": "2026-12-14T01:36:24.168Z"
+  }
+ },
+ {
+  "metadata": {
+   "event_type": "NETWORK_CONNECTION",
+   "event_timestamp": "2026-12-14T01:36:24Z",
+   "log_type": "GUARDDUTY",
+   "vendor_name": "AMAZON",
+   "product_name": "AWS GuardDuty",
+   "product_event_type": "Recon:EC2/PortProbeUnprotectedPort"
+  },
+  "principal": {
+   "ip": [
+    "198.51.100.0",
+    "198.51.100.1",
+    "198.51.100.2",
+    "198.51.100.3"
+   ]
+  },
+  "target": {
+   "ip": [
+    "10.0.0.23",
+    "10.0.0.1",
+    "10.0.0.2",
+    "10.0.0.3",
+    "10.0.0.4"
+   ],
+   "resource": {
+    "name": "i-REDACTED",
+    "resource_type": "VIRTUAL_MACHINE"
+   }
+  },
+  "network": {
+   "direction": "INBOUND"
+  },
+  "security_result": [
+   {
+    "rule_name": "Recon:EC2/PortProbeUnprotectedPort",
+    "rule_id": "570001c1a1bd4ee3bc94e5c07a89a6cf",
+    "summary": "An unprotected port on EC2 instance i-REDACTED is being probed.",
+    "description": "An EC2 instance has an unprotected port which is being probed by a known malicious host.",
+    "severity": "LOW"
+   }
+  ],
+  "additional": {
+   "schemaVersion": "2.0",
+   "accountId": "ACCOUNT_ID",
+   "region": "us-east-2",
+   "partition": "aws",
+   "arn": "arn:aws:guardduty:us-east-2:ACCOUNT_ID:detector/GUARDDUTY_DETECTOR_ID/finding/570001c1a1bd4ee3bc94e5c07a89a6cf",
+   "resource.resourceType": "Instance",
+   "resource.instanceDetails.instanceType": "m3.xlarge",
+   "resource.instanceDetails.outpostArn": "arn:aws:outposts:us-west-2:123456789000:outpost/op-0fbc006e9abbc73c3",
+   "resource.instanceDetails.launchTime": "2016-08-02T02:05:06.000Z",
+   "resource.instanceDetails.productCodes": "[{\"productCodeId\":\"GeneratedFindingProductCodeId1\",\"productCodeType\":\"marketplace\"},{\"productCodeId\":\"GeneratedFindingProductCodeId2\",\"productCodeType\":\"marketplace\"},{\"productCodeId\":\"GeneratedFindingProductCodeId3\",\"productCodeType\":\"marketplace\"},{\"productCodeId\":\"GeneratedFindingProductCodeId4\",\"productCodeType\":\"marketplace\"},{\"productCodeId\":\"GeneratedFindingProductCodeId5\",\"productCodeType\":\"marketplace\"}]",
+   "resource.instanceDetails.iamInstanceProfile.arn": "arn:aws:iam::ACCOUNT_ID:instance-profile/generated",
+   "resource.instanceDetails.iamInstanceProfile.id": "GeneratedFindingInstanceProfileId",
+   "resource.instanceDetails.networkInterfaces": "[{\"ipv6Addresses\":[],\"networkInterfaceId\":\"eni-REDACTED\",\"privateDnsName\":\"GeneratedFindingPrivateDnsName1\",\"privateIpAddress\":\"10.0.0.1\",\"privateIpAddresses\":[{\"privateDnsName\":\"GeneratedFindingPrivateName1\",\"privateIpAddress\":\"10.0.0.1\"},{\"privateDnsName\":\"GeneratedFindingPrivateName2\",\"privateIpAddress\":\"10.0.0.2\"},{\"privateDnsName\":\"GeneratedFindingPrivateName3\",\"privateIpAddress\":\"10.0.0.3\"},{\"privateDnsName\":\"GeneratedFindingPrivateName4\",\"privateIpAddress\":\"10.0.0.4\"}],\"publicDnsName\":\"GeneratedFindingPublicDNSName1\",\"publicIp\":\"198.51.100.1\",\"securityGroups\":[{\"groupId\":\"GeneratedFindingSecurityId1\",\"groupName\":\"GeneratedFindingSecurityGroupName1\"},{\"groupId\":\"GeneratedFindingSecurityId2\",\"groupName\":\"GeneratedFindingSecurityGroupName2\"},{\"groupId\":\"GeneratedFindingSecurityId3\",\"groupName\":\"GeneratedFindingSecurityGroupName3\"},{\"groupId\":\"GeneratedFindingSecurityId4\",\"groupName\":\"GeneratedFindingSecurityGroupName4\"}],\"subnetId\":\"GeneratedFindingSubnetId1\",\"vpcId\":\"vpc-generatedvpcid1\"},{\"ipv6Addresses\":[],\"networkInterfaceId\":\"eni-REDACTED\",\"privateDnsName\":\"GeneratedFindingPrivateDnsName2\",\"privateIpAddress\":\"10.0.0.2\",\"privateIpAddresses\":[{\"privateDnsName\":\"GeneratedFindingPrivateName1\",\"privateIpAddress\":\"10.0.0.1\"},{\"privateDnsName\":\"GeneratedFindingPrivateName2\",\"privateIpAddress\":\"10.0.0.2\"},{\"privateDnsName\":\"GeneratedFindingPrivateName3\",\"privateIpAddress\":\"10.0.0.3\"},{\"privateDnsName\":\"GeneratedFindingPrivateName4\",\"privateIpAddress\":\"10.0.0.4\"}],\"publicDnsName\":\"GeneratedFindingPublicDNSName2\",\"publicIp\":\"198.51.100.2\",\"securityGroups\":[{\"groupId\":\"GeneratedFindingSecurityId1\",\"groupName\":\"GeneratedFindingSecurityGroupName1\"},{\"groupId\":\"GeneratedFindingSecurityId2\",\"groupName\":\"GeneratedFindingSecurityGroupName2\"},{\"groupId\":\"GeneratedFindingSecurityId3\",\"groupName\":\"GeneratedFindingSecurityGroupName3\"},{\"groupId\":\"GeneratedFindingSecurityId4\",\"groupName\":\"GeneratedFindingSecurityGroupName4\"}],\"subnetId\":\"GeneratedFindingSubnetId2\",\"vpcId\":\"vpc-generatedvpcid2\"},{\"ipv6Addresses\":[],\"networkInterfaceId\":\"eni-REDACTED\",\"privateDnsName\":\"GeneratedFindingPrivateDnsName3\",\"privateIpAddress\":\"10.0.0.3\",\"privateIpAddresses\":[{\"privateDnsName\":\"GeneratedFindingPrivateName1\",\"privateIpAddress\":\"10.0.0.1\"},{\"privateDnsName\":\"GeneratedFindingPrivateName2\",\"privateIpAddress\":\"10.0.0.2\"},{\"privateDnsName\":\"GeneratedFindingPrivateName3\",\"privateIpAddress\":\"10.0.0.3\"},{\"privateDnsName\":\"GeneratedFindingPrivateName4\",\"privateIpAddress\":\"10.0.0.4\"}],\"publicDnsName\":\"GeneratedFindingPublicDNSName3\",\"publicIp\":\"198.51.100.3\",\"securityGroups\":[{\"groupId\":\"GeneratedFindingSecurityId1\",\"groupName\":\"GeneratedFindingSecurityGroupName1\"},{\"groupId\":\"GeneratedFindingSecurityId2\",\"groupName\":\"GeneratedFindingSecurityGroupName2\"},{\"groupId\":\"GeneratedFindingSecurityId3\",\"groupName\":\"GeneratedFindingSecurityGroupName3\"},{\"groupId\":\"GeneratedFindingSecurityId4\",\"groupName\":\"GeneratedFindingSecurityGroupName4\"}],\"subnetId\":\"GeneratedFindingSubnetId3\",\"vpcId\":\"vpc-generatedvpcid3\"},{\"ipv6Addresses\":[],\"networkInterfaceId\":\"eni-REDACTED\",\"privateDnsName\":\"GeneratedFindingPrivateDnsName4\",\"privateIpAddress\":\"10.0.0.4\",\"privateIpAddresses\":[{\"privateDnsName\":\"GeneratedFindingPrivateName1\",\"privateIpAddress\":\"10.0.0.1\"},{\"privateDnsName\":\"GeneratedFindingPrivateName2\",\"privateIpAddress\":\"10.0.0.2\"},{\"privateDnsName\":\"GeneratedFindingPrivateName3\",\"privateIpAddress\":\"10.0.0.3\"},{\"privateDnsName\":\"GeneratedFindingPrivateName4\",\"privateIpAddress\":\"10.0.0.4\"}],\"publicDnsName\":\"GeneratedFindingPublicDNSName4\",\"publicIp\":\"198.51.100.4\",\"securityGroups\":[{\"groupId\":\"GeneratedFindingSecurityId1\",\"groupName\":\"GeneratedFindingSecurityGroupName1\"},{\"groupId\":\"GeneratedFindingSecurityId2\",\"groupName\":\"GeneratedFindingSecurityGroupName2\"},{\"groupId\":\"GeneratedFindingSecurityId3\",\"groupName\":\"GeneratedFindingSecurityGroupName3\"},{\"groupId\":\"GeneratedFindingSecurityId4\",\"groupName\":\"GeneratedFindingSecurityGroupName4\"}],\"subnetId\":\"GeneratedFindingSubnetId4\",\"vpcId\":\"vpc-generatedvpcid4\"}]",
+   "resource.instanceDetails.tags": "[{\"key\":\"GeneratedFindingInstanceTag1\",\"value\":\"GeneratedFindingInstanceValue1\"},{\"key\":\"GeneratedFindingInstanceTag2\",\"value\":\"GeneratedFindingInstanceTagValue2\"},{\"key\":\"GeneratedFindingInstanceTag3\",\"value\":\"GeneratedFindingInstanceTagValue3\"},{\"key\":\"GeneratedFindingInstanceTag4\",\"value\":\"GeneratedFindingInstanceTagValue4\"},{\"key\":\"GeneratedFindingInstanceTag5\",\"value\":\"GeneratedFindingInstanceTagValue5\"},{\"key\":\"GeneratedFindingInstanceTag6\",\"value\":\"GeneratedFindingInstanceTagValue6\"},{\"key\":\"GeneratedFindingInstanceTag7\",\"value\":\"GeneratedFindingInstanceTagValue7\"},{\"key\":\"GeneratedFindingInstanceTag8\",\"value\":\"GeneratedFindingInstanceTagValue8\"},{\"key\":\"GeneratedFindingInstanceTag9\",\"value\":\"GeneratedFindingInstanceTagValue9\"}]",
+   "resource.instanceDetails.instanceState": "running",
+   "resource.instanceDetails.availabilityZone": "generated-az-1a",
+   "resource.instanceDetails.imageId": "ami-99999999",
+   "resource.instanceDetails.imageDescription": "GeneratedFindingInstanceImageDescription",
+   "service.serviceName": "guardduty",
+   "service.detectorId": "GUARDDUTY_DETECTOR_ID",
+   "service.featureName": "VpcFlowLogs",
+   "service.action.actionType": "PORT_PROBE",
+   "service.action.portProbeAction.portProbeDetails": "[{\"localIpDetails\":{\"ipAddressV4\":\"10.0.0.23\"},\"localPortDetails\":{\"port\":80,\"portName\":\"HTTP\"},\"remoteIpDetails\":{\"city\":{\"cityName\":\"GeneratedFindingCityName1\"},\"country\":{\"countryName\":\"GeneratedFindingCountryName1\"},\"geoLocation\":{\"lat\":0,\"lon\":0},\"ipAddressV4\":\"198.51.100.0\",\"ipAddressV6\":\"1234:5678:90ab:cdef:1234:5678:90ab:cde0\",\"organization\":{\"asn\":\"9808\",\"asnOrg\":\"GeneratedFindingASNOrg1\",\"isp\":\"GeneratedFindingISP1\",\"org\":\"GeneratedFindingORG1\"}}},{\"localIpDetails\":{\"ipAddressV4\":\"10.0.0.23\"},\"localPortDetails\":{\"port\":443,\"portName\":\"HTTPS\"},\"remoteIpDetails\":{\"city\":{\"cityName\":\"GeneratedFindingCityName2\"},\"country\":{\"countryName\":\"GeneratedFindingCountryName2\"},\"geoLocation\":{\"lat\":0,\"lon\":0},\"ipAddressV4\":\"198.51.100.1\",\"ipAddressV6\":\"1234:5678:90ab:cdef:1234:5678:90ab:cde1\",\"organization\":{\"asn\":\"29073\",\"asnOrg\":\"GeneratedFindingASNOrg2\",\"isp\":\"GeneratedFindingISP2\",\"org\":\"GeneratedFindingORG2\"}}},{\"localIpDetails\":{\"ipAddressV4\":\"10.0.0.23\"},\"localPortDetails\":{\"port\":22,\"portName\":\"SSH\"},\"remoteIpDetails\":{\"city\":{\"cityName\":\"GeneratedFindingCityName3\"},\"country\":{\"countryName\":\"GeneratedFindingCountryName3\"},\"geoLocation\":{\"lat\":0,\"lon\":0},\"ipAddressV4\":\"198.51.100.2\",\"ipAddressV6\":\"1234:5678:90ab:cdef:1234:5678:90ab:cde2\",\"organization\":{\"asn\":\"9808\",\"asnOrg\":\"GeneratedFindingASNOrg3\",\"isp\":\"GeneratedFindingISP3\",\"org\":\"GeneratedFindingORG3\"}}},{\"localIpDetails\":{\"ipAddressV4\":\"10.0.0.23\"},\"localPortDetails\":{\"port\":3306,\"portName\":\"MySQL\"},\"remoteIpDetails\":{\"city\":{\"cityName\":\"GeneratedFindingCityName4\"},\"country\":{\"countryName\":\"GeneratedFindingCountryName4\"},\"geoLocation\":{\"lat\":0,\"lon\":0},\"ipAddressV4\":\"198.51.100.3\",\"ipAddressV6\":\"1234:5678:90ab:cdef:1234:5678:90ab:cde3\",\"organization\":{\"asn\":\"29073\",\"asnOrg\":\"GeneratedFindingASNOrg4\",\"isp\":\"GeneratedFindingISP4\",\"org\":\"GeneratedFindingORG4\"}}}]",
+   "service.action.portProbeAction.blocked": "false",
+   "service.resourceRole": "TARGET",
+   "service.additionalInfo.threatName": "GeneratedFindingThreatName",
+   "service.additionalInfo.threatListName": "GeneratedFindingThreatListName",
+   "service.additionalInfo.sample": "true",
+   "service.additionalInfo.value": "{\"threatName\":\"GeneratedFindingThreatName\",\"threatListName\":\"GeneratedFindingThreatListName\",\"sample\":true}",
+   "service.additionalInfo.type": "default",
+   "service.evidence.threatIntelligenceDetails": "[{\"threatListName\":\"GeneratedFindingThreatListName1\",\"threatNames\":[\"GeneratedFindingThreatName1\",\"GeneratedFindingThreatName2\",\"GeneratedFindingThreatName3\",\"GeneratedFindingThreatName4\"]},{\"threatListName\":\"GeneratedFindingThreatListName2\",\"threatNames\":[\"GeneratedFindingThreatName1\",\"GeneratedFindingThreatName2\",\"GeneratedFindingThreatName3\",\"GeneratedFindingThreatName4\"]},{\"threatListName\":\"GeneratedFindingThreatListName3\",\"threatNames\":[\"GeneratedFindingThreatName1\",\"GeneratedFindingThreatName2\",\"GeneratedFindingThreatName3\",\"GeneratedFindingThreatName4\"]},{\"threatListName\":\"GeneratedFindingThreatListName4\",\"threatNames\":[\"GeneratedFindingThreatName1\",\"GeneratedFindingThreatName2\",\"GeneratedFindingThreatName3\",\"GeneratedFindingThreatName4\"]}]",
+   "service.eventFirstSeen": "2026-12-14T00:25:16.000Z",
+   "service.archived": "false",
+   "service.count": "2",
+   "severity": "2",
+   "createdAt": "2026-12-14T00:25:16.109Z",
+   "updatedAt": "2026-12-14T01:36:24.168Z"
+  }
+ }
+]
